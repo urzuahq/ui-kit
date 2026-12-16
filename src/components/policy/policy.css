@@ -1,0 +1,80 @@
+/* Policy preview: "Always allow" shows, and lets you edit, the rule it will create. */
+
+.uk-policy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  margin: 0;
+  padding: var(--uk-space-10) var(--uk-space-12);
+  border: 1px dashed var(--uk-border-strong);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-inset);
+  font-size: var(--uk-text-12);
+}
+
+.uk-policy__title {
+  margin: 0;
+  color: var(--uk-text-secondary);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-policy__rule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--uk-text-secondary);
+  line-height: 1.9;
+}
+
+.uk-policy__pattern {
+  min-width: 16ch;
+  padding: var(--uk-space-2) var(--uk-space-6);
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-bg-canvas);
+  color: var(--uk-text-primary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  field-sizing: content;
+}
+
+.uk-policy__matches {
+  margin: 0;
+  color: var(--uk-text-muted);
+}
+
+.uk-policy__matches strong {
+  color: var(--uk-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-policy > legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+}
+
+.uk-policy > legend + * {
+  clear: both;
+}
+
+.uk-policy select {
+  padding: var(--uk-space-2) var(--uk-space-4);
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-bg-canvas);
+  color: var(--uk-text-primary);
+  font: inherit;
+}
+
+.uk-policy__pattern:focus-visible,
+.uk-policy select:focus-visible {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: 1px;
+}
+
+.uk-policy__hint {
+  margin: 0;
+  color: var(--uk-text-muted);
+}

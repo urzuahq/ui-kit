@@ -1,0 +1,98 @@
+/* BatchApprovalBar: approve every pending request that matches one rule, with a hold to confirm. */
+
+.uk-batch {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-10);
+  max-width: 640px;
+  padding: var(--uk-space-12) var(--uk-space-16);
+  border: 1px solid var(--uk-status-needs-ring);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-primary);
+}
+
+.uk-batch__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-6) var(--uk-space-8);
+  margin: 0;
+  font-size: var(--uk-text-14);
+}
+
+.uk-batch__pattern {
+  padding: var(--uk-space-2) var(--uk-space-6);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-bg-inset);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+}
+
+.uk-batch__items {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--uk-text-12);
+}
+
+.uk-batch__item {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  min-height: 28px;
+  color: var(--uk-text-secondary);
+}
+
+.uk-batch__item label {
+  display: contents;
+}
+
+.uk-batch__item input {
+  margin: 0;
+  accent-color: var(--uk-accent-fill);
+}
+
+.uk-batch__item code {
+  overflow: hidden;
+  color: var(--uk-text-primary);
+  font-family: var(--uk-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-batch__item:has(input:not(:checked)) code {
+  color: var(--uk-text-muted);
+  text-decoration: line-through;
+}
+
+.uk-batch__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-8);
+}
+
+.uk-batch__actions uk-hold-button {
+  margin-inline-start: auto;
+}
+
+.uk-batch__submitted {
+  margin: 0;
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-13);
+}
+
+.uk-batch__submitted[hidden] {
+  display: none;
+}
+
+.uk-batch[data-decided] {
+  border-color: var(--uk-border-subtle);
+}
+
+.uk-batch[data-decided] > :not(.uk-batch__submitted) {
+  display: none;
+}

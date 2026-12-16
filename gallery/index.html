@@ -1779,6 +1779,435 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
             </uk-diff-view>
           </template>
         </section>
+
+        <section class="g-section" id="hold-button" data-phase="Where we lead">
+          <h2>HoldButton</h2>
+          <p>
+            For decisions that are hard to undo. A ring fills over 600ms while
+            the pointer, Space or Enter is held. Letting go early resets it and
+            does nothing, and a plain click never counts. Screen readers hear
+            "Press and hold for 0.6 seconds".
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <uk-hold-button
+                ><button class="uk-btn uk-btn--primary" type="button">
+                  Hold to allow
+                </button></uk-hold-button
+              >
+              <uk-hold-button
+                ><button class="uk-btn uk-btn--danger" type="button">
+                  Hold to bypass
+                </button></uk-hold-button
+              >
+              <uk-hold-button duration="1200"
+                ><button class="uk-btn" type="button">
+                  Hold 1.2s to delete
+                </button></uk-hold-button
+              >
+            </div>
+          </template>
+          <h3>Idle, holding, done and disabled</h3>
+          <template class="g-demo">
+            <div class="g-row">
+              <button class="uk-btn uk-btn--primary uk-hold" type="button">
+                <span class="uk-hold__ring" aria-hidden="true"></span>Hold to
+                allow
+              </button>
+              <button
+                class="uk-btn uk-btn--primary uk-hold"
+                type="button"
+                data-holding
+                style="--uk-hold-progress: 0.45"
+              >
+                <span class="uk-hold__ring" aria-hidden="true"></span>Hold to
+                allow
+              </button>
+              <button
+                class="uk-btn uk-btn--primary uk-hold"
+                type="button"
+                data-done
+              >
+                <span class="uk-hold__ring" aria-hidden="true"></span>Allowed
+              </button>
+              <button class="uk-btn uk-hold" type="button" disabled>
+                <span class="uk-hold__ring" aria-hidden="true"></span>Hold to
+                allow
+              </button>
+            </div>
+          </template>
+        </section>
+
+        <section
+          class="g-section"
+          id="policy-preview"
+          data-phase="Where we lead"
+        >
+          <h2>Always allow, with its rule</h2>
+          <p>
+            "Always allow" never saves a rule you haven't seen. The first press
+            opens the rule it will create: a pattern suggested from the command,
+            its scope and how long it lasts. A line below names the recent
+            commands the pattern would also allow, so a broad rule is obvious
+            before it is saved. Press again or
+            <kbd class="uk-kbd" data-combo="mod+enter"></kbd> to save it, or Esc
+            to back out. The footer shows usage for the agent's plan.
+          </p>
+          <template class="g-demo">
+            <uk-approval-card data-kind="permission">
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind">Permission</span>
+                <span class="uk-agent"
+                  ><span
+                    class="uk-avatar"
+                    style="--uk-identity: var(--uk-identity-violet)"
+                    >B</span
+                  >billing-worker</span
+                >
+                <uk-state-label
+                  state="needs-approval"
+                  since="-95"
+                ></uk-state-label>
+              </header>
+              <p class="uk-approval__what">
+                Run a database migration on staging
+                <span class="uk-approval__why"
+                  >to add the retry_at column.</span
+                >
+              </p>
+              <pre class="uk-code">pnpm db:migrate --env staging</pre>
+              <fieldset
+                class="uk-policy"
+                hidden
+                data-samples='["pnpm db:migrate --env prod","pnpm db:migrate --env dev","pnpm db:seed","pnpm test api"]'
+              >
+                <legend class="uk-policy__title">
+                  This rule will be saved
+                </legend>
+                <div class="uk-policy__rule">
+                  Always allow
+                  <input
+                    class="uk-policy__pattern"
+                    name="pattern"
+                    aria-label="Command pattern"
+                    spellcheck="false"
+                  />
+                  for
+                  <select name="scope" aria-label="Scope">
+                    <option value="agent">billing-worker</option>
+                    <option value="project">every agent in this repo</option>
+                  </select>
+                  until
+                  <select name="expires" aria-label="Expires">
+                    <option value="never">I remove it</option>
+                    <option value="session">this session ends</option>
+                    <option value="24h">24 hours from now</option>
+                  </select>
+                </div>
+                <p class="uk-policy__matches" aria-live="polite"></p>
+                <p class="uk-policy__hint">
+                  Press Always allow again to save it. Esc cancels.
+                </p>
+              </fieldset>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button" data-decision="deny">
+                  Deny <kbd class="uk-kbd">N</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-decision="allow-once"
+                >
+                  Allow once <kbd class="uk-kbd">↵</kbd>
+                </button>
+                <button
+                  class="uk-btn"
+                  type="button"
+                  data-decision="always-allow"
+                >
+                  Always allow <kbd class="uk-kbd" data-combo="mod+enter"></kbd>
+                </button>
+                <uk-hold-button
+                  ><button
+                    class="uk-btn uk-btn--danger"
+                    type="button"
+                    data-decision="bypass"
+                  >
+                    Hold to bypass
+                  </button></uk-hold-button
+                >
+              </div>
+              <footer class="uk-approval__foot">
+                <uk-usage-meter
+                  windows='[{"name":"5h","used":0.06,"resets":"+13380"},{"name":"7d","used":0.37,"resets":"+504000"}]'
+                ></uk-usage-meter>
+              </footer>
+            </uk-approval-card>
+          </template>
+          <h3>Rule preview open</h3>
+          <template class="g-demo">
+            <div class="uk-approval" data-kind="permission" data-policy-open>
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind">Permission</span
+                ><span class="uk-agent"
+                  ><span
+                    class="uk-avatar"
+                    style="--uk-identity: var(--uk-identity-teal)"
+                    >S</span
+                  >search-indexer</span
+                >
+              </header>
+              <pre class="uk-code">git push origin fix/batch-size</pre>
+              <fieldset class="uk-policy">
+                <legend class="uk-policy__title">
+                  This rule will be saved
+                </legend>
+                <div class="uk-policy__rule">
+                  Always allow
+                  <input
+                    class="uk-policy__pattern"
+                    name="pattern"
+                    value="git push *"
+                    aria-label="Command pattern"
+                  />
+                  for
+                  <select name="scope" aria-label="Scope">
+                    <option>search-indexer</option>
+                  </select>
+                  until
+                  <select name="expires" aria-label="Expires">
+                    <option>this session ends</option>
+                  </select>
+                </div>
+                <p class="uk-policy__matches">
+                  Also matches 2 of 9 recent commands: git push origin main, git
+                  push --force origin main
+                </p>
+              </fieldset>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button">
+                  Deny <kbd class="uk-kbd">N</kbd></button
+                ><button class="uk-btn" type="button">
+                  Allow once <kbd class="uk-kbd">↵</kbd></button
+                ><button
+                  class="uk-btn"
+                  type="button"
+                  data-decision="always-allow"
+                >
+                  Always allow <kbd class="uk-kbd" data-combo="mod+enter"></kbd>
+                </button>
+              </div>
+              <footer class="uk-approval__foot">
+                <div class="uk-usage" role="group" aria-label="Usage">
+                  <span class="uk-usage__row"
+                    ><span class="uk-usage__window" data-level="high"
+                      ><span class="uk-usage__name">5h</span
+                      ><span
+                        class="uk-usage__bar"
+                        aria-hidden="true"
+                        style="--uk-usage: 93%"
+                      ></span
+                      ><span class="uk-usage__pct">93%</span
+                      ><span class="uk-usage__level">near limit</span
+                      ><span class="uk-usage__reset">41m</span></span
+                    ><span class="uk-usage__window" data-level="warn"
+                      ><span class="uk-usage__name">7d</span
+                      ><span
+                        class="uk-usage__bar"
+                        aria-hidden="true"
+                        style="--uk-usage: 74%"
+                      ></span
+                      ><span class="uk-usage__pct">74%</span
+                      ><span class="uk-usage__level">getting close</span
+                      ><span class="uk-usage__reset">2d6h</span></span
+                    ><span class="uk-chip uk-usage__more">+1</span></span
+                  >
+                </div>
+              </footer>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="usage-meter" data-phase="Where we lead">
+          <h2>UsageMeter</h2>
+          <p>
+            Plan usage per window: name, a small bar, the percent and the time
+            until it resets. Past 70% it adds "getting close" and turns amber;
+            past 90% it says "near limit" in red. As space runs out it drops the
+            bars and reset times, then folds later windows into a "+N" chip. It
+            uses container queries, so it works with no script.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div style="width: 440px">
+                <uk-usage-meter
+                  windows='[{"name":"5h","used":0.06,"resets":"+13380"},{"name":"7d","used":0.37,"resets":"+504000"}]'
+                ></uk-usage-meter>
+              </div>
+              <div style="width: 440px">
+                <uk-usage-meter
+                  windows='[{"name":"5h","used":0.78,"resets":"+2460"},{"name":"7d","used":0.94,"resets":"+194400"}]'
+                ></uk-usage-meter>
+              </div>
+              <div style="width: 260px">
+                <uk-usage-meter
+                  windows='[{"name":"5h","used":0.06,"resets":"+13380"},{"name":"7d","used":0.37,"resets":"+504000"}]'
+                ></uk-usage-meter>
+              </div>
+              <div style="width: 140px">
+                <uk-usage-meter
+                  windows='[{"name":"5h","used":0.06,"resets":"+13380"},{"name":"7d","used":0.37,"resets":"+504000"}]'
+                ></uk-usage-meter>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section
+          class="g-section"
+          id="batch-approval"
+          data-phase="Where we lead"
+        >
+          <h2>BatchApprovalBar</h2>
+          <p>
+            When several agents ask for the same kind of thing, one bar approves
+            them all under one rule. The rule is shown in full, each request can
+            be unticked, and the count follows. Approving needs a hold. "Review
+            one by one" or Esc dismisses the bar.
+          </p>
+          <template class="g-demo">
+            <uk-batch-approval pattern="pnpm test *">
+              <p class="uk-batch__summary">
+                <span class="uk-chip" data-tone="needs">Needs approval</span>
+                Approve all <strong data-count>4</strong> like this:
+                <code class="uk-batch__pattern">pnpm test *</code>
+              </p>
+              <ul class="uk-batch__items">
+                <li class="uk-batch__item" data-id="api">
+                  <label
+                    ><input type="checkbox" checked /><span class="uk-agent"
+                      ><span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-violet)"
+                        >B</span
+                      >billing-worker</span
+                    ><code>pnpm test api</code></label
+                  >
+                </li>
+                <li class="uk-batch__item" data-id="web">
+                  <label
+                    ><input type="checkbox" checked /><span class="uk-agent"
+                      ><span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-teal)"
+                        >S</span
+                      >search-indexer</span
+                    ><code>pnpm test web --run</code></label
+                  >
+                </li>
+                <li class="uk-batch__item" data-id="cli">
+                  <label
+                    ><input type="checkbox" checked /><span class="uk-agent"
+                      ><span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-coral)"
+                        >D</span
+                      >docs-site</span
+                    ><code>pnpm test cli</code></label
+                  >
+                </li>
+                <li class="uk-batch__item" data-id="e2e">
+                  <label
+                    ><input type="checkbox" checked /><span class="uk-agent"
+                      ><span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-violet)"
+                        >B</span
+                      >billing-worker</span
+                    ><code>pnpm test e2e --shard 2/4</code></label
+                  >
+                </li>
+              </ul>
+              <div class="uk-batch__actions">
+                <button class="uk-btn" type="button" data-dismiss>
+                  Review one by one
+                </button>
+                <uk-hold-button
+                  ><button class="uk-btn uk-btn--primary" type="button">
+                    Hold to allow <span data-count>4</span>
+                  </button></uk-hold-button
+                >
+              </div>
+            </uk-batch-approval>
+          </template>
+          <h3>Decided</h3>
+          <template class="g-demo">
+            <div class="uk-batch" data-decided>
+              <p class="uk-batch__submitted">
+                Submitted · Allowed 3 matching pnpm test * by you, 14:06
+              </p>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="audit-trail" data-phase="Where we lead">
+          <h2>Audit trail</h2>
+          <p>
+            One row per decision: when, who, what they chose, the exact input,
+            and how: a key, a hold, or the rule that decided for them. Decisions
+            you make in the demos above appear at the top of the live list.
+          </p>
+          <template class="g-demo">
+            <ul class="uk-audit" data-live aria-label="Approval history">
+              <li class="uk-audit__row" data-decision="always-allow">
+                <time class="uk-audit__time">14:09</time
+                ><span class="uk-audit__who">rule</span
+                ><span class="uk-chip" data-tone="merged">Always allowed</span
+                ><span class="uk-audit__what">pnpm test api --watch</span
+                ><span class="uk-audit__via"
+                  >by rule <code>pnpm test *</code> · billing-worker</span
+                >
+              </li>
+              <li class="uk-audit__row" data-decision="batch-allow">
+                <time class="uk-audit__time">14:06</time
+                ><span class="uk-audit__who">you</span
+                ><span class="uk-chip" data-tone="done">Allowed batch ×3</span
+                ><span class="uk-audit__what">pnpm test *</span
+                ><span class="uk-audit__via">via hold</span>
+              </li>
+              <li class="uk-audit__row" data-decision="allow-once">
+                <time class="uk-audit__time">14:02</time
+                ><span class="uk-audit__who">you</span
+                ><span class="uk-chip" data-tone="done">Allowed once</span
+                ><span class="uk-audit__what"
+                  >pnpm db:migrate --env staging</span
+                ><span class="uk-audit__via">via key · billing-worker</span>
+              </li>
+              <li class="uk-audit__row" data-decision="deny">
+                <time class="uk-audit__time">13:57</time
+                ><span class="uk-audit__who">priya</span
+                ><span class="uk-chip">Denied</span
+                ><span class="uk-audit__what">rm -rf ./data</span
+                ><span class="uk-audit__via">via click · search-indexer</span>
+              </li>
+              <li class="uk-audit__row" data-decision="bypass">
+                <time class="uk-audit__time">13:41</time
+                ><span class="uk-audit__who">you</span
+                ><span class="uk-chip" data-tone="error">Bypassed</span
+                ><span class="uk-audit__what"
+                  >git push --force origin release/2.4</span
+                ><span class="uk-audit__via">via hold · docs-site</span>
+              </li>
+              <li class="uk-audit__row" data-decision="expired">
+                <time class="uk-audit__time">13:20</time
+                ><span class="uk-audit__who">—</span
+                ><span class="uk-chip">Expired</span
+                ><span class="uk-audit__what">curl -X POST $HOOK_URL</span
+                ><span class="uk-audit__via">no answer in 30m</span>
+              </li>
+            </ul>
+          </template>
+        </section>
       </main>
     </div>
   </body>

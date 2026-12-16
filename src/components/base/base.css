@@ -146,7 +146,8 @@
 }
 
 .uk-btn--primary .uk-kbd,
-.uk-btn--danger .uk-kbd {
+.uk-btn--danger .uk-kbd,
+.uk-approval[data-policy-open] [data-decision='always-allow'] .uk-kbd {
   border-color: #ffffff4d;
   background: #ffffff26;
   color: inherit;

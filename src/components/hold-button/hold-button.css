@@ -1,0 +1,43 @@
+/* HoldButton: a 600ms conic ring fills while held. Releasing early does nothing. */
+
+.uk-hold {
+  --uk-hold-progress: 0;
+  position: relative;
+}
+
+.uk-hold__ring {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: conic-gradient(
+    currentColor calc(var(--uk-hold-progress) * 360deg),
+    color-mix(in srgb, currentColor 28%, transparent) 0
+  );
+  -webkit-mask: radial-gradient(circle, transparent 4px, #000 4.5px);
+  mask: radial-gradient(circle, transparent 4px, #000 4.5px);
+}
+
+.uk-hold[data-holding] {
+  transform: scale(var(--uk-press-button));
+}
+
+.uk-hold[data-done] .uk-hold__ring {
+  background: currentColor;
+}
+
+.uk-hold__hint {
+  font-size: var(--uk-text-11);
+  opacity: 0.8;
+}
+
+@media (forced-colors: active) {
+  .uk-hold__ring {
+    forced-color-adjust: none;
+    background: conic-gradient(
+      ButtonText calc(var(--uk-hold-progress) * 360deg),
+      GrayText 0
+    );
+  }
+}

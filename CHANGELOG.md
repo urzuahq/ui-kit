@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.2.0
+
+Where we lead:
+
+- HoldButton: wraps any button so it decides only after a 600ms hold
+  (pointer, Space or Enter). A conic ring shows the progress. Releasing
+  early does nothing, and a plain click never counts. Fires `uk-hold`.
+- Always allow shows its rule: an ApprovalCard with a `.uk-policy` block
+  opens the rule on the first press. The pattern is suggested from the
+  command, the scope and expiry are chosen, and a line names the recent
+  commands the pattern would also allow. The second press (or mod+↵)
+  saves it, Esc backs out, and `uk-decision` carries `policy`.
+- Decision buttons inside `<uk-hold-button>` need the hold, so Bypass can
+  be hold-to-confirm.
+- UsageMeter: "5h 6% · 3h43m │ 7d 37% · 5d20h", with "getting close" and
+  "near limit" in words. Container queries drop the bars and resets, then
+  fold the later windows into a "+N" chip. It sits in the ApprovalCard
+  footer.
+- BatchApprovalBar: approves every request matching one rule with a single
+  hold. Requests can be unticked, the count follows, and `uk-batch` /
+  `uk-batch-dismiss` report the outcome.
+- Audit trail: `.uk-audit` rows show when, who, the decision, the exact
+  input, and how it was decided (a key, a hold, or the rule). `auditRow()`
+  builds one row from a decision.
+- `commandPattern`, `matchesPattern`, `describeMatches` and `readPolicy` are
+  exported.
+
 ## v1.1.0
 
 Review and merge:

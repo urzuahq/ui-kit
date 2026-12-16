@@ -1,0 +1,69 @@
+/* Audit trail: one row per decision. When, who, what they decided, on what, and how. */
+
+.uk-audit {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--uk-text-12);
+}
+
+.uk-audit__row {
+  display: grid;
+  grid-template-columns:
+    44px minmax(0, max-content) max-content minmax(0, 1fr)
+    max-content;
+  align-items: center;
+  gap: var(--uk-space-10);
+  min-height: var(--uk-size-row-compact);
+  padding-inline: var(--uk-space-8);
+  border-bottom: 1px solid var(--uk-border-subtle);
+  color: var(--uk-text-secondary);
+}
+
+.uk-audit__row:last-child {
+  border-bottom: 0;
+}
+
+.uk-audit__time {
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-audit__who {
+  color: var(--uk-text-primary);
+  white-space: nowrap;
+}
+
+.uk-audit__what {
+  overflow: hidden;
+  color: var(--uk-text-primary);
+  font-family: var(--uk-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-audit__via {
+  color: var(--uk-text-muted);
+  white-space: nowrap;
+}
+
+.uk-audit__via code {
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-family: var(--uk-font-mono);
+}
+
+@container (max-width: 520px) {
+  .uk-audit__row {
+    grid-template-columns: 44px minmax(0, 1fr) max-content;
+    padding-block: var(--uk-space-6);
+  }
+  .uk-audit__what,
+  .uk-audit__via {
+    grid-column: 2 / -1;
+  }
+}

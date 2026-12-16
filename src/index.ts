@@ -3,6 +3,17 @@ export type {
   DecisionDetail,
 } from './components/approval-card/approval-card';
 export { ApprovalCard } from './components/approval-card/approval-card';
+export type {
+  AuditDecision,
+  AuditEntry,
+} from './components/audit-trail/audit-trail';
+export {
+  AUDIT_LABEL,
+  AUDIT_TONE,
+  auditRow,
+} from './components/audit-trail/audit-trail';
+export type { BatchDetail } from './components/batch-approval/batch-approval';
+export { BatchApproval } from './components/batch-approval/batch-approval';
 export { CountHeader } from './components/count-header/count-header';
 export type {
   DiffComment,
@@ -19,6 +30,14 @@ export {
   parseUnifiedDiff,
   splitRows,
 } from './components/diff-view/parse';
+export { HoldButton } from './components/hold-button/hold-button';
+export type { PolicyRule } from './components/policy/pattern';
+export {
+  commandPattern,
+  describeMatches,
+  matchesPattern,
+  readPolicy,
+} from './components/policy/pattern';
 export type { PrRef, PrState } from './components/pr-badge/pr-badge';
 export {
   loudestPr,
@@ -61,6 +80,11 @@ export type {
 export { toast, ToastRegion } from './components/toast/toast';
 export type { UndoHandle, UndoOptions } from './components/undo-bar/undo-bar';
 export { UndoBar } from './components/undo-bar/undo-bar';
+export type {
+  UsageLevel,
+  UsageWindow,
+} from './components/usage-meter/usage-meter';
+export { usageLevel, UsageMeter } from './components/usage-meter/usage-meter';
 export { define, isTyping } from './core/dom';
 export type { Binding, Combo } from './core/keys';
 export {

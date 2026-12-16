@@ -101,3 +101,25 @@
 .uk-approval[data-decided] .uk-approval__head {
   opacity: 0.6;
 }
+
+.uk-approval__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-12);
+  padding-top: var(--uk-space-8);
+  border-top: 1px solid var(--uk-border-subtle);
+}
+
+.uk-approval__foot .uk-usage {
+  flex: 1;
+}
+
+.uk-approval .uk-policy[hidden] {
+  display: none;
+}
+
+.uk-approval[data-policy-open] [data-decision='always-allow'] {
+  border-color: var(--uk-accent-fill);
+  background: var(--uk-accent-fill);
+  color: var(--uk-text-on-fill);
+}

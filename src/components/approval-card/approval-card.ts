@@ -1,5 +1,7 @@
 import { define, el, isTyping } from '../../core/dom';
-import { matches } from '../../core/keys';
+import { matches, pushEscape } from '../../core/keys';
+import type { PolicyRule } from '../policy/pattern';
+import { commandPattern, describeMatches, readPolicy } from '../policy/pattern';
 
 export type Decision = 'deny' | 'allow-once' | 'always-allow' | 'bypass';
 
@@ -7,6 +9,10 @@ export interface DecisionDetail {
   decision: Decision;
   by: string;
   at: Date;
+  /** The rule an "Always allow" creates, when the card has a `.uk-policy` preview. */
+  policy?: PolicyRule;
+  /** "hold" when a hold-to-confirm button decided. */
+  via?: 'hold' | 'key' | 'click';
 }
 
 const LOCK_MS = 500;
@@ -38,9 +44,14 @@ function clock(at: Date): string {
  * Ignores input for 500ms after it appears, then collapses to
  * "Submitted · Allowed once by you, 14:02" and fires `uk-decision`.
  * Bypass has no shortcut on purpose.
+ *
+ * With a hidden `.uk-policy` inside, the first "Always allow" opens the rule
+ * preview instead of deciding; the second creates that rule. A decision
+ * button wrapped in `<uk-hold-button>` only decides when held.
  */
 export class ApprovalCard extends HTMLElement {
   private lockTimer: ReturnType<typeof setTimeout> | null = null;
+  private popEscape: (() => void) | null = null;
   private submitted = el('p', {
     class: 'uk-approval__submitted',
     hidden: '',
@@ -56,14 +67,75 @@ export class ApprovalCard extends HTMLElement {
       this.dataset.locked = '';
       this.lockTimer = setTimeout(() => delete this.dataset.locked, LOCK_MS);
     }
+    this.preparePolicy();
     this.addEventListener('click', this.onClick);
     this.addEventListener('keydown', this.onKeyDown);
+    this.addEventListener('uk-hold', this.onHold);
+    this.addEventListener('input', this.onPolicyInput);
   }
 
   disconnectedCallback(): void {
     if (this.lockTimer) clearTimeout(this.lockTimer);
+    this.closePolicy();
     this.removeEventListener('click', this.onClick);
     this.removeEventListener('keydown', this.onKeyDown);
+    this.removeEventListener('uk-hold', this.onHold);
+    this.removeEventListener('input', this.onPolicyInput);
+  }
+
+  get policy(): HTMLElement | null {
+    return this.querySelector('.uk-policy');
+  }
+
+  get policyOpen(): boolean {
+    return this.hasAttribute('data-policy-open');
+  }
+
+  private preparePolicy(): void {
+    const policy = this.policy;
+    if (!policy) return;
+    const pattern = policy.querySelector<HTMLInputElement>(
+      'input[name="pattern"]'
+    );
+    const command = this.querySelector('.uk-code')?.textContent ?? '';
+    if (pattern && !pattern.value) pattern.value = commandPattern(command);
+    this.updateMatches();
+  }
+
+  private updateMatches(): void {
+    const policy = this.policy;
+    const out = policy?.querySelector('.uk-policy__matches');
+    if (!policy || !out) return;
+    let samples: string[] = [];
+    try {
+      const parsed: unknown = JSON.parse(policy.dataset.samples ?? '[]');
+      if (Array.isArray(parsed)) samples = parsed.map(String);
+    } catch {
+      samples = [];
+    }
+    out.textContent = describeMatches(readPolicy(policy).pattern, samples);
+  }
+
+  private openPolicy(): void {
+    const policy = this.policy;
+    if (!policy) return;
+    policy.hidden = false;
+    this.dataset.policyOpen = '';
+    policy.querySelector<HTMLInputElement>('input[name="pattern"]')?.focus();
+    this.popEscape = pushEscape(() => {
+      this.closePolicy();
+      this.focus();
+      return true;
+    });
+  }
+
+  private closePolicy(): void {
+    this.popEscape?.();
+    this.popEscape = null;
+    if (!this.policyOpen) return;
+    delete this.dataset.policyOpen;
+    const policy = this.policy;
+    if (policy) policy.hidden = true;
   }
 
   get locked(): boolean {
@@ -71,17 +143,28 @@ export class ApprovalCard extends HTMLElement {
   }
 
   /** Records a decision. Returns false while locked, already decided, or unsupported. */
-  decide(decision: Decision): boolean {
+  decide(decision: Decision, via: DecisionDetail['via'] = 'click'): boolean {
     if (this.locked || this.hasAttribute('data-decided')) return false;
     const button = this.querySelector<HTMLButtonElement>(
       `[data-decision="${decision}"]`
     );
     if (!button || button.disabled) return false;
+    if (via !== 'hold' && button.closest('uk-hold-button')) return false;
+    const policy = this.policy;
+    if (decision === 'always-allow' && policy && !this.policyOpen) {
+      this.openPolicy();
+      return false;
+    }
     const detail: DecisionDetail = {
       decision,
       by: this.getAttribute('by') ?? 'you',
       at: new Date(),
+      via,
     };
+    if (decision === 'always-allow' && policy) {
+      detail.policy = readPolicy(policy);
+      if (!detail.policy.pattern.trim()) return false;
+    }
     const go = this.dispatchEvent(
       new CustomEvent<DecisionDetail>('uk-decision', {
         bubbles: true,
@@ -90,9 +173,11 @@ export class ApprovalCard extends HTMLElement {
       })
     );
     if (!go) return false;
+    this.closePolicy();
     this.dataset.decided = decision;
     this.submitted.hidden = false;
-    this.submitted.textContent = `Submitted · ${PAST[decision]} by ${detail.by}, ${clock(detail.at)}`;
+    const rule = detail.policy ? ` · rule ${detail.policy.pattern}` : '';
+    this.submitted.textContent = `Submitted · ${PAST[decision]} by ${detail.by}, ${clock(detail.at)}${rule}`;
     return true;
   }
 
@@ -104,14 +189,29 @@ export class ApprovalCard extends HTMLElement {
       this.decide(button.dataset.decision as Decision);
   };
 
+  private onHold = (event: Event): void => {
+    const button = (event.target as Element).querySelector<HTMLElement>(
+      '[data-decision]'
+    );
+    if (button?.dataset.decision)
+      this.decide(button.dataset.decision as Decision, 'hold');
+  };
+
+  private onPolicyInput = (event: Event): void => {
+    if ((event.target as Element).closest('.uk-policy')) this.updateMatches();
+  };
+
   private onKeyDown = (event: KeyboardEvent): void => {
-    if (event.defaultPrevented || isTyping(event)) return;
+    if (event.defaultPrevented) return;
+    const typing = isTyping(event);
     if ((event.target as Element).closest('button') && event.key === 'Enter')
       return;
     for (const [decision, combo] of Object.entries(KEYS)) {
+      // Only modifier combos work from the rule's text field.
+      if (typing && !combo?.includes('mod')) continue;
       if (combo && matches(event, combo)) {
         event.preventDefault();
-        this.decide(decision as Decision);
+        this.decide(decision as Decision, 'key');
         return;
       }
     }

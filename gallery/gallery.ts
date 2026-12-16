@@ -1,8 +1,16 @@
 import '../src/index';
 
+import type { DecisionDetail } from '../src/components/approval-card/approval-card';
+import { auditRow } from '../src/components/audit-trail/audit-trail';
+import type { BatchDetail } from '../src/components/batch-approval/batch-approval';
 import { renderKeymap } from '../src/components/shortcut-sheet/shortcut-sheet';
 import { toast, type ToastOptions } from '../src/components/toast/toast';
-import { bindingFor, comboLabel, digitOf } from '../src/core/keys';
+import {
+  bindingFor,
+  comboLabel,
+  digitOf,
+  handleEscape,
+} from '../src/core/keys';
 import { SECTIONS, STATES } from '../src/states';
 import type { TokensJson } from '../src/tokens/render';
 
@@ -313,7 +321,47 @@ function mountInbox(): void {
   write('Click a row, then try J, K, Space, 1, Enter, E, Esc');
 }
 
+function mountAudit(): void {
+  const prepend = (row: () => HTMLLIElement): void => {
+    for (const list of document.querySelectorAll('.uk-audit[data-live]')) {
+      list.prepend(row());
+    }
+  };
+  document.addEventListener('uk-decision', event => {
+    const card = event.target as Element;
+    const d = (event as CustomEvent<DecisionDetail>).detail;
+    prepend(() =>
+      auditRow({
+        at: d.at,
+        by: d.by,
+        decision: d.decision,
+        what: card.querySelector('.uk-code')?.textContent?.trim() ?? '',
+        agent: card.querySelector('.uk-agent')?.textContent?.trim(),
+        via: d.policy?.pattern ? `${d.via} · rule ${d.policy.pattern}` : d.via,
+      })
+    );
+  });
+  document.addEventListener('uk-batch', event => {
+    const d = (event as CustomEvent<BatchDetail>).detail;
+    prepend(() =>
+      auditRow({
+        at: d.at,
+        by: d.by,
+        decision: 'batch-allow',
+        what: d.pattern,
+        count: d.ids.length,
+        via: 'hold',
+      })
+    );
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !event.defaultPrevented && handleEscape())
+      event.preventDefault();
+  });
+}
+
 mountDemos();
+mountAudit();
 mountKeymaps();
 mountInbox();
 mountStateTable();

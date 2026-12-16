@@ -16,3 +16,8 @@
 @import './components/pr-panel/pr-panel.css';
 @import './components/diff-view/diff-view.css';
 @import './components/review-card/review-card.css';
+@import './components/hold-button/hold-button.css';
+@import './components/policy/policy.css';
+@import './components/usage-meter/usage-meter.css';
+@import './components/batch-approval/batch-approval.css';
+@import './components/audit-trail/audit-trail.css';

@@ -1,9 +1,10 @@
 import './approval-card';
+import '../hold-button/hold-button';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { render } from '../../test-utils';
-import type { ApprovalCard } from './approval-card';
+import type { ApprovalCard, DecisionDetail } from './approval-card';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -81,5 +82,90 @@ describe('<uk-approval-card>', () => {
     card.addEventListener('uk-decision', e => e.preventDefault());
     expect(card.decide('deny')).toBe(false);
     expect(card.hasAttribute('data-decided')).toBe(false);
+  });
+
+  describe('always allow with a policy preview', () => {
+    function mountPolicy(): ApprovalCard {
+      render(`
+        <uk-approval-card>
+          <pre class="uk-code">pnpm db:migrate --env staging</pre>
+          <fieldset class="uk-policy" hidden data-samples='["pnpm db:migrate --env prod","pnpm test"]'>
+            <input name="pattern">
+            <select name="scope"><option value="agent">agent</option></select>
+            <p class="uk-policy__matches"></p>
+          </fieldset>
+          <div class="uk-approval__actions">
+            <button data-decision="allow-once">Allow once</button>
+            <button data-decision="always-allow">Always allow</button>
+            <uk-hold-button><button data-decision="bypass">Bypass</button></uk-hold-button>
+          </div>
+        </uk-approval-card>`);
+      const card = document.querySelector('uk-approval-card') as ApprovalCard;
+      vi.advanceTimersByTime(500);
+      return card;
+    }
+
+    it('suggests a pattern and shows what else it matches', () => {
+      const card = mountPolicy();
+      expect(
+        card.querySelector<HTMLInputElement>('[name=pattern]')?.value
+      ).toBe('pnpm db:migrate *');
+      expect(card.querySelector('.uk-policy__matches')?.textContent).toBe(
+        'Also matches 1 of 2 recent commands: pnpm db:migrate --env prod'
+      );
+      const input = card.querySelector('[name=pattern]') as HTMLInputElement;
+      input.value = 'pnpm *';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      expect(card.querySelector('.uk-policy__matches')?.textContent).toMatch(
+        /^Also matches 2 of 2/
+      );
+    });
+
+    it('opens the preview first, then saves the rule', () => {
+      const card = mountPolicy();
+      let detail: DecisionDetail | undefined;
+      card.addEventListener(
+        'uk-decision',
+        e => (detail = (e as CustomEvent<DecisionDetail>).detail)
+      );
+      expect(card.decide('always-allow')).toBe(false);
+      expect(card.policyOpen).toBe(true);
+      expect(card.policy?.hidden).toBe(false);
+      expect(card.decide('always-allow')).toBe(true);
+      expect(detail?.policy).toEqual({
+        pattern: 'pnpm db:migrate *',
+        scope: 'agent',
+        expires: 'never',
+      });
+      expect(card.querySelector('.uk-approval__submitted')?.textContent).toBe(
+        'Submitted · Always allowed by you, 14:02 · rule pnpm db:migrate *'
+      );
+    });
+
+    it('confirms with mod+enter from the pattern field, but not plain Enter', () => {
+      const card = mountPolicy();
+      card.decide('always-allow');
+      const input = card.querySelector('[name=pattern]') as HTMLInputElement;
+      press(input, { key: 'Enter' });
+      expect(card.hasAttribute('data-decided')).toBe(false);
+      press(input, { key: 'Enter', code: 'Enter', ctrlKey: true });
+      expect(card.dataset.decided).toBe('always-allow');
+    });
+
+    it('a held decision needs the hold', () => {
+      const card = mountPolicy();
+      (
+        card.querySelector('[data-decision=bypass]') as HTMLButtonElement
+      ).click();
+      expect(card.decide('bypass')).toBe(false);
+      const button = card.querySelector(
+        '[data-decision=bypass]'
+      ) as HTMLButtonElement;
+      button.dispatchEvent(
+        new PointerEvent('pointerdown', { bubbles: true, button: 0 })
+      );
+      vi.advanceTimersByTime(600);
+      expect(card.dataset.decided).toBe('bypass');
+    });
   });
 });

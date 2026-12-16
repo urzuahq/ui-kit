@@ -1,0 +1,108 @@
+/*
+ * UsageMeter: "5h 6% · 3h43m │ 7d 37% · 5d20h". As space shrinks it drops the
+ * reset times, then every window after the first behind a "+N" chip.
+ */
+
+.uk-usage {
+  container: uk-usage / inline-size;
+  display: block;
+  min-width: 0;
+  font-size: var(--uk-text-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-usage__row {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  min-width: 0;
+  color: var(--uk-text-muted);
+  white-space: nowrap;
+}
+
+.uk-usage__window {
+  --_level: var(--uk-text-secondary);
+  --_bar: var(--uk-status-idle-fill);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+}
+
+.uk-usage__window[data-level='warn'] {
+  --_level: var(--uk-status-needs-text);
+  --_bar: var(--uk-status-needs-fill);
+}
+
+.uk-usage__window[data-level='high'] {
+  --_level: var(--uk-status-error-text);
+  --_bar: var(--uk-status-error-fill);
+}
+
+.uk-usage__window + .uk-usage__window::before {
+  content: '';
+  align-self: stretch;
+  width: 1px;
+  margin-inline-end: var(--uk-space-2);
+  background: var(--uk-border-default);
+}
+
+.uk-usage__name {
+  color: var(--uk-text-muted);
+}
+
+.uk-usage__bar {
+  position: relative;
+  width: 32px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-border-subtle);
+}
+
+.uk-usage__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--uk-usage, 0%);
+  border-radius: inherit;
+  background: var(--_bar);
+}
+
+.uk-usage__pct {
+  color: var(--_level);
+  font-weight: var(--uk-weight-medium);
+}
+
+.uk-usage__level {
+  color: var(--_level);
+}
+
+.uk-usage__reset::before {
+  content: '· ';
+}
+
+.uk-usage__more {
+  display: none;
+}
+
+@container uk-usage (max-width: 300px) {
+  .uk-usage__reset,
+  .uk-usage__bar {
+    display: none;
+  }
+}
+
+@container uk-usage (max-width: 160px) {
+  .uk-usage__window:not(:first-of-type) {
+    display: none;
+  }
+  .uk-usage__more {
+    display: inline-flex;
+  }
+}
+
+@media (forced-colors: active) {
+  .uk-usage__bar::after {
+    background: CanvasText;
+  }
+}
