@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-view="both" data-theme="auto">
+<html lang="en" data-view="both" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,13 +20,26 @@
         <span class="g-version uk-mono" data-version></span>
       </div>
       <div class="g-controls">
-        <uk-segmented aria-label="Theme">
+        <uk-segmented aria-label="Page theme">
           <label
-            ><input type="radio" name="g-view" value="both" checked />Side by
-            side</label
+            ><input type="radio" name="g-page" value="light" checked />Light
+            page</label
           >
-          <label><input type="radio" name="g-view" value="dark" />Dark</label>
-          <label><input type="radio" name="g-view" value="light" />Light</label>
+          <label
+            ><input type="radio" name="g-page" value="dark" />Dark page</label
+          >
+        </uk-segmented>
+        <uk-segmented aria-label="Demo themes">
+          <label
+            ><input type="radio" name="g-view" value="both" checked />Both
+            themes</label
+          >
+          <label
+            ><input type="radio" name="g-view" value="dark" />Dark only</label
+          >
+          <label
+            ><input type="radio" name="g-view" value="light" />Light only</label
+          >
         </uk-segmented>
         <uk-segmented aria-label="Colour vision">
           <label

@@ -204,32 +204,46 @@ async function mountTokens(): Promise<void> {
 
 function mountControls(): void {
   const root = document.documentElement;
-  // Side by side follows the OS for the page around the panes; Dark and Light set it.
-  const setView = (view: string): void => {
-    root.dataset.view = view;
-    root.dataset.theme = view === 'both' ? 'auto' : view;
+  const remember = (key: string, value: string): void => {
     try {
-      localStorage.setItem('g-view', view);
+      localStorage.setItem(key, value);
     } catch {
       // Storage can be blocked; the choice then lasts for this page only.
     }
   };
-  let saved: string | null = null;
-  try {
-    saved = localStorage.getItem('g-view');
-  } catch {
-    saved = null;
-  }
-  const initial = ['both', 'dark', 'light'].includes(saved ?? '')
-    ? (saved as string)
-    : 'both';
-  setView(initial);
-  const radio = document.querySelector<HTMLInputElement>(
-    `input[name="g-view"][value="${initial}"]`
-  );
-  if (radio) radio.checked = true;
+  const recall = (key: string, allowed: string[], fallback: string): string => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(key);
+    } catch {
+      saved = null;
+    }
+    return saved && allowed.includes(saved) ? saved : fallback;
+  };
+  const check = (name: string, value: string): void => {
+    const radio = document.querySelector<HTMLInputElement>(
+      `input[name="${name}"][value="${value}"]`
+    );
+    if (radio) radio.checked = true;
+  };
+  // The page and the demo panes are themed separately: the page defaults to light.
+  const setPage = (theme: string): void => {
+    root.dataset.theme = theme;
+    remember('g-page', theme);
+  };
+  const setView = (view: string): void => {
+    root.dataset.view = view;
+    remember('g-view', view);
+  };
+  const page = recall('g-page', ['light', 'dark'], 'light');
+  const view = recall('g-view', ['both', 'dark', 'light'], 'both');
+  setPage(page);
+  setView(view);
+  check('g-page', page);
+  check('g-view', view);
   document.addEventListener('change', event => {
     const input = event.target as HTMLInputElement;
+    if (input.name === 'g-page') setPage(input.value);
     if (input.name === 'g-view') setView(input.value);
     if (input.name === 'g-vision') {
       if (input.value === 'cvd') root.dataset.vision = 'cvd';
