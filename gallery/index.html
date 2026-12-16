@@ -515,7 +515,7 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
               </div>
             </div>
           </template>
-          <h3>Go, armed and copied</h3>
+          <h3>Go, armed, copied and failed</h3>
           <p>
             <code>uk-btn--go</code> is the proceed action. A button with
             <code>data-confirm="Press again to stop"</code> arms on the first
@@ -524,7 +524,11 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
             on Esc or on blur. <code>data-copy</code> or
             <code>data-copy-from</code> copies and shows "Copied" with a check
             for a moment; <code>markCopied(button)</code> does the same from
-            script. Try the live row, then compare the static states.
+            script. When the browser refuses the clipboard (an unfocused page or
+            a denied permission), it falls back to a selection copy. If that
+            fails too, the button reads "Copy failed" (or
+            <code>data-failed-label</code>) for three seconds. Try the live row,
+            then compare the static states.
           </p>
           <template class="g-demo">
             <div class="g-stack">
@@ -553,6 +557,9 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                 </button>
                 <button class="uk-btn" type="button" data-state="copied">
                   Copied
+                </button>
+                <button class="uk-btn" type="button" data-state="failed">
+                  Copy failed
                 </button>
               </div>
             </div>
@@ -1788,6 +1795,910 @@ Staging first</textarea>
           </template>
         </section>
 
+        <section class="g-section" id="real-world" data-phase="Inbox">
+          <h2>Real-world content</h2>
+          <p>
+            The inbox under real load: titles and paths far longer than the
+            column, a long tail folded into "… N more", options past nine, a
+            40-line command, and empty lists. Long titles end in an ellipsis and
+            keep their full text for screen readers. Long questions and paths
+            wrap anywhere instead of widening the card. A long command scrolls
+            inside the card (<code>--uk-approval-code-height</code>, 240px by
+            default), so the decisions stay in view.
+          </p>
+          <h3>A busy list with live updates</h3>
+          <p>
+            Rows that change state move to their new section without taking
+            focus from the row you're on. While you type a reply, nothing moves
+            until you leave the field. A cleared row that was alone in its
+            section comes back on undo.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <button class="uk-btn" type="button" data-g-live>
+                Simulate an update
+              </button>
+              <uk-session-list aria-label="Busy list">
+                <article
+                  class="uk-session"
+                  data-state="needs-approval"
+                  data-since="-2400"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title"
+                    >payments-reconciliation-nightly-backfill-worker</span
+                  ><span class="uk-session__summary" data-question
+                    >Allow pnpm db:migrate --env staging --only
+                    2026_12_16_add_retry_at_to_ledger_entries?</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="needs-answer"
+                  data-since="-1300"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">orders-api</span
+                  ><span class="uk-session__summary" data-question
+                    >The fixture at
+                    tests/fixtures/orders/very/deeply/nested/path/that/keeps/going/order_with_forty_line_items.json
+                    is stale. Regenerate it or keep it?</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="failed"
+                  data-since="-700"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">search-indexer</span
+                  ><span class="uk-session__summary"
+                    >Exited 137 after 41m: out of memory while building the
+                    shard map</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="ready"
+                  data-since="-5400"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">auth</span
+                  ><span class="uk-session__summary"
+                    >14 tests added, 3 files changed</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="working"
+                  data-since="-30"
+                  data-live
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">docs-site</span
+                  ><span class="uk-session__summary"
+                    >Step 3 of 12 · rewriting the getting-started guide for the
+                    new install flow</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="working"
+                  data-since="-90"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">ui</span
+                  ><span class="uk-session__summary">Step 1 of 4</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="done"
+                  data-since="-172800"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-mailer</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="merged"
+                  data-since="-259200"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-billing-v2</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="stopped"
+                  data-since="-345600"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-spike-graphql</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="idle"
+                  data-since="-432000"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-scratch</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="done"
+                  data-since="-518400"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-release-notes</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="merged"
+                  data-since="-604800"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-deps-december</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="idle"
+                  data-since="-691200"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-perf-probe</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+                <article
+                  class="uk-session"
+                  data-state="stopped"
+                  data-since="-777600"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">archive-old-importer</span
+                  ><span class="uk-session__summary">Finished</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+              </uk-session-list>
+            </div>
+          </template>
+          <h3>Empty</h3>
+          <p>
+            With no rows the list says "No sessions". With a
+            <code>filter</code> that matches nothing it names the section. Put a
+            <code>.uk-session-list__empty</code> element inside to use your own
+            words.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <uk-session-list aria-label="Empty list"></uk-session-list>
+              <uk-session-list aria-label="Filtered list" filter="review">
+                <article
+                  class="uk-session"
+                  data-state="working"
+                  data-since="-60"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph
+                  ><span class="uk-session__title">ui</span
+                  ><span class="uk-session__summary">Step 1 of 4</span
+                  ><span class="uk-session__meta"></span
+                  ><uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+              </uk-session-list>
+              <uk-session-list aria-label="Inbox zero">
+                <p class="uk-session-list__empty">
+                  Inbox zero. New questions and approvals land here.
+                </p>
+              </uk-session-list>
+            </div>
+          </template>
+          <h3>A long question with eleven options</h3>
+          <p>
+            Keys 1–9 pick the first nine options. The rest are clicked or
+            reached with Tab. Options that stream in after the card appears are
+            numbered too.
+          </p>
+          <template class="g-demo">
+            <uk-question-card>
+              <header class="uk-qcard__head">
+                <span class="uk-qcard__pos">2 of 31</span>
+              </header>
+              <h3 class="uk-qcard__question">
+                The fixture at
+                tests/fixtures/orders/very/deeply/nested/path/that/keeps/going/order_with_forty_line_items.json
+                no longer matches the schema after the migration. What should I
+                do with it before I open the pull request?
+              </h3>
+              <ol class="uk-options">
+                <li>
+                  <button class="uk-option" data-value="o0">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Regenerate it from the current schema</span
+                      ><span class="uk-option__desc"
+                        >Runs scripts/fixtures/regenerate-orders.ts and commits
+                        the result with the migration</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o1">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Keep it and mark the test as known-stale</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o2">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >src/services/orders/reconciliation/handlers/legacyLineItemAdapterForThePreDecemberSchema.ts</span
+                      ><span class="uk-option__desc"
+                        >The adapter that still reads the old shape</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o3">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Ask the orders team</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o4">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Skip the test for now</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o5">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Delete the fixture</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o6">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Split it into five smaller fixtures</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o7">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Inline it in the test</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o8">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Generate it at test time</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o9">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label"
+                        >Option ten: no number key, click or Tab to it</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="o10">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label">Option eleven</span></span
+                    >
+                  </button>
+                </li>
+              </ol>
+            </uk-question-card>
+          </template>
+          <h3>A long command</h3>
+          <template class="g-demo">
+            <uk-approval-card data-kind="risky">
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind">Risky</span>
+                <span class="uk-agent"
+                  >payments-reconciliation-nightly-backfill-worker</span
+                >
+                <uk-state-label state="risk-high"></uk-state-label>
+              </header>
+              <p class="uk-approval__what">
+                Run a 40-step backfill against
+                postgres://ledger-primary.internal.example:5432/ledger_production_eu_west_3
+                <span class="uk-approval__why"
+                  >to clear retry_at on every batch before the new worker
+                  starts.</span
+                >
+              </p>
+              <pre class="uk-code">
+pnpm ledger:backfill --env production \
+  --step 01 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 1"
+  --step 02 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 2"
+  --step 03 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 3"
+  --step 04 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 4"
+  --step 05 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 5"
+  --step 06 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 6"
+  --step 07 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 7"
+  --step 08 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 8"
+  --step 09 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 9"
+  --step 10 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 10"
+  --step 11 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 11"
+  --step 12 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 12"
+  --step 13 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 13"
+  --step 14 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 14"
+  --step 15 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 15"
+  --step 16 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 16"
+  --step 17 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 17"
+  --step 18 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 18"
+  --step 19 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 19"
+  --step 20 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 20"
+  --step 21 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 21"
+  --step 22 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 22"
+  --step 23 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 23"
+  --step 24 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 24"
+  --step 25 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 25"
+  --step 26 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 26"
+  --step 27 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 27"
+  --step 28 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 28"
+  --step 29 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 29"
+  --step 30 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 30"
+  --step 31 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 31"
+  --step 32 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 32"
+  --step 33 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 33"
+  --step 34 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 34"
+  --step 35 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 35"
+  --step 36 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 36"
+  --step 37 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 37"
+  --step 38 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 38"
+  --step 39 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 39"
+  --step 40 "UPDATE ledger_entries SET retry_at = NULL WHERE batch = 40"</pre>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button" data-decision="deny">
+                  Deny <kbd class="uk-kbd">N</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-decision="allow-once"
+                >
+                  Allow once <kbd class="uk-kbd">↵</kbd>
+                </button>
+              </div>
+            </uk-approval-card>
+          </template>
+          <h3>A palette with many results</h3>
+          <p>
+            The list scrolls inside the palette and keeps the selected row in
+            view. Long titles and metadata are cut with an ellipsis. Results
+            that arrive after it opens are filtered as they land. Without a
+            <code>.uk-palette__empty</code> element, it adds "No matches".
+          </p>
+          <template class="g-demo">
+            <uk-command-palette>
+              <dialog class="uk-palette uk-palette--inline" open>
+                <input
+                  class="uk-palette__input"
+                  placeholder="Search sessions and commands"
+                  aria-label="Search"
+                />
+                <ul class="uk-palette__list" style="max-height: 280px">
+                  <li class="uk-palette__heading" data-group="sessions">
+                    Sessions
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw0"
+                    data-group="sessions"
+                    data-state="needs-approval"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="needs-approval"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title"
+                      >payments-reconciliation-nightly-backfill-worker · Allow
+                      pnpm db:migrate --env staging --only
+                      2026_12_16_add_retry_at</span
+                    ><span class="uk-palette__meta"
+                      >Needs approval · build-runner-eu-west-3-large ·
+                      #4120</span
+                    >
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw1"
+                    data-group="sessions"
+                    data-state="needs-answer"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="needs-answer"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title"
+                      >orders-api · Regenerate the stale fixture?</span
+                    ><span class="uk-palette__meta"
+                      >Needs answer · devbox2</span
+                    >
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw2"
+                    data-group="sessions"
+                    data-state="failed"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="failed"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title"
+                      >search-indexer · Exited 137 after 41m</span
+                    ><span class="uk-palette__meta">Failed · devbox1</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw3"
+                    data-group="sessions"
+                    data-state="ready"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">auth · 14 tests added</span
+                    ><span class="uk-palette__meta"
+                      >Ready for review · #398</span
+                    >
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw4"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-1 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw5"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-2 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw6"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-3 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw7"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-4 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw8"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-5 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw9"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-6 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw10"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-7 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw11"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-8 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw12"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-9 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw13"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-10 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw14"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-11 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw15"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-12 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw16"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-13 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw17"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-14 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw18"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-15 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw19"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-16 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw20"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-17 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw21"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-18 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw22"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-19 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw23"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-20 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw24"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-21 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw25"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-22 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw26"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-23 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="rw27"
+                    data-group="sessions"
+                    data-state="done"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="done"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title">archive-24 · Finished</span
+                    ><span class="uk-palette__meta">Done</span>
+                  </li>
+                </ul>
+              </dialog>
+            </uk-command-palette>
+          </template>
+        </section>
         <section class="g-section" id="keyboard-map" data-phase="Inbox">
           <h2>Keyboard map</h2>
           <p>

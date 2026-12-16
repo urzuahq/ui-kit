@@ -1,5 +1,38 @@
 # Changelog
 
+## v1.12.0
+
+- Copy: when the browser refuses the clipboard (an unfocused page or a
+  denied permission), `data-copy` falls back to a selection copy. If that
+  fails too, or `data-copy-from` points at nothing, the button shows
+  `data-state="failed"` and reads "Copy failed" (or `data-failed-label`) for
+  three seconds. `copyText()` and `markCopyFailed()` do the same from script.
+- SessionList, under live updates:
+  - A row that changes section keeps keyboard focus.
+  - While you type a reply, rows hold still and regroup when you leave the
+    field. The text and caret are kept.
+  - Undo brings back a cleared or removed row that was alone in its section.
+    It used to be lost.
+  - Rows only move when their place changes.
+- SessionList empty state: "No sessions", or "Nothing in Ready for review"
+  under a `filter`. A `.uk-session-list__empty` element inside the list
+  supplies your own text.
+- ApprovalCard: moving a card no longer locks it again or closes the rule
+  being edited. A long command scrolls inside the card
+  (`--uk-approval-code-height`, 240px by default) and can be reached with Tab. Long paths wrap.
+- QuestionCard: options that stream in after the card appears are numbered
+  and become toggle buttons. Long questions, labels and paths wrap.
+- CommandPalette: items added while it is open are filtered as they land.
+  It adds a "No matches" message when the page has none. Long metadata is
+  cut with an ellipsis.
+- Keyboard map: no shortcut fires while an input method is composing. Enter
+  that confirms a candidate no longer sends a reply, runs a command or
+  allows an approval.
+- Gallery: a "Real-world content" section with long titles, a long tail, 11
+  options, a 40-line command, empty lists, a busy palette and a live-update
+  button.
+- Contrast check: 1200 pairs.
+
 ## v1.11.0
 
 - Toast placement: `<uk-toast-region position="top-end">` (or

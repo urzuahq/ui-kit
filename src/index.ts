@@ -26,7 +26,12 @@ export {
 export type { BatchDetail } from './components/batch-approval/batch-approval';
 export { BatchApproval } from './components/batch-approval/batch-approval';
 export type { ConfirmDetail } from './components/button/button';
-export { arm, markCopied } from './components/button/button';
+export {
+  arm,
+  copyText,
+  markCopied,
+  markCopyFailed,
+} from './components/button/button';
 export {
   setIndeterminate,
   syncIndeterminate,

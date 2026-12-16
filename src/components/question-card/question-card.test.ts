@@ -110,3 +110,48 @@ describe('<uk-question-card>', () => {
     expect(answer).toEqual(['prod']);
   });
 });
+
+describe('<uk-question-card> with real-world content', () => {
+  it('numbers options that stream in after it appears', async () => {
+    const card = mount();
+    const list = card.querySelector('.uk-options')!;
+    for (const label of ['Gamma', 'Delta']) {
+      list.insertAdjacentHTML(
+        'beforeend',
+        `<li><button class="uk-option"><span class="uk-option__num"></span><span class="uk-option__body"><span class="uk-option__label">${label}</span></span></button></li>`
+      );
+    }
+    await Promise.resolve();
+    const options = [...card.querySelectorAll<HTMLElement>('.uk-option')];
+    expect(
+      options.map(o => o.querySelector('.uk-option__num')?.textContent)
+    ).toEqual(['1', '2', '3', '4']);
+    expect(options[3]?.getAttribute('aria-pressed')).toBe('false');
+    expect(options[3]?.getAttribute('type')).toBe('button');
+  });
+
+  it('numbers only the first nine of many options', () => {
+    render(
+      `<uk-question-card><ol class="uk-options">${Array.from(
+        { length: 12 },
+        (_, i) =>
+          `<li><button class="uk-option"><span class="uk-option__num"></span><span class="uk-option__label">Option ${i + 1}</span></button></li>`
+      ).join('')}</ol></uk-question-card>`
+    );
+    const nums = [...document.querySelectorAll('.uk-option__num')].map(
+      n => n.textContent
+    );
+    expect(nums.slice(0, 9)).toEqual([
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+      '6',
+      '7',
+      '8',
+      '9',
+    ]);
+    expect(nums.slice(9)).toEqual(['', '', '']);
+  });
+});

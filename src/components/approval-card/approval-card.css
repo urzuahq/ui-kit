@@ -110,3 +110,13 @@
   background: var(--uk-accent-fill);
   color: var(--uk-text-on-fill);
 }
+
+.uk-approval__what,
+.uk-approval__why {
+  overflow-wrap: anywhere;
+}
+
+/* A long command scrolls inside the card so the decisions stay in view. */
+.uk-approval .uk-code {
+  max-height: var(--uk-approval-code-height, 240px);
+}

@@ -297,3 +297,17 @@
     border: 1px solid CanvasText;
   }
 }
+
+.uk-session-list__empty {
+  margin: 0;
+  padding: var(--uk-space-16) var(--uk-space-12);
+  border: 1px dashed var(--uk-border-default);
+  border-radius: var(--uk-radius-md);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+  text-align: center;
+}
+
+.uk-session-list__empty[hidden] {
+  display: none;
+}

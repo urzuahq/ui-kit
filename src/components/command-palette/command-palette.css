@@ -155,3 +155,10 @@
     outline: 2px solid Highlight;
   }
 }
+
+.uk-palette__meta {
+  flex-shrink: 1;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

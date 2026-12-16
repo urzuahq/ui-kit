@@ -35,6 +35,8 @@ export class CommandPalette extends HTMLElement {
     class: 'uk-palette__filters',
     'aria-live': 'polite',
   });
+  private observer: MutationObserver | null = null;
+  private refreshQueued = false;
 
   connectedCallback(): void {
     const { dialog, input, list } = this;
@@ -46,6 +48,25 @@ export class CommandPalette extends HTMLElement {
     input.setAttribute('aria-expanded', 'true');
     input.setAttribute('autocomplete', 'off');
     if (!this.contains(this.filters)) input.after(this.filters);
+    if (!this.querySelector('.uk-palette__empty')) {
+      list.after(
+        el(
+          'p',
+          { class: 'uk-palette__empty', role: 'status', hidden: '' },
+          'No matches'
+        )
+      );
+    }
+    // Items may arrive after the palette opens; re-filter once per batch.
+    this.observer ??= new MutationObserver(() => {
+      if (this.refreshQueued) return;
+      this.refreshQueued = true;
+      queueMicrotask(() => {
+        this.refreshQueued = false;
+        this.filter();
+      });
+    });
+    this.observer.observe(list, { childList: true, subtree: true });
     input.addEventListener('input', this.filter);
     dialog.addEventListener('keydown', this.onKeyDown);
     list.addEventListener('click', this.onClick);
@@ -58,6 +79,7 @@ export class CommandPalette extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    this.observer?.disconnect();
     this.input?.removeEventListener('input', this.filter);
     this.dialog?.removeEventListener('keydown', this.onKeyDown);
     this.list?.removeEventListener('click', this.onClick);

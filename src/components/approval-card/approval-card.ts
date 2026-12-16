@@ -52,6 +52,7 @@ function clock(at: Date): string {
 export class ApprovalCard extends HTMLElement {
   private lockTimer: ReturnType<typeof setTimeout> | null = null;
   private popEscape: (() => void) | null = null;
+  private shown = false;
   private submitted = el('p', {
     class: 'uk-approval__submitted',
     hidden: '',
@@ -63,7 +64,15 @@ export class ApprovalCard extends HTMLElement {
     if (!this.hasAttribute('tabindex')) this.tabIndex = 0;
     if (!this.getAttribute('role')) this.setAttribute('role', 'group');
     if (!this.contains(this.submitted)) this.append(this.submitted);
-    if (!this.hasAttribute('data-decided')) {
+    // The command scrolls when long, so keyboard users must be able to reach it.
+    for (const code of this.querySelectorAll<HTMLElement>('.uk-code')) {
+      if (!code.hasAttribute('tabindex')) code.tabIndex = 0;
+      if (!code.hasAttribute('aria-label'))
+        code.setAttribute('aria-label', 'Command');
+    }
+    // Only the first appearance locks: a list moving the card must not lock it again.
+    if (!this.shown && !this.hasAttribute('data-decided')) {
+      this.shown = true;
       this.setLocked(true);
       this.lockTimer = setTimeout(() => this.setLocked(false), LOCK_MS);
     }
@@ -86,8 +95,15 @@ export class ApprovalCard extends HTMLElement {
   }
 
   disconnectedCallback(): void {
-    if (this.lockTimer) clearTimeout(this.lockTimer);
-    this.closePolicy();
+    // A move reconnects at once; keep the rule being edited unless the card is really gone.
+    queueMicrotask(() => {
+      if (this.isConnected) return;
+      this.shown = false;
+      if (this.lockTimer) clearTimeout(this.lockTimer);
+      this.lockTimer = null;
+      this.setLocked(false);
+      this.closePolicy();
+    });
     this.removeEventListener('click', this.onClick);
     this.removeEventListener('keydown', this.onKeyDown);
     this.removeEventListener('uk-hold', this.onHold);

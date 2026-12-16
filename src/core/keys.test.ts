@@ -78,3 +78,17 @@ describe('escape layers', () => {
     expect(handleEscape()).toBe(false);
   });
 });
+
+describe('input methods', () => {
+  it('ignores every shortcut while composing', () => {
+    expect(
+      matches(ev({ key: 'Enter', code: 'Enter', isComposing: true }), 'enter')
+    ).toBe(false);
+    expect(
+      matches(ev({ key: 'Process', code: 'KeyN', keyCode: 229 }), 'n')
+    ).toBe(false);
+    expect(
+      digitOf(ev({ key: '1', code: 'Digit1', isComposing: true }))
+    ).toBeNull();
+  });
+});

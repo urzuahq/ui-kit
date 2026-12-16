@@ -296,6 +296,16 @@ function mountControls(): void {
       },
     });
   });
+  document.addEventListener('click', event => {
+    const button = (event.target as Element).closest('[data-g-live]');
+    const row = button?.parentElement?.querySelector<HTMLElement>(
+      '.uk-session[data-live]'
+    );
+    if (!row) return;
+    row.dataset.state =
+      row.dataset.state === 'working' ? 'needs-answer' : 'working';
+    row.dataset.since = String(Date.now());
+  });
   for (const el of document.querySelectorAll('[data-version]')) {
     el.textContent = __VERSION__;
   }

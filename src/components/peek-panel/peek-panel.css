@@ -56,3 +56,7 @@
   justify-content: flex-end;
   gap: var(--uk-space-8);
 }
+
+.uk-peek__question {
+  overflow-wrap: anywhere;
+}

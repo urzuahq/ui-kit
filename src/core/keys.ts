@@ -47,11 +47,17 @@ function eventKey(event: KeyboardEvent): string {
   return event.key.toLowerCase();
 }
 
+/** True while an input method is composing; Enter then confirms a candidate, not a shortcut. */
+export function isComposing(event: KeyboardEvent): boolean {
+  return event.isComposing || event.keyCode === 229;
+}
+
 export function matches(
   event: KeyboardEvent,
   combo: string | Combo,
   apple: boolean = isApple()
 ): boolean {
+  if (isComposing(event)) return false;
   const c = typeof combo === 'string' ? parseCombo(combo) : combo;
   const wantMeta = apple ? c.mod : false;
   const wantCtrl = apple ? c.ctrl : c.mod || c.ctrl;
@@ -176,6 +182,7 @@ export function digitOf(
   withMod = false,
   apple: boolean = isApple()
 ): number | null {
+  if (isComposing(event)) return null;
   const m = /^Digit([1-9])$/.exec(event.code) ?? /^([1-9])$/.exec(event.key);
   if (!m?.[1]) return null;
   const mod = apple ? event.metaKey : event.ctrlKey;

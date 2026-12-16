@@ -5,6 +5,7 @@ export interface ConfirmDetail {
 }
 
 const COPIED_MS = 1500;
+const FAILED_MS = 3000;
 const ARMED_MS = 4000;
 
 const restore = new WeakMap<HTMLElement, () => void>();
@@ -35,6 +36,62 @@ export function markCopied(button: HTMLElement, label = 'Copied'): void {
   restore.set(button, done);
 }
 
+/** Shows "Copy failed" (or `label`) in the error style for a few seconds. */
+export function markCopyFailed(
+  button: HTMLElement,
+  label = 'Copy failed'
+): void {
+  restore.get(button)?.();
+  const undoLabel = setLabel(button, label);
+  button.dataset.state = 'failed';
+  const timer = setTimeout(done, FAILED_MS);
+  function done(): void {
+    clearTimeout(timer);
+    undoLabel();
+    if (button.dataset.state === 'failed') delete button.dataset.state;
+    restore.delete(button);
+  }
+  restore.set(button, done);
+}
+
+/** Copy through a selected, off-screen textarea: works without clipboard permission or focus. */
+function copyWithSelection(text: string): boolean {
+  const active = document.activeElement as HTMLElement | null;
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.setAttribute('aria-hidden', 'true');
+  area.style.cssText =
+    'position:fixed;inset:0 auto auto 0;width:1px;height:1px;opacity:0;pointer-events:none';
+  document.body.append(area);
+  area.focus({ preventScroll: true });
+  area.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  area.remove();
+  active?.focus({ preventScroll: true });
+  return ok;
+}
+
+/**
+ * Copies `text`, falling back to a selection copy when the clipboard API is
+ * missing or refuses (unfocused document, denied permission). Resolves false
+ * only when both fail.
+ */
+export async function copyText(text: string): Promise<boolean> {
+  try {
+    if (!navigator.clipboard) throw new Error('no clipboard');
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    return copyWithSelection(text);
+  }
+}
+
 /** Puts a two-step button in its armed state; the next press confirms. */
 export function arm(button: HTMLElement, label: string): void {
   restore.get(button)?.();
@@ -54,7 +111,7 @@ export function arm(button: HTMLElement, label: string): void {
   restore.set(button, disarm);
 }
 
-function copyText(button: HTMLElement): string | null {
+function textToCopy(button: HTMLElement): string | null {
   const from = button.dataset.copyFrom;
   if (from) {
     const source = document.querySelector<HTMLElement>(from);
@@ -90,12 +147,17 @@ function onClick(event: MouseEvent): void {
     '[data-copy], [data-copy-from]'
   );
   if (!copyButton) return;
-  const text = copyText(copyButton);
-  if (text === null || !navigator.clipboard) return;
-  void navigator.clipboard.writeText(text).then(
-    () => markCopied(copyButton, copyButton.dataset.copiedLabel || 'Copied'),
-    () => undefined
-  );
+  const text = textToCopy(copyButton);
+  const failed = (): void =>
+    markCopyFailed(copyButton, copyButton.dataset.failedLabel || 'Copy failed');
+  if (text === null) {
+    failed();
+    return;
+  }
+  void copyText(text).then(ok => {
+    if (ok) markCopied(copyButton, copyButton.dataset.copiedLabel || 'Copied');
+    else failed();
+  });
 }
 
 if (typeof document !== 'undefined') {

@@ -89,3 +89,58 @@ describe('<uk-command-palette>', () => {
     expect(p.isOpen).toBe(true);
   });
 });
+
+describe('<uk-command-palette> with real-world content', () => {
+  it('filters items that arrive while it is open', async () => {
+    const p = mount();
+    p.search('deploy');
+    expect(p.visible).toHaveLength(0);
+    p.list!.insertAdjacentHTML(
+      'beforeend',
+      '<li class="uk-palette__item" data-id="d" data-group="c">Deploy preview</li><li class="uk-palette__item" data-id="e" data-group="c">Open logs</li>'
+    );
+    await new Promise(r => setTimeout(r));
+    expect(p.visible.map(i => i.dataset.id)).toEqual(['d']);
+    expect(p.selected?.dataset.id).toBe('d');
+    expect(p.querySelector<HTMLElement>('.uk-palette__empty')?.hidden).toBe(
+      true
+    );
+  });
+
+  it('adds a "No matches" message when the page has none', () => {
+    const p = render(`
+      <uk-command-palette>
+        <dialog class="uk-palette"><input class="uk-palette__input" />
+          <ul class="uk-palette__list"><li class="uk-palette__item" data-id="a">Alpha</li></ul>
+        </dialog>
+      </uk-command-palette>`) as CommandPalette;
+    const empty = p.querySelector<HTMLElement>('.uk-palette__empty')!;
+    expect(empty.hidden).toBe(true);
+    p.search('zzz');
+    expect(empty.hidden).toBe(false);
+    expect(empty.textContent).toBe('No matches');
+  });
+
+  it('does not run a command on the Enter that confirms an input method', () => {
+    const p = mount();
+    let ran = false;
+    p.addEventListener('uk-command', () => (ran = true));
+    key(p.input!, { key: 'Enter', code: 'Enter', isComposing: true });
+    expect(ran).toBe(false);
+  });
+
+  it('keeps up with a thousand items', () => {
+    const p = mount();
+    p.list!.insertAdjacentHTML(
+      'beforeend',
+      Array.from(
+        { length: 1000 },
+        (_, i) =>
+          `<li class="uk-palette__item" data-id="n${i}" data-group="c">Session ${i}</li>`
+      ).join('')
+    );
+    p.refresh();
+    p.search('session 999');
+    expect(p.visible.map(i => i.dataset.id)).toEqual(['n999']);
+  });
+});

@@ -225,3 +225,110 @@ describe('<uk-session-list>', () => {
     ).toBe('needs');
   });
 });
+
+describe('<uk-session-list> with real-world content', () => {
+  const flush = async (ms = 2000): Promise<void> => {
+    await Promise.resolve();
+    vi.advanceTimersByTime(ms);
+    await Promise.resolve();
+  };
+  const sectionOf = (list: SessionList, id: string): string | undefined =>
+    list
+      .querySelector<HTMLElement>(`[data-id="${id}"]`)
+      ?.closest<HTMLElement>('.uk-section')?.dataset.section;
+
+  it('brings back the only row of a section on undo', async () => {
+    render(
+      `<uk-session-list>${row('a', 'working', 10)}${row('b', 'needs-answer', 20)}</uk-session-list>`
+    );
+    const list = document.querySelector('uk-session-list') as SessionList;
+    list.select('b');
+    key(list.querySelector('[data-id="b"]')!, { key: 'e', code: 'KeyE' });
+    await flush(1600);
+    const b = list.querySelector<HTMLElement>('[data-id="b"]');
+    expect(b?.isConnected).toBe(true);
+    expect(b?.closest<HTMLElement>('.uk-section')?.hidden).toBe(true);
+    key(list, { key: 'Escape', code: 'Escape' });
+    await flush();
+    expect(order(list)).toEqual(['b', 'a']);
+    expect(sectionOf(list, 'b')).toBe('needs');
+  });
+
+  it('keeps focus on a row that changes section under it', async () => {
+    render(
+      `<uk-session-list>${row('a', 'working', 10)}${row('b', 'needs-answer', 20)}</uk-session-list>`
+    );
+    const list = document.querySelector('uk-session-list') as SessionList;
+    list.select('a');
+    const a = list.querySelector<HTMLElement>('[data-id="a"]')!;
+    a.dataset.state = 'needs-approval';
+    await flush();
+    expect(sectionOf(list, 'a')).toBe('needs');
+    expect(document.activeElement).toBe(a);
+  });
+
+  it('waits until a reply is finished before moving rows', async () => {
+    const list = mount();
+    list.select('ask');
+    key(list, { key: ' ', code: 'Space' });
+    const reply = list.querySelector<HTMLTextAreaElement>('textarea.uk-reply')!;
+    reply.focus();
+    reply.value = 'Half a thought';
+    reply.setSelectionRange(4, 4);
+    list.querySelector<HTMLElement>('[data-id="work"]')!.dataset.state =
+      'failed';
+    await flush(5000);
+    expect(sectionOf(list, 'work')).toBe('working');
+    expect(document.activeElement).toBe(reply);
+    reply.blur();
+    reply.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    await flush();
+    expect(sectionOf(list, 'work')).toBe('needs');
+    expect(reply.value).toBe('Half a thought');
+  });
+
+  it('says so when there is nothing to show', async () => {
+    render('<uk-session-list></uk-session-list>');
+    const list = document.querySelector('uk-session-list') as SessionList;
+    const empty = list.querySelector<HTMLElement>('.uk-session-list__empty')!;
+    expect(empty.hidden).toBe(false);
+    expect(empty.textContent).toBe('No sessions');
+    expect(empty.getAttribute('role')).toBe('status');
+    list.append(render(row('a', 'working', 10)) as HTMLElement);
+    await flush();
+    expect(empty.hidden).toBe(true);
+    list.setAttribute('filter', 'review');
+    expect(empty.hidden).toBe(false);
+    expect(empty.textContent).toBe('Nothing in Ready for review');
+    list.removeAttribute('filter');
+    expect(empty.hidden).toBe(true);
+  });
+
+  it('keeps empty-state text from the page', () => {
+    render(
+      '<uk-session-list><p class="uk-session-list__empty">Start a session with N</p></uk-session-list>'
+    );
+    const empty = document.querySelector<HTMLElement>(
+      '.uk-session-list__empty'
+    )!;
+    expect(empty.hidden).toBe(false);
+    document.querySelector('uk-session-list')!.setAttribute('filter', 'needs');
+    expect(empty.textContent).toBe('Start a session with N');
+  });
+
+  it('handles hundreds of rows', () => {
+    const states = ['working', 'needs-answer', 'done', 'ready', 'failed'];
+    render(
+      `<uk-session-list>${Array.from({ length: 300 }, (_, i) =>
+        row(`s${i}`, states[i % states.length]!, i + 1)
+      ).join('')}</uk-session-list>`
+    );
+    const list = document.querySelector('uk-session-list') as SessionList;
+    expect(list.counts.total).toBe(300);
+    expect(list.querySelectorAll('.uk-session__digit')).toHaveLength(9);
+    const first = list.visibleRows()[0]!.dataset.id;
+    expect(list.selected).toBe(first);
+    for (let i = 0; i < 20; i += 1) key(list, { key: 'j', code: 'KeyJ' });
+    expect(list.selected).toBe(list.visibleRows()[20]?.dataset.id);
+  });
+});

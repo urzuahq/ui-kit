@@ -110,6 +110,7 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   ...across('go.fill', 3, 'go button boundary'),
   ...['bg.raised', 'bg.surface', 'bg.canvas'].map(bg => ({ fg: 'status.needs.text', on: ['status.needs.tint', bg], min: 4.5, use: 'armed button' })),
   ...across('status.done.text', 4.5, 'copied button', ['bg.raised']),
+  ...['bg.raised', 'bg.surface', 'bg.canvas'].map(bg => ({ fg: 'status.error.text', on: ['status.error.tint', bg], min: 4.5, use: 'copy failed button' })),
   { fg: 'text.primary', on: ['bg.inset', 'bg.surface'], min: 4.5, use: 'inline code' },
   { fg: 'text.primary', on: ['bg.inset', 'bg.canvas'], min: 4.5, use: 'inline code' },
   { fg: 'text.secondary', on: ['bg.surface'], min: 4.5, use: 'code block head, prose table head' },

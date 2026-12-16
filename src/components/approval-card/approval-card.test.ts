@@ -169,3 +169,55 @@ describe('<uk-approval-card>', () => {
     });
   });
 });
+
+describe('<uk-approval-card> in a live list', () => {
+  const policyCard = (): ApprovalCard => {
+    render(`
+      <div id="a"><uk-approval-card>
+        <pre class="uk-code">pnpm db:migrate --env staging</pre>
+        <fieldset class="uk-policy" hidden><input name="pattern"><p class="uk-policy__matches"></p></fieldset>
+        <div class="uk-approval__actions">
+          <button data-decision="allow-once">Allow once</button>
+          <button data-decision="always-allow">Always allow</button>
+        </div>
+      </uk-approval-card></div>`);
+    return document.querySelector('uk-approval-card') as ApprovalCard;
+  };
+
+  it('keeps an open rule and stays unlocked when moved', async () => {
+    const card = policyCard();
+    vi.advanceTimersByTime(500);
+    card.querySelector<HTMLElement>('[data-decision="always-allow"]')!.click();
+    const input = card.querySelector<HTMLInputElement>('[name=pattern]')!;
+    input.value = 'pnpm db:*';
+    document.body.append(card);
+    await Promise.resolve();
+    expect(card.policyOpen).toBe(true);
+    expect(card.locked).toBe(false);
+    expect(input.value).toBe('pnpm db:*');
+  });
+
+  it('closes the rule and locks again when it comes back later', async () => {
+    const card = policyCard();
+    vi.advanceTimersByTime(500);
+    card.querySelector<HTMLElement>('[data-decision="always-allow"]')!.click();
+    card.remove();
+    await Promise.resolve();
+    expect(card.policyOpen).toBe(false);
+    document.body.append(card);
+    expect(card.locked).toBe(true);
+  });
+
+  it('lets the keyboard reach a long command', () => {
+    const code = policyCard().querySelector<HTMLElement>('.uk-code')!;
+    expect(code.tabIndex).toBe(0);
+    expect(code.getAttribute('aria-label')).toBe('Command');
+  });
+
+  it('does not decide while an input method is composing', () => {
+    const card = policyCard();
+    vi.advanceTimersByTime(500);
+    press(card, { key: 'Enter', code: 'Enter', isComposing: true });
+    expect(card.hasAttribute('data-decided')).toBe(false);
+  });
+});

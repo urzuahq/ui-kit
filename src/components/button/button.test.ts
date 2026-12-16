@@ -73,6 +73,7 @@ describe('copied state', () => {
   });
 
   it('copies data-copy text on click', async () => {
+    document.execCommand = vi.fn().mockReturnValue(false);
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText },
@@ -84,5 +85,75 @@ describe('copied state', () => {
     button.click();
     expect(writeText).toHaveBeenCalledWith('feat/billing-retry');
     await vi.waitFor(() => expect(button.dataset.state).toBe('copied'));
+  });
+
+  const refuse = (): ReturnType<typeof vi.fn> => {
+    const writeText = vi
+      .fn()
+      .mockRejectedValue(
+        new DOMException('Document is not focused.', 'NotAllowedError')
+      );
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+    return writeText;
+  };
+
+  it('falls back to a selection copy when the clipboard API refuses', async () => {
+    refuse();
+    let copied = '';
+    document.execCommand = vi.fn(() => {
+      copied = (document.activeElement as HTMLTextAreaElement).value;
+      return true;
+    });
+    const button = render(
+      '<button class="uk-btn" data-copy="feat/billing-retry">Copy</button>'
+    ) as HTMLButtonElement;
+    button.focus();
+    button.click();
+    await vi.waitFor(() => expect(button.dataset.state).toBe('copied'));
+    expect(document.execCommand).toHaveBeenCalledWith('copy');
+    expect(copied).toBe('feat/billing-retry');
+    expect(document.querySelector('textarea')).toBeNull();
+    expect(document.activeElement).toBe(button);
+  });
+
+  it('falls back when there is no clipboard API at all', async () => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: undefined,
+      configurable: true,
+    });
+    document.execCommand = vi.fn().mockReturnValue(true);
+    const button = render(
+      '<button class="uk-btn" data-copy="x">Copy</button>'
+    ) as HTMLButtonElement;
+    button.click();
+    await vi.waitFor(() => expect(button.dataset.state).toBe('copied'));
+  });
+
+  it('says "Copy failed" when both ways fail, then recovers', async () => {
+    refuse();
+    document.execCommand = vi.fn(() => {
+      throw new Error('blocked');
+    });
+    const button = render(
+      '<button class="uk-btn" data-copy="x" data-failed-label="Couldn\'t copy">Copy</button>'
+    ) as HTMLButtonElement;
+    button.click();
+    await vi.waitFor(() => expect(button.dataset.state).toBe('failed'));
+    expect(button.textContent).toBe("Couldn't copy");
+    vi.advanceTimersByTime(3000);
+    expect(button.dataset.state).toBeUndefined();
+    expect(button.textContent).toBe('Copy');
+  });
+
+  it('fails visibly when data-copy-from points at nothing', () => {
+    const button = render(
+      '<button class="uk-btn" data-copy-from="#missing">Copy</button>'
+    ) as HTMLButtonElement;
+    button.click();
+    expect(button.dataset.state).toBe('failed');
+    expect(button.textContent).toBe('Copy failed');
   });
 });

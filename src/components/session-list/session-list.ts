@@ -8,6 +8,7 @@ import {
   digitOf,
   handleEscape,
   isApple,
+  isComposing,
   pushEscape,
 } from '../../core/keys';
 import {
@@ -19,6 +20,7 @@ import {
   resetOptions,
 } from '../../core/options';
 import { formatAge, parseSince } from '../../core/time';
+import { SECTIONS } from '../../states';
 import type { UndoBar } from '../undo-bar/undo-bar';
 import {
   countSessions,
@@ -33,6 +35,27 @@ const DOUBLE_PRESS_MS = 600;
 
 interface Row extends SessionLike {
   el: HTMLElement;
+}
+
+/** Puts `nodes` in order before `ref`, moving only those out of place so focus survives. */
+function placeInOrder(
+  parent: Node,
+  nodes: readonly Node[],
+  ref: Node | null
+): void {
+  let next = ref;
+  for (let i = nodes.length - 1; i >= 0; i -= 1) {
+    const node = nodes[i] as Node;
+    if (node.parentNode !== parent || node.nextSibling !== next)
+      parent.insertBefore(node, next);
+    next = node;
+  }
+}
+
+function isField(node: Element | null): boolean {
+  return !!node?.matches(
+    'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
+  );
 }
 
 export interface SessionEventDetail {
@@ -61,7 +84,9 @@ export class SessionList extends HTMLElement {
   private frozenUntil = 0;
   private regroupTimer: ReturnType<typeof setTimeout> | null = null;
   private lastBackspace = 0;
+  private regroupWhenIdle = false;
   private sectionIds = new Map<string, string>();
+  private empty: HTMLElement | null = null;
 
   connectedCallback(): void {
     this.classList.add('uk-session-list');
@@ -69,7 +94,12 @@ export class SessionList extends HTMLElement {
     if (!this.getAttribute('aria-label'))
       this.setAttribute('aria-label', 'Sessions');
     this.undo.classList.add('uk-session-list__undo');
-    this.append(this.undo);
+    this.empty =
+      this.querySelector<HTMLElement>(':scope > .uk-session-list__empty') ??
+      el('p', { class: 'uk-session-list__empty', hidden: '' });
+    this.empty.dataset.text ??= this.empty.textContent?.trim() ?? '';
+    this.empty.setAttribute('role', 'status');
+    this.append(this.empty, this.undo);
     this.addEventListener('keydown', this.onKeyDown);
     this.addEventListener('keyup', this.onKeyUp);
     this.addEventListener('click', this.onClick);
@@ -136,25 +166,48 @@ export class SessionList extends HTMLElement {
 
   regroup(): void {
     this.observer?.disconnect();
+    const active = this.contains(document.activeElement)
+      ? (document.activeElement as HTMLElement)
+      : null;
+    const caret =
+      active instanceof HTMLTextAreaElement ||
+      active instanceof HTMLInputElement
+        ? [active.selectionStart, active.selectionEnd]
+        : null;
     const rows = this.readRows();
-    for (const old of this.querySelectorAll(':scope > .uk-section')) {
-      if (!old.querySelector('.uk-session')) old.remove();
-    }
     const groups = groupSessions(rows);
-    const fragment = document.createDocumentFragment();
-    groups.forEach(group => {
+    const sections = groups.map(group => {
       const section = this.sectionFor(
         group.id,
         group.label,
         group.items.length
       );
       const body = section.querySelector('.uk-section__rows') as HTMLElement;
-      body.append(...group.items.map(r => r.el));
-      fragment.append(section);
+      placeInOrder(
+        body,
+        group.items.map(r => r.el),
+        null
+      );
+      return section;
     });
-    for (const stale of this.querySelectorAll(':scope > .uk-section'))
-      stale.remove();
-    this.insertBefore(fragment, this.undo);
+    placeInOrder(this, sections, this.empty);
+    // Sections left over hold only dismissed rows waiting out their undo window.
+    for (const stale of this.querySelectorAll<HTMLElement>(
+      ':scope > .uk-section'
+    )) {
+      if (sections.includes(stale)) continue;
+      if (stale.querySelector('.uk-session')) stale.hidden = true;
+      else stale.remove();
+    }
+    if (active?.isConnected && document.activeElement !== active) {
+      active.focus({ preventScroll: true });
+      if (
+        caret &&
+        (active instanceof HTMLTextAreaElement ||
+          active instanceof HTMLInputElement)
+      )
+        active.setSelectionRange(caret[0] ?? null, caret[1] ?? null);
+    }
     rows.forEach((row, i) => this.syncRow(row, i));
     this.numberRows();
 
@@ -183,6 +236,15 @@ export class SessionList extends HTMLElement {
       this.regroupTimer = null;
       if (Date.now() < this.frozenUntil) {
         this.scheduleRegroup();
+        return;
+      }
+      // Never move rows while someone is typing a reply; regroup when they leave the field.
+      if (
+        isField(
+          this.contains(document.activeElement) ? document.activeElement : null
+        )
+      ) {
+        this.regroupWhenIdle = true;
         return;
       }
       this.regroup();
@@ -228,6 +290,7 @@ export class SessionList extends HTMLElement {
     );
     const section =
       existing ?? el('section', { class: 'uk-section', 'data-section': id });
+    section.hidden = false;
     let headerId = this.sectionIds.get(id);
     if (!headerId) {
       headerId = nextId('uk-section');
@@ -235,31 +298,45 @@ export class SessionList extends HTMLElement {
     }
     section.setAttribute('role', 'group');
     section.setAttribute('aria-labelledby', headerId);
-    const header = el(
-      'h3',
-      { class: 'uk-section__header', id: headerId },
-      el('span', {}, label),
-      el('span', { class: 'uk-section__count' }, String(count))
+    // Update in place: replacing the rows container would blur a focused row.
+    let header = section.querySelector<HTMLElement>(
+      ':scope > .uk-section__header'
     );
-    const rows =
-      section.querySelector<HTMLElement>('.uk-section__rows') ??
-      el('div', { class: 'uk-section__rows' });
-    const children: Node[] = [header, rows];
+    if (!header) {
+      header = el(
+        'h3',
+        { class: 'uk-section__header' },
+        el('span', {}),
+        el('span', { class: 'uk-section__count' })
+      );
+      section.prepend(header);
+    }
+    header.id = headerId;
+    const [name, tally] = header.children;
+    if (name && name.textContent !== label) name.textContent = label;
+    if (tally && tally.textContent !== String(count))
+      tally.textContent = String(count);
+    let rows = section.querySelector<HTMLElement>(':scope > .uk-section__rows');
+    if (!rows) {
+      rows = el('div', { class: 'uk-section__rows' });
+      header.after(rows);
+    }
     if (id === 'more') {
       const expanded = section.hasAttribute('data-expanded');
-      const toggle = el(
-        'button',
-        {
+      let toggle = section.querySelector<HTMLElement>(
+        ':scope > .uk-section__more'
+      );
+      if (!toggle) {
+        toggle = el('button', {
           class: 'uk-btn uk-btn--quiet uk-section__more',
           type: 'button',
-          'aria-expanded': String(expanded),
           'data-action': 'toggle-more',
-        },
-        expanded ? 'Show less' : `… ${count} more`
-      );
-      children.push(toggle);
+        });
+        section.append(toggle);
+      }
+      toggle.setAttribute('aria-expanded', String(expanded));
+      toggle.textContent = expanded ? 'Show less' : `… ${count} more`;
     }
-    section.replaceChildren(...children);
     return section;
   }
 
@@ -329,10 +406,23 @@ export class SessionList extends HTMLElement {
         section.dataset.match = '';
       else delete section.dataset.match;
     }
+    this.updateEmpty(filter);
     const selected = this.selectedId ? this.rowById(this.selectedId) : null;
     if (filter && selected && !this.visibleRows().includes(selected)) {
       this.select(this.visibleRows()[0]?.dataset.id ?? null, false);
     }
+  }
+
+  private updateEmpty(filter: string | null): void {
+    const empty = this.empty;
+    if (!empty) return;
+    const shown = [
+      ...this.querySelectorAll<HTMLElement>(':scope > .uk-section'),
+    ].some(s => !s.hidden && (!filter || s.hasAttribute('data-match')));
+    empty.hidden = shown;
+    if (shown || empty.dataset.text) return;
+    const label = SECTIONS.find(s => s.id === filter)?.label;
+    empty.textContent = label ? `Nothing in ${label}` : 'No sessions';
   }
 
   private move(delta: number): void {
@@ -534,6 +624,13 @@ export class SessionList extends HTMLElement {
 
   private onFocusOut = (event: FocusEvent): void => {
     if (!this.contains(event.relatedTarget as Node)) delete this.dataset.hints;
+    if (
+      this.regroupWhenIdle &&
+      !isField(event.relatedTarget as Element | null)
+    ) {
+      this.regroupWhenIdle = false;
+      this.scheduleRegroup();
+    }
   };
 
   private onKeyUp = (event: KeyboardEvent): void => {
@@ -568,6 +665,7 @@ export class SessionList extends HTMLElement {
       if (
         event.key === 'Enter' &&
         !event.shiftKey &&
+        !isComposing(event) &&
         row &&
         this.peekRow === row
       ) {

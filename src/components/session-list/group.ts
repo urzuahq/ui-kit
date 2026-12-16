@@ -32,7 +32,9 @@ export function groupSessions<T extends SessionLike>(
   const buckets = new Map<SectionId, T[]>();
   for (const s of sessions) {
     const id = sectionOf(s);
-    buckets.set(id, [...(buckets.get(id) ?? []), s]);
+    const bucket = buckets.get(id);
+    if (bucket) bucket.push(s);
+    else buckets.set(id, [s]);
   }
   return SECTIONS.flatMap(section => {
     const items = buckets.get(section.id);

@@ -28,12 +28,16 @@ export interface AnswerDetail {
 export class QuestionCard extends HTMLElement {
   private undo: UndoBar | null = null;
   private sent = el('p', { class: 'uk-qcard__sent', hidden: '' });
+  private observer: MutationObserver | null = null;
 
   connectedCallback(): void {
     this.classList.add('uk-qcard');
     if (!this.hasAttribute('tabindex')) this.tabIndex = 0;
     if (!this.getAttribute('role')) this.setAttribute('role', 'group');
     whenParsed(() => prepareOptions(this));
+    // Options can stream in after the card appears.
+    this.observer ??= new MutationObserver(() => prepareOptions(this));
+    this.observer.observe(this, { childList: true, subtree: true });
     if (!this.contains(this.sent)) this.append(this.sent);
     this.undo = this.querySelector('uk-undo-bar');
     if (!this.undo) {
@@ -46,6 +50,7 @@ export class QuestionCard extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    this.observer?.disconnect();
     this.removeEventListener('click', this.onClick);
     this.removeEventListener('keydown', this.onKeyDown);
     this.removeEventListener('uk-hold', this.onHold);
