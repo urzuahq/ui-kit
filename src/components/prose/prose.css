@@ -1,0 +1,183 @@
+/*
+ * Code blocks and prose. `.uk-code` is a bare <pre>; `.uk-codeblock` adds a
+ * head with a file name and actions. `.uk-prose` styles plain server HTML
+ * (headings, lists, tables, pre and code) without a class on every element.
+ */
+
+.uk-code,
+.uk-codeblock pre,
+.uk-prose pre {
+  margin: 0;
+  padding: var(--uk-space-10) var(--uk-space-12);
+  overflow: auto;
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-canvas);
+  color: var(--uk-text-secondary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+.uk-code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.uk-codeblock pre,
+.uk-prose pre {
+  white-space: pre;
+}
+
+.uk-codeblock--wrap pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.uk-codeblock pre code,
+.uk-prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.uk-codeblock {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-canvas);
+}
+
+.uk-codeblock pre {
+  border: 0;
+  border-radius: 0;
+}
+
+.uk-codeblock__head {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  min-height: var(--uk-size-control);
+  padding: 0 var(--uk-space-4) 0 var(--uk-space-12);
+  border-bottom: 1px solid var(--uk-border-subtle);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+}
+
+.uk-codeblock__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--uk-font-mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:is(.uk-code-inline, .uk-prose :not(pre) > code) {
+  padding: 1px var(--uk-space-4);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-bg-inset);
+  color: var(--uk-text-primary);
+  font-family: var(--uk-font-mono);
+  font-size: 0.9em;
+}
+
+.uk-prose {
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-14);
+  line-height: 1.6;
+}
+
+.uk-prose > * + * {
+  margin-block-start: var(--uk-space-12);
+}
+
+.uk-prose > * {
+  margin-block-end: 0;
+}
+
+.uk-prose :is(h1, h2, h3, h4) {
+  margin-block-start: var(--uk-space-24);
+  line-height: 1.25;
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-prose h1 {
+  font-size: var(--uk-text-20);
+}
+
+.uk-prose h2 {
+  font-size: var(--uk-text-17);
+}
+
+.uk-prose :is(h3, h4) {
+  font-size: var(--uk-text-15);
+}
+
+.uk-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.uk-prose a {
+  color: var(--uk-accent-text);
+  text-underline-offset: 2px;
+}
+
+.uk-prose :is(ul, ol) {
+  padding-inline-start: var(--uk-space-24);
+}
+
+.uk-prose li + li {
+  margin-block-start: var(--uk-space-4);
+}
+
+.uk-prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--uk-space-12);
+  border-inline-start: var(--uk-line-thick) solid var(--uk-border-strong);
+  color: var(--uk-text-secondary);
+}
+
+.uk-prose hr {
+  border: 0;
+  border-top: 1px solid var(--uk-border-subtle);
+}
+
+.uk-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.uk-prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--uk-text-13);
+}
+
+.uk-prose :is(th, td) {
+  padding: var(--uk-space-6) var(--uk-space-12);
+  border: 1px solid var(--uk-border-subtle);
+  text-align: start;
+  vertical-align: top;
+}
+
+.uk-prose th {
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-semibold);
+}
+
+@media (forced-colors: active) {
+  :is(.uk-code-inline, .uk-prose :not(pre) > code) {
+    border-color: CanvasText;
+  }
+}

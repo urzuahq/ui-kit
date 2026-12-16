@@ -95,4 +95,10 @@ describe('toast()', () => {
     ).click();
     expect(heard).toEqual(['timeout', 'close']);
   });
+
+  it('places a new region where asked', () => {
+    toast({ message: 'Saved', position: 'top-end' });
+    const region = document.querySelector('uk-toast-region') as HTMLElement;
+    expect(region.getAttribute('position')).toBe('top-end');
+  });
 });

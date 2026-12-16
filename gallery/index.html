@@ -395,7 +395,9 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
             escalating signal, not more motion. For freeform words outside the
             14 states (queued, medium, waiting), use
             <code>state="tag"</code> with a <code>label</code>: a neutral word
-            with no glyph and no tone.
+            with no glyph and no tone. <code>state="risk-high"</code>,
+            <code>risk-medium</code> and <code>risk-low</code> show three, two
+            or one filled bars beside the words.
           </p>
           <template class="g-demo">
             <div class="g-stack">
@@ -419,6 +421,15 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                 overdue-after="1800"
               ></uk-state-label>
               <uk-state-label state="tag" label="queued"></uk-state-label>
+              <uk-state-label state="risk-high"></uk-state-label>
+              <uk-state-label state="risk-medium"></uk-state-label>
+              <uk-state-label state="risk-low"></uk-state-label>
+              <span class="uk-state" data-tone="needs" data-state="risk-medium">
+                <span class="uk-risk" data-level="medium" aria-hidden="true"
+                  ><i></i><i></i><i></i
+                ></span>
+                <span class="uk-state__label">Medium risk</span>
+              </span>
               <uk-state-label
                 state="tag"
                 label="waiting"
@@ -504,6 +515,48 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
               </div>
             </div>
           </template>
+          <h3>Go, armed and copied</h3>
+          <p>
+            <code>uk-btn--go</code> is the proceed action. A button with
+            <code>data-confirm="Press again to stop"</code> arms on the first
+            press (the label says what the next press does), confirms on the
+            second with <code>uk-confirm</code>, and disarms after four seconds,
+            on Esc or on blur. <code>data-copy</code> or
+            <code>data-copy-from</code> copies and shows "Copied" with a check
+            for a moment; <code>markCopied(button)</code> does the same from
+            script. Try the live row, then compare the static states.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="g-row">
+                <button class="uk-btn uk-btn--go" type="button">
+                  Merge PR #482 <kbd class="uk-kbd">↵</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--danger"
+                  type="button"
+                  data-confirm="Press again to stop"
+                >
+                  Stop session
+                </button>
+                <button
+                  class="uk-btn"
+                  type="button"
+                  data-copy="feat/billing-retry"
+                >
+                  Copy branch
+                </button>
+              </div>
+              <div class="g-row">
+                <button class="uk-btn" type="button" data-state="armed">
+                  Press again to stop
+                </button>
+                <button class="uk-btn" type="button" data-state="copied">
+                  Copied
+                </button>
+              </div>
+            </div>
+          </template>
         </section>
 
         <section class="g-section" id="toast" data-phase="Foundation">
@@ -514,7 +567,10 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
             <code>link</code> option adds an anchor. When it leaves, the toast
             calls <code>onDismiss(reason)</code> and fires
             <code>uk-toast-dismiss</code> with the reason: timeout, close,
-            action, link or api.
+            action, link or api. Place the region with
+            <code>position="top-end"</code> (top or bottom, start, center or
+            end) and tune it with <code>--uk-toast-inset</code> and
+            <code>--uk-toast-offset</code>.
           </p>
           <template class="g-demo" data-plain>
             <div class="g-row">
@@ -545,6 +601,13 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                 data-toast='{"title":"Opened","message":"PR #482 is ready for review","tone":"done","link":{"label":"View PR","href":"#pr-panel"}}'
               >
                 Show toast with a link
+              </button>
+              <button
+                class="uk-btn"
+                type="button"
+                data-toast='{"message":"Synced 3 machines","position":"top-end"}'
+              >
+                Show toast top-end
               </button>
             </div>
           </template>
@@ -580,6 +643,71 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                     >View PR</a
                   >
                 </div>
+              </div>
+            </div>
+          </template>
+        </section>
+        <section class="g-section" id="code-prose" data-phase="Foundation">
+          <h2>Code blocks and prose</h2>
+          <p>
+            <code>.uk-code</code> is a bare block; <code>.uk-codeblock</code>
+            adds a head with the file name and a copy button.
+            <code>.uk-prose</code> styles plain server HTML, such as rendered
+            Markdown: headings, lists, quotes, inline code, pre and tables. For
+            data tables with sorting and selection, use <code>.uk-table</code>.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <figure class="uk-codeblock">
+                <figcaption class="uk-codeblock__head">
+                  <span class="uk-codeblock__name"
+                    >src/billing/webhooks/charge.ts</span
+                  >
+                  <button
+                    class="uk-btn uk-btn--quiet"
+                    type="button"
+                    data-copy-from="#code-{{uid}}"
+                  >
+                    Copy
+                  </button>
+                </figcaption>
+                <pre
+                  id="code-{{uid}}"
+                ><code>const key = idempotencyKey(event.id);
+await charges.create({ amount, key });</code></pre>
+              </figure>
+              <div class="uk-prose">
+                <h3>Run summary</h3>
+                <p>
+                  billing-worker fixed the retry bug in
+                  <code>charge.ts</code>. Two checks still need you.
+                </p>
+                <ul>
+                  <li>Webhook tests pass on devbox2.</li>
+                  <li>The migration waits for approval.</li>
+                </ul>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Check</th>
+                      <th>Result</th>
+                      <th>Time</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>unit</td>
+                      <td>Passed</td>
+                      <td>42s</td>
+                    </tr>
+                    <tr>
+                      <td>e2e</td>
+                      <td>Failed</td>
+                      <td>3m 10s</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <pre><code>pnpm test webhooks --run</code></pre>
               </div>
             </div>
           </template>

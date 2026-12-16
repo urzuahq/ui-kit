@@ -72,6 +72,8 @@
   --color-status-merged-tint: var(--uk-status-merged-tint);
   --color-destructive-fill: var(--uk-destructive-fill);
   --color-destructive-fill-hover: var(--uk-destructive-fill-hover);
+  --color-go-fill: var(--uk-go-fill);
+  --color-go-fill-hover: var(--uk-go-fill-hover);
   --color-diff-add-bg: var(--uk-diff-add-bg);
   --color-diff-add-text: var(--uk-diff-add-text);
   --color-diff-add-sign: var(--uk-diff-add-sign);

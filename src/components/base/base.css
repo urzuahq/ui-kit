@@ -141,12 +141,46 @@
   color: var(--uk-text-primary);
 }
 
+.uk-btn--go {
+  border-color: transparent;
+  background: var(--uk-go-fill);
+  color: var(--uk-text-on-fill);
+}
+
+.uk-btn--go:hover {
+  background: var(--uk-go-fill-hover);
+}
+
+/* Armed: the first press of a two-step action. The label says what the next press does. */
+.uk-btn[data-state='armed'] {
+  border-color: var(--uk-status-needs-fill);
+  background: var(--uk-status-needs-tint);
+  color: var(--uk-status-needs-text);
+}
+
+/* Copied: a short-lived success; the label reads "Copied". */
+.uk-btn[data-state='copied'] {
+  color: var(--uk-status-done-text);
+}
+
+.uk-btn[data-state='copied']::before {
+  content: '';
+  width: var(--uk-size-icon);
+  height: var(--uk-size-icon);
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>")
+    center / contain no-repeat;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>")
+    center / contain no-repeat;
+}
+
 .uk-btn .uk-kbd {
   margin-inline-end: calc(var(--uk-space-4) * -1);
 }
 
 .uk-btn--primary .uk-kbd,
 .uk-btn--danger .uk-kbd,
+.uk-btn--go .uk-kbd,
 .uk-approval[data-policy-open] [data-decision='always-allow'] .uk-kbd {
   border-color: #ffffff4d;
   background: #ffffff0d;

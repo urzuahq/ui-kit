@@ -44,6 +44,15 @@ for (const row of rows) {
   console.log(line.trimEnd());
 }
 
+const bundle = fs.readFileSync(path.join(root, 'dist/ui-kit.js'), 'utf8');
+const maps = [...bundle.matchAll(/sourceMappingURL=(\S+)/g)].map(m => m[1]);
+if (maps.length !== 1 || !fs.existsSync(path.join(root, 'dist', maps[0]!))) {
+  console.error(
+    `dist/ui-kit.js must reference exactly one shipped source map; found ${JSON.stringify(maps)}.`
+  );
+  failed = true;
+}
+
 if (failed) {
   console.error(
     'Size budget exceeded. Trim the bundle or raise size-budget.json.'

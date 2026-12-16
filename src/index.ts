@@ -25,6 +25,8 @@ export {
 } from './components/audit-trail/audit-trail';
 export type { BatchDetail } from './components/batch-approval/batch-approval';
 export { BatchApproval } from './components/batch-approval/batch-approval';
+export type { ConfirmDetail } from './components/button/button';
+export { arm, markCopied } from './components/button/button';
 export {
   setIndeterminate,
   syncIndeterminate,
@@ -144,7 +146,8 @@ export {
 } from './components/sparkline/sparkline';
 export type { SpendShare } from './components/spend/spend';
 export { money, SpendMeter } from './components/spend/spend';
-export { StateLabel } from './components/state-label/state-label';
+export type { RiskLevel } from './components/state-label/state-label';
+export { RISK, StateLabel } from './components/state-label/state-label';
 export { StatusGlyph } from './components/status-glyph/status-glyph';
 export type { SelectionDetail } from './components/table/table';
 export { UkTable } from './components/table/table';
@@ -157,6 +160,7 @@ export type {
   ToastHandle,
   ToastLink,
   ToastOptions,
+  ToastPosition,
 } from './components/toast/toast';
 export { toast, ToastRegion } from './components/toast/toast';
 export { Tooltip } from './components/tooltip/tooltip';

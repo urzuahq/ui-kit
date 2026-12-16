@@ -21,6 +21,14 @@ export interface ToastDismissDetail {
   reason: ToastDismissReason;
 }
 
+export type ToastPosition =
+  | 'bottom-center'
+  | 'bottom-start'
+  | 'bottom-end'
+  | 'top-center'
+  | 'top-start'
+  | 'top-end';
+
 export interface ToastOptions {
   message: string;
   /** A leading word that names the outcome, e.g. "Sent", "Failed". */
@@ -30,6 +38,8 @@ export interface ToastOptions {
   link?: ToastLink;
   /** Called once when the toast leaves; the toast also fires `uk-toast-dismiss`. */
   onDismiss?: (reason: ToastDismissReason) => void;
+  /** Where a region created by `toast()` sits; an existing region keeps its own. */
+  position?: ToastPosition;
   /** Milliseconds before it leaves; 0 keeps it until dismissed. */
   duration?: number;
 }
@@ -42,7 +52,8 @@ export interface ToastHandle {
 const LEAVE_MS = 120;
 
 /**
- * `<uk-toast-region>`: a polite live region that stacks toasts bottom-centre.
+ * `<uk-toast-region position="top-end">`: a polite live region that stacks
+ * toasts, bottom centre unless `position` says otherwise.
  * Timers pause while the pointer or focus is inside a toast.
  */
 export class ToastRegion extends HTMLElement {
@@ -176,6 +187,7 @@ export function toast(options: ToastOptions): ToastHandle {
   );
   if (!region) {
     region = document.createElement('uk-toast-region') as ToastRegion;
+    if (options.position) region.setAttribute('position', options.position);
     document.body.append(region);
   }
   return region.show(options);

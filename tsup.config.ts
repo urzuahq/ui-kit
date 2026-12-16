@@ -9,7 +9,6 @@ export default defineConfig([
     sourcemap: true,
     clean: false,
     dts: true,
-    treeshake: true,
     splitting: false,
     outDir: 'dist',
   },

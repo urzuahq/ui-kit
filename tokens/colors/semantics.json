@@ -207,6 +207,16 @@
       "$value": "#a8202e"
     }
   },
+  "go": {
+    "fill": {
+      "$type": "color",
+      "$value": "#1a7f37"
+    },
+    "fill-hover": {
+      "$type": "color",
+      "$value": "#166b2e"
+    }
+  },
   "diff": {
     "add": {
       "bg": {

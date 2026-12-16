@@ -175,6 +175,16 @@
       "$value": "Mark"
     }
   },
+  "go": {
+    "fill": {
+      "$type": "color",
+      "$value": "Highlight"
+    },
+    "fill-hover": {
+      "$type": "color",
+      "$value": "Highlight"
+    }
+  },
   "diff": {
     "add": {
       "text": {

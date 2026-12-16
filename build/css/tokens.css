@@ -73,6 +73,8 @@
   --uk-status-merged-tint: #a371f71a;
   --uk-destructive-fill: #bf3838;
   --uk-destructive-fill-hover: #a82f2f;
+  --uk-go-fill: #1f7a3a;
+  --uk-go-fill-hover: #196a31;
   --uk-diff-add-bg: #30d1581f;
   --uk-diff-add-text: #d6f5df;
   --uk-diff-add-sign: #30d158;
@@ -243,6 +245,8 @@
   --uk-status-merged-tint: #7c4dcc14;
   --uk-destructive-fill: #c42b3a;
   --uk-destructive-fill-hover: #a8202e;
+  --uk-go-fill: #1a7f37;
+  --uk-go-fill-hover: #166b2e;
   --uk-diff-add-bg: #22b3571f;
   --uk-diff-add-text: #174d22;
   --uk-diff-add-sign: #2c7a39;
@@ -322,6 +326,8 @@
     --uk-status-merged-tint: #7c4dcc14;
     --uk-destructive-fill: #c42b3a;
     --uk-destructive-fill-hover: #a8202e;
+    --uk-go-fill: #1a7f37;
+    --uk-go-fill-hover: #166b2e;
     --uk-diff-add-bg: #22b3571f;
     --uk-diff-add-text: #174d22;
     --uk-diff-add-sign: #2c7a39;
@@ -477,6 +483,8 @@
     --uk-status-merged-text: CanvasText;
     --uk-destructive-fill: Mark;
     --uk-destructive-fill-hover: Mark;
+    --uk-go-fill: Highlight;
+    --uk-go-fill-hover: Highlight;
     --uk-diff-add-text: CanvasText;
     --uk-diff-add-sign: CanvasText;
     --uk-diff-del-text: CanvasText;

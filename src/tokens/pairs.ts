@@ -105,4 +105,13 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
 { fg: 'text.secondary', on: ['accent.tint', 'bg.raised'], min: 4.5, use: 'user turn meta' },
 { fg: 'text.muted', on: ['field.bg'], min: 4.5, use: 'composer hint and counter' },
 { fg: 'status.error.text', on: ['status.error.tint', 'bg.surface'], min: 4.5, use: 'log error line level tag' },
+  { fg: 'text.on-fill', on: ['go.fill'], min: 4.5, use: 'go button' },
+  { fg: 'text.on-fill', on: ['go.fill-hover'], min: 4.5, use: 'go button hover' },
+  ...across('go.fill', 3, 'go button boundary'),
+  ...['bg.raised', 'bg.surface', 'bg.canvas'].map(bg => ({ fg: 'status.needs.text', on: ['status.needs.tint', bg], min: 4.5, use: 'armed button' })),
+  ...across('status.done.text', 4.5, 'copied button', ['bg.raised']),
+  { fg: 'text.primary', on: ['bg.inset', 'bg.surface'], min: 4.5, use: 'inline code' },
+  { fg: 'text.primary', on: ['bg.inset', 'bg.canvas'], min: 4.5, use: 'inline code' },
+  { fg: 'text.secondary', on: ['bg.surface'], min: 4.5, use: 'code block head, prose table head' },
+  ...across('border.strong', 1.5, 'risk bar, unfilled (decorative)'),
 ];

@@ -67,4 +67,18 @@ describe('<uk-state-label>', () => {
       false
     );
   });
+
+  it('shows risk levels with words and bars', () => {
+    const label = mount('<uk-state-label state="risk-high"></uk-state-label>');
+    expect(label.textContent).toBe('High risk');
+    expect(label.dataset.tone).toBe('error');
+    expect(label.querySelector('.uk-risk')?.getAttribute('data-level')).toBe(
+      'high'
+    );
+    label.setAttribute('state', 'risk-low');
+    expect(label.textContent).toBe('Low risk');
+    expect(label.querySelectorAll('.uk-risk')).toHaveLength(1);
+    label.setAttribute('state', 'ready');
+    expect(label.querySelector('.uk-risk')).toBeNull();
+  });
 });

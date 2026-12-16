@@ -120,6 +120,10 @@ export default {
           "fill": "var(--uk-destructive-fill)",
           "fill-hover": "var(--uk-destructive-fill-hover)"
         },
+        "go": {
+          "fill": "var(--uk-go-fill)",
+          "fill-hover": "var(--uk-go-fill-hover)"
+        },
         "diff": {
           "add": {
             "bg": "var(--uk-diff-add-bg)",

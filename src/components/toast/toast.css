@@ -1,16 +1,38 @@
-/* Toast: bottom centre, radius md, elevation 2. Lifts above a composer via --uk-toast-offset. */
+/*
+ * Toast: radius md, elevation 2. Bottom centre by default; `position` (or
+ * `data-position`) takes top|bottom-start|center|end. `--uk-toast-inset` is the
+ * gap to the viewport edges and `--uk-toast-offset` adds to the anchored edge,
+ * for example to clear a composer or a header.
+ */
 
 .uk-toast-region {
+  --_inset: var(--uk-toast-inset, var(--uk-space-16));
+  --_from: 8px;
   position: fixed;
   inset-inline: 0;
-  bottom: calc(var(--uk-toast-offset, 0px) + var(--uk-space-16));
+  bottom: calc(var(--uk-toast-offset, 0px) + var(--_inset));
   z-index: var(--uk-z-toast);
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
   gap: var(--uk-space-8);
-  padding: 0 var(--uk-space-16);
+  padding: 0 var(--_inset);
   pointer-events: none;
+}
+
+.uk-toast-region:is([position^='top'], [data-position^='top']) {
+  --_from: -8px;
+  top: calc(var(--uk-toast-offset, 0px) + var(--_inset));
+  bottom: auto;
+  flex-direction: column;
+}
+
+.uk-toast-region:is([position$='start'], [data-position$='start']) {
+  align-items: flex-start;
+}
+
+.uk-toast-region:is([position$='end'], [data-position$='end']) {
+  align-items: flex-end;
 }
 
 .uk-toast-region[data-inline] {
@@ -85,14 +107,14 @@
 @keyframes uk-toast-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(var(--_from, 8px));
   }
 }
 
 @keyframes uk-toast-out {
   to {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(calc(var(--_from, 8px) / 2));
   }
 }
 

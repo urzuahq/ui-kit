@@ -1,5 +1,6 @@
 @import '../build/css/tokens.css';
 @import './components/base/base.css';
+@import './components/prose/prose.css';
 @import './components/status-glyph/status-glyph.css';
 @import './components/state-label/state-label.css';
 @import './components/kbd/kbd.css';

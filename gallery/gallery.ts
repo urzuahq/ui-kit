@@ -14,7 +14,12 @@ import type {
 } from '../src/components/command-palette/command-palette';
 import { ICON_NAMES } from '../src/components/icon/names';
 import { renderKeymap } from '../src/components/shortcut-sheet/shortcut-sheet';
-import { toast, type ToastOptions } from '../src/components/toast/toast';
+import {
+  toast,
+  type ToastOptions,
+  type ToastPosition,
+  type ToastRegion,
+} from '../src/components/toast/toast';
 import {
   bindingFor,
   comboLabel,
@@ -275,7 +280,10 @@ function mountControls(): void {
     const options = JSON.parse(button.dataset.toast) as ToastOptions & {
       action?: { label: string; key?: string };
     };
-    toast({
+    const show = options.position
+      ? (opts: ToastOptions) => positioned(options.position!).show(opts)
+      : toast;
+    show({
       ...options,
       action: options.action
         ? {
@@ -291,6 +299,18 @@ function mountControls(): void {
   for (const el of document.querySelectorAll('[data-version]')) {
     el.textContent = __VERSION__;
   }
+}
+
+function positioned(position: ToastPosition): ToastRegion {
+  let region = document.querySelector<ToastRegion>(
+    `uk-toast-region[position="${position}"]`
+  );
+  if (!region) {
+    region = document.createElement('uk-toast-region') as ToastRegion;
+    region.setAttribute('position', position);
+    document.body.append(region);
+  }
+  return region;
 }
 
 function mountKeymaps(): void {

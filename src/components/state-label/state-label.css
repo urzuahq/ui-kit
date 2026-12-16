@@ -49,3 +49,47 @@
   color: var(--uk-status-needs-text);
   font-weight: var(--uk-weight-semibold);
 }
+
+/* Risk: three rising bars, filled 3, 2 or 1 by level, beside the words. */
+
+.uk-risk {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 10px;
+}
+
+.uk-risk > i {
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.uk-risk > i:nth-child(1) {
+  height: 4px;
+}
+
+.uk-risk > i:nth-child(2) {
+  height: 7px;
+}
+
+.uk-risk > i:nth-child(3) {
+  height: 10px;
+}
+
+.uk-risk[data-level='medium'] > i:nth-child(3),
+.uk-risk[data-level='low'] > i:nth-child(n + 2) {
+  background: var(--uk-border-strong);
+}
+
+@media (forced-colors: active) {
+  .uk-risk > i {
+    background: CanvasText;
+  }
+
+  .uk-risk[data-level='medium'] > i:nth-child(3),
+  .uk-risk[data-level='low'] > i:nth-child(n + 2) {
+    background: Canvas;
+    outline: 1px solid CanvasText;
+  }
+}

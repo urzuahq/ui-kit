@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.11.0
+
+- Toast placement: `<uk-toast-region position="top-end">` (or
+  `data-position`) takes `top` or `bottom` with `start`, `center` or `end`.
+  `--uk-toast-inset` sets the gap to the viewport edges and
+  `--uk-toast-offset` adds to the anchored edge. `toast({ position })` places
+  a region it creates.
+- Code and prose: `.uk-code` (a bare block, now global rather than part of
+  the approval card), `.uk-codeblock` with a file-name head and actions,
+  `.uk-code-inline`, and `.uk-prose`, which styles plain server HTML:
+  headings, lists, quotes, inline code, `pre` and tables.
+- Buttons: `.uk-btn--go` for the proceed action (new `--uk-go-fill` tokens),
+  `data-state="armed"` and `data-state="copied"`. `data-confirm="Press
+again to stop"` makes a two-step button that arms, fires `uk-confirm` on
+  the second press, and disarms after four seconds, on Esc or on blur.
+  `data-copy` and `data-copy-from` copy text and show "Copied" with a check.
+  `arm()` and `markCopied()` do the same from script.
+- Risk: `<uk-state-label state="risk-high">` (also `risk-medium` and
+  `risk-low`) shows "High risk" and three, two or one filled bars.
+- `ui-kit.js` carried two `sourceMappingURL` comments. It now has one, and
+  `pnpm size` fails the build unless exactly one comment points at a map that
+  ships. `ui-kit.js.map` has been a release asset since v1.0.0.
+- Contrast check: 1182 pairs.
+
 ## v1.10.0
 
 - `<uk-state-label state="tag" label="queued">` (or `.uk-state[data-tone="tag"]`

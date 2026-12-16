@@ -53,21 +53,6 @@
   color: var(--uk-text-secondary);
 }
 
-.uk-code {
-  margin: 0;
-  padding: var(--uk-space-10) var(--uk-space-12);
-  overflow: auto;
-  border: 1px solid var(--uk-border-subtle);
-  border-radius: var(--uk-radius-sm);
-  background: var(--uk-bg-canvas);
-  color: var(--uk-text-secondary);
-  font-family: var(--uk-font-mono);
-  font-size: var(--uk-text-12);
-  line-height: 1.55;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 .uk-approval__actions {
   display: flex;
   flex-wrap: wrap;
