@@ -1,0 +1,32 @@
+{
+  "diff": {
+    "add": {
+      "bg": {
+        "$type": "color",
+        "$value": "#3399ff1f"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#d6e9ff"
+      },
+      "sign": {
+        "$type": "color",
+        "$value": "#3399ff"
+      }
+    },
+    "del": {
+      "bg": {
+        "$type": "color",
+        "$value": "#ff99331f"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#ffe6cc"
+      },
+      "sign": {
+        "$type": "color",
+        "$value": "#ff9933"
+      }
+    }
+  }
+}

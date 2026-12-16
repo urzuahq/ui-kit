@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tag matches package.json
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json ($expected)"
+            exit 1
+          fi
+
+      - name: Checks
+        run: |
+          pnpm tokens:check
+          pnpm contrast
+          pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      # Asset names follow Clafoutis's flattening (build/css/tokens.css -> css.tokens.css)
+      # so consumers can `clafoutis sync` them.
+      - name: Collect assets
+        run: |
+          mkdir -p release
+          cp build/css/tokens.css release/css.tokens.css
+          cp build/css/tokens.json release/css.tokens.json
+          cp dist/ui-kit.css dist/ui-kit.js dist/ui-kit.js.map dist/ui-kit.d.ts release/
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v tag="$GITHUB_REF_NAME" '
+            $0 ~ "^## " tag { on = 1; next }
+            on && /^## / { exit }
+            on { print }
+          ' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" release/* \
+            --title "$GITHUB_REF_NAME" \
+            --notes "${notes:-See CHANGELOG.md}" \
+            --verify-tag

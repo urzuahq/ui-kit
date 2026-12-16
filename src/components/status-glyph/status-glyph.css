@@ -1,0 +1,207 @@
+/* StatusGlyph: one shape per state, drawn with CSS masks so it needs no JS or images.
+   Shape is the second cue after the text label; colour is the third. */
+
+:where(.uk-glyph, uk-status-glyph) {
+  --uk-glyph-size: 12px;
+  --_tone: var(--uk-status-idle-fill);
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--uk-glyph-size);
+  height: var(--uk-glyph-size);
+  vertical-align: middle;
+  forced-color-adjust: none;
+}
+
+:where(.uk-glyph, uk-status-glyph)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--_tone);
+  -webkit-mask: var(--_shape) center / contain no-repeat;
+  mask: var(--_shape) center / contain no-repeat;
+}
+
+:where(.uk-glyph, uk-status-glyph)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+:root {
+  --uk-glyph-triangle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 1.2 15.4 14.6H.6z M7.1 5.6h1.8v4.6H7.1z M7.1 11.3h1.8v1.8H7.1z'/></svg>");
+  --uk-glyph-shield: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1z M5.2 7.6h5.6v4.2H5.2z M6.1 7.6V6.3a1.9 1.9 0 0 1 3.8 0v1.3H8.8V6.3a.8.8 0 0 0-1.6 0v1.3z'/></svg>");
+  --uk-glyph-bubble: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M1.5 3.5A2 2 0 0 1 3.5 1.5h9a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7.2L4 15v-2.5h-.5a2 2 0 0 1-2-2z M6.2 5.7a1.8 1.8 0 1 1 2.7 1.5c-.5.3-.7.5-.7.9v.4H7v-.5c0-.9.5-1.4 1-1.7.3-.2.5-.3.5-.6a.6.6 0 0 0-1.2 0z M7 9.4h1.2v1.2H7z'/></svg>");
+  --uk-glyph-check-circle: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill-rule='evenodd' d='M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1z M4.4 8.2l1.1-1.1 1.8 1.8 3.4-3.5 1.1 1.1-4.5 4.6z'/></svg>");
+  --uk-glyph-dashed-ring: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='butt' stroke-dasharray='2.7 1.85'/></svg>");
+  --uk-glyph-arc: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-opacity='.25'/><path d='M8 2.2A5.8 5.8 0 0 1 13.8 8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/></svg>");
+  --uk-glyph-ring-full: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/></svg>");
+  --uk-glyph-dotted-ring: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5.8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='0 3.03'/></svg>");
+  --uk-glyph-asterisk: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M8 2.5v11M3.2 5.25l9.6 5.5M3.2 10.75l9.6-5.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  --uk-glyph-merge-outline: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 5.2v5.6M5 5.2c0 2.6 2.2 3.3 4.8 3.3' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/><circle cx='5' cy='3.4' r='1.8' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/><circle cx='5' cy='12.6' r='1.8' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/><circle cx='11.8' cy='8.5' r='1.8' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round'/></svg>");
+  --uk-glyph-merge: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M5 5v6M5 5c0 2.8 2.2 3.5 5 3.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/><circle cx='5' cy='3.4' r='2.3'/><circle cx='5' cy='12.6' r='2.3'/><circle cx='11.8' cy='8.5' r='2.3'/></svg>");
+  --uk-glyph-check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 8.4l3.2 3.2L13 4.8' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  --uk-glyph-square: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect x='3' y='3' width='10' height='10' rx='2'/></svg>");
+  --uk-glyph-ring: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  --uk-glyph-slashed-ring: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='5.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/><path d='M2.5 13.5l11-11' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/></svg>");
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='failed'] {
+  --_shape: var(--uk-glyph-triangle);
+  --_tone: var(--uk-status-error-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='needs-approval'] {
+  --_shape: var(--uk-glyph-shield);
+  --_tone: var(--uk-status-needs-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='needs-answer'] {
+  --_shape: var(--uk-glyph-bubble);
+  --_tone: var(--uk-status-needs-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='ready'] {
+  --_shape: var(--uk-glyph-check-circle);
+  --_tone: var(--uk-status-done-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='unverified'] {
+  --_shape: var(--uk-glyph-dashed-ring);
+  --_tone: var(--uk-status-needs-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='working'] {
+  --_shape: var(--uk-glyph-arc);
+  --_tone: var(--uk-status-working-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='starting'] {
+  --_shape: var(--uk-glyph-dotted-ring);
+  --_tone: var(--uk-status-working-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='sleeping'] {
+  --_shape: var(--uk-glyph-asterisk);
+  --_tone: var(--uk-status-muted-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='landing'] {
+  --_shape: var(--uk-glyph-merge-outline);
+  --_tone: var(--uk-status-merged-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='merged'] {
+  --_shape: var(--uk-glyph-merge);
+  --_tone: var(--uk-status-merged-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='done'] {
+  --_shape: var(--uk-glyph-check);
+  --_tone: var(--uk-status-muted-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='stopped'] {
+  --_shape: var(--uk-glyph-square);
+  --_tone: var(--uk-status-muted-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='idle'] {
+  --_shape: var(--uk-glyph-ring);
+  --_tone: var(--uk-status-idle-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='offline'] {
+  --_shape: var(--uk-glyph-slashed-ring);
+  --_tone: var(--uk-status-idle-fill);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-size='6'] {
+  --uk-glyph-size: 6px;
+}
+:is(.uk-glyph, uk-status-glyph)[data-size='8'] {
+  --uk-glyph-size: 8px;
+}
+:is(.uk-glyph, uk-status-glyph)[data-size='10'] {
+  --uk-glyph-size: 10px;
+}
+:is(.uk-glyph, uk-status-glyph)[data-size='14'] {
+  --uk-glyph-size: 14px;
+}
+:is(.uk-glyph, uk-status-glyph)[data-size='16'] {
+  --uk-glyph-size: 16px;
+}
+
+/* Process axis: the state colour stays, the process dims it. */
+:is(.uk-glyph, uk-status-glyph)[data-process='exited'] {
+  opacity: 0.5;
+}
+:is(.uk-glyph, uk-status-glyph)[data-process='sleeping'] {
+  opacity: 0.75;
+}
+
+/* Working: arc spinner, stepped so it costs little and stays phase-locked across rows. */
+:is(.uk-glyph, uk-status-glyph)[data-state='working']::before {
+  animation: uk-glyph-spin var(--uk-duration-spin) steps(12) infinite;
+  animation-delay: calc(var(--uk-spin-phase, 0) * -1ms);
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-state='starting']::before {
+  animation: uk-glyph-breathe var(--uk-duration-breathe) var(--uk-ease-in-out)
+    infinite alternate;
+}
+
+/* Needs you: pulse once on arrival, three slow cycles, then hold a static ring. */
+:is(.uk-glyph, uk-status-glyph):is(
+    [data-state='needs-approval'],
+    [data-state='needs-answer']
+  )::after {
+  box-shadow: 0 0 0 2px var(--uk-status-needs-ring);
+  animation:
+    uk-glyph-arrival var(--uk-duration-arrival) var(--uk-ease-out) 1,
+    uk-glyph-arrival calc(var(--uk-duration-arrival) * 2) var(--uk-ease-out)
+      var(--uk-duration-arrival) 3;
+}
+
+:is(.uk-glyph, uk-status-glyph)[data-process='exited']::before,
+:is(.uk-glyph, uk-status-glyph)[data-process='exited']::after,
+:is(.uk-glyph, uk-status-glyph)[data-process='sleeping']::before {
+  animation: none;
+}
+
+@keyframes uk-glyph-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes uk-glyph-breathe {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes uk-glyph-arrival {
+  0% {
+    box-shadow: 0 0 0 0 var(--uk-status-needs-fill);
+  }
+  100% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.uk-glyph, uk-status-glyph)[data-state='working'] {
+    --_shape: var(--uk-glyph-ring-full);
+  }
+
+  :is(.uk-glyph, uk-status-glyph)::before,
+  :is(.uk-glyph, uk-status-glyph)::after {
+    animation: none !important;
+  }
+}

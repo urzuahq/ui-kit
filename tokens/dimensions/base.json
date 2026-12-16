@@ -1,0 +1,112 @@
+{
+  "space": {
+    "2": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": "20px"
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": "32px"
+    }
+  },
+  "size": {
+    "row-compact": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "row-comfortable": {
+      "$type": "dimension",
+      "$value": "36px"
+    },
+    "button-compact": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "button-comfortable": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "touch": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "sidebar": {
+      "$type": "dimension",
+      "$value": "248px"
+    },
+    "rail": {
+      "$type": "dimension",
+      "$value": "340px"
+    },
+    "peek": {
+      "$type": "dimension",
+      "$value": "360px"
+    },
+    "palette": {
+      "$type": "dimension",
+      "$value": "640px"
+    },
+    "column": {
+      "$type": "dimension",
+      "$value": "728px"
+    }
+  },
+  "radius": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "6px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "14px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "9999px"
+    }
+  }
+}

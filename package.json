@@ -1,0 +1,59 @@
+{
+  "name": "@urzuahq/ui-kit",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Framework-free UI kit for agent inboxes and status pages: Clafoutis design tokens, CSS components and dependency-free custom elements.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./dist/ui-kit.js",
+  "types": "./dist/ui-kit.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/ui-kit.d.ts",
+      "import": "./dist/ui-kit.js"
+    },
+    "./ui-kit.css": "./dist/ui-kit.css",
+    "./tokens.css": "./build/css/tokens.css",
+    "./tokens.json": "./build/css/tokens.json"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "build": "rm -rf dist && tsup",
+    "dev": "tsup --watch",
+    "tokens": "clafoutis generate",
+    "tokens:check": "clafoutis format --tokens tokens --check && clafoutis generate && git diff --exit-code -- build && test -z \"$(git status --porcelain -- build)\"",
+    "contrast": "tsx scripts/check-contrast.ts",
+    "site": "tsx scripts/build-site.ts",
+    "lint:check": "eslint .",
+    "lint:write": "eslint . --fix",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
+    "type-check": "tsc --noEmit",
+    "test": "vitest run",
+    "clean": "rm -rf dist _site"
+  },
+  "devDependencies": {
+    "@clafoutis/cli": "^1.4.0",
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-simple-import-sort": "^14.0.0",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^17.15.0",
+    "happy-dom": "^21.0.4",
+    "husky": "^9.1.7",
+    "prettier": "^3.10.3",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

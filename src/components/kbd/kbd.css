@@ -1,0 +1,50 @@
+/* Kbd and KeyHint: key chips and the hint bar that teaches the verbs. */
+
+.uk-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--uk-space-4);
+  border: 1px solid var(--uk-kbd-border);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-kbd-bg);
+  color: var(--uk-text-secondary);
+  font-family: var(--uk-font-sans);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-medium);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.uk-kbd[data-pressed] {
+  border-color: var(--uk-accent-base);
+  background: var(--uk-accent-tint);
+  color: var(--uk-accent-text);
+}
+
+.uk-keyhint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+  white-space: nowrap;
+}
+
+.uk-keyhint .uk-kbd + .uk-kbd {
+  margin-inline-start: calc(var(--uk-space-4) * -1);
+}
+
+.uk-hintbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-6) var(--uk-space-16);
+  padding: var(--uk-space-6) var(--uk-space-12);
+  border-top: 1px solid var(--uk-border-subtle);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}

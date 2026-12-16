@@ -1,0 +1,52 @@
+{
+  "identity": {
+    "coral": {
+      "$type": "color",
+      "$value": "#ff6a5c"
+    },
+    "apricot": {
+      "$type": "color",
+      "$value": "#ff9a3c"
+    },
+    "butter": {
+      "$type": "color",
+      "$value": "#ffcb2e"
+    },
+    "lime": {
+      "$type": "color",
+      "$value": "#93d934"
+    },
+    "mint": {
+      "$type": "color",
+      "$value": "#2fc98b"
+    },
+    "teal": {
+      "$type": "color",
+      "$value": "#17bdd0"
+    },
+    "sky": {
+      "$type": "color",
+      "$value": "#3a98ff"
+    },
+    "indigo": {
+      "$type": "color",
+      "$value": "#6a79ff"
+    },
+    "violet": {
+      "$type": "color",
+      "$value": "#9c68ff"
+    },
+    "orchid": {
+      "$type": "color",
+      "$value": "#df5fe9"
+    },
+    "rose": {
+      "$type": "color",
+      "$value": "#ff5c9f"
+    },
+    "cloud": {
+      "$type": "color",
+      "$value": "#e3e8f2"
+    }
+  }
+}

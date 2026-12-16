@@ -1,0 +1,234 @@
+import '../src/index';
+
+import { toast, type ToastOptions } from '../src/components/toast/toast';
+import { SECTIONS, STATES } from '../src/states';
+import type { TokensJson } from '../src/tokens/render';
+
+declare const __VERSION__: string;
+
+let uid = 0;
+
+function dedent(source: string): string {
+  const lines = source.replace(/^\n+|\s+$/g, '').split('\n');
+  const indent = Math.min(
+    ...lines.filter(l => l.trim()).map(l => /^ */.exec(l)?.[0].length ?? 0)
+  );
+  return lines.map(l => l.slice(indent)).join('\n');
+}
+
+function expandStates(root: ParentNode): void {
+  for (const node of [...root.querySelectorAll('[data-each-state]')]) {
+    const template = node.outerHTML.replace(' data-each-state=""', '');
+    const html = STATES.map(s =>
+      template
+        .replaceAll('{{id}}', s.id)
+        .replaceAll('{{label}}', s.label)
+        .replaceAll('{{tone}}', s.tone)
+        .replaceAll('{{age}}', String(s.precedence * 97))
+    ).join('');
+    node.insertAdjacentHTML('afterend', html);
+    node.remove();
+  }
+}
+
+function render(template: HTMLTemplateElement): DocumentFragment {
+  uid += 1;
+  const html = template.innerHTML.replaceAll('{{uid}}', String(uid));
+  const holder = document.createElement('template');
+  holder.innerHTML = html;
+  expandStates(holder.content);
+  return holder.content;
+}
+
+function sourceOf(template: HTMLTemplateElement): string {
+  const holder = document.createElement('template');
+  holder.innerHTML = template.innerHTML.replaceAll('{{uid}}', '1');
+  for (const node of holder.content.querySelectorAll('[data-each-state]')) {
+    const first = STATES[3];
+    if (!first) continue;
+    node.outerHTML = node.outerHTML
+      .replace(' data-each-state=""', '')
+      .replaceAll('{{id}}', first.id)
+      .replaceAll('{{label}}', first.label)
+      .replaceAll('{{tone}}', first.tone)
+      .replaceAll('{{age}}', '300');
+  }
+  return dedent(holder.innerHTML.replaceAll('=""', ''));
+}
+
+function mountDemos(): void {
+  for (const template of document.querySelectorAll<HTMLTemplateElement>(
+    'template.g-demo'
+  )) {
+    const demo = document.createElement('div');
+    demo.className = 'g-demo';
+    if (template.hasAttribute('data-plain')) {
+      const pane = document.createElement('div');
+      pane.className = 'g-pane g-pane--plain';
+      pane.append(render(template));
+      demo.append(pane);
+    } else {
+      for (const theme of ['dark', 'light']) {
+        const pane = document.createElement('div');
+        pane.className = 'g-pane';
+        pane.dataset.theme = theme;
+        pane.dataset.label = theme === 'dark' ? 'Dark' : 'Light';
+        pane.append(render(template));
+        demo.append(pane);
+      }
+      const details = document.createElement('details');
+      details.className = 'g-source';
+      const summary = document.createElement('summary');
+      summary.textContent = 'HTML';
+      const pre = document.createElement('pre');
+      pre.className = 'g-code';
+      pre.textContent = sourceOf(template);
+      details.append(summary, pre);
+      demo.append(details);
+    }
+    template.replaceWith(demo);
+  }
+}
+
+function mountNav(): void {
+  const nav = document.querySelector('[data-nav]');
+  if (!nav) return;
+  const groups = new Map<string, HTMLElement[]>();
+  for (const section of document.querySelectorAll<HTMLElement>(
+    '.g-section[id]'
+  )) {
+    const phase = section.dataset.phase ?? 'Other';
+    groups.set(phase, [...(groups.get(phase) ?? []), section]);
+  }
+  for (const [phase, sections] of groups) {
+    const heading = document.createElement('p');
+    heading.className = 'uk-caps g-nav__phase';
+    heading.textContent = phase;
+    const list = document.createElement('ul');
+    for (const section of sections) {
+      const title = section.querySelector('h1, h2')?.textContent ?? section.id;
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = `#${section.id}`;
+      link.textContent = section.id === 'overview' ? 'Overview' : title;
+      item.append(link);
+      list.append(item);
+    }
+    nav.append(heading, list);
+  }
+}
+
+function mountStateTable(): void {
+  const sectionLabel = new Map(SECTIONS.map(s => [s.id, s.label]));
+  for (const table of document.querySelectorAll('[data-state-table]')) {
+    table.innerHTML = `<thead><tr><th>#</th><th>State</th><th>Glyph</th><th>Tone</th><th>Motion</th><th>Section</th><th><code>state=</code></th></tr></thead>`;
+    const body = document.createElement('tbody');
+    for (const s of STATES) {
+      const row = document.createElement('tr');
+      row.innerHTML = `<td class="uk-num">${s.precedence}</td><td><uk-state-label state="${s.id}"></uk-state-label></td><td>${s.glyph}</td><td>${s.tone}</td><td>${s.motion}</td><td>${sectionLabel.get(s.section) ?? ''}</td><td><code>${s.id}</code></td>`;
+      body.append(row);
+    }
+    table.append(body);
+  }
+}
+
+async function mountTokens(): Promise<void> {
+  const host = document.querySelector('[data-tokens]');
+  if (!host) return;
+  const tokens = (await (await fetch('tokens.json')).json()) as TokensJson;
+  const groups = [
+    'bg',
+    'text',
+    'border',
+    'accent',
+    'status',
+    'diff',
+    'identity',
+  ];
+  for (const group of groups) {
+    const keys = Object.keys(tokens.themes.dark).filter(
+      k => k.startsWith(`${group}.`) && tokens.themes.dark[k]?.startsWith('#')
+    );
+    const block = document.createElement('div');
+    block.className = 'g-token-group';
+    block.innerHTML = `<h3>${group}</h3>`;
+    const grid = document.createElement('div');
+    grid.className = 'g-swatches';
+    for (const key of keys) {
+      const name = `--uk-${key.replaceAll('.', '-')}`;
+      const cell = document.createElement('div');
+      cell.className = 'g-swatch';
+      cell.innerHTML = `<span class="g-swatch__chips"><span style="background:linear-gradient(${tokens.themes.dark[key]},${tokens.themes.dark[key]}),${tokens.themes.dark['bg.canvas']}"></span><span style="background:linear-gradient(${tokens.themes.light[key]},${tokens.themes.light[key]}),${tokens.themes.light['bg.canvas']}"></span></span><code>${name}</code><span class="g-swatch__values uk-mono">${tokens.themes.dark[key]} / ${tokens.themes.light[key]}</span>`;
+      grid.append(cell);
+    }
+    block.append(grid);
+    host.append(block);
+  }
+  const scale = document.createElement('div');
+  scale.className = 'g-token-group';
+  const dark = tokens.themes.dark;
+  const rows = (prefix: string, draw: (v: string) => string): string =>
+    Object.keys(dark)
+      .filter(k => k.startsWith(prefix))
+      .map(
+        k =>
+          `<div class="g-scale-row"><code>--uk-${k.replaceAll('.', '-')}</code><span class="uk-mono g-scale-value">${dark[k]}</span>${draw(dark[k] ?? '')}</div>`
+      )
+      .join('');
+  scale.innerHTML = `
+    <h3>type</h3>${rows('text.1', v => `<span style="font-size:${v}">Needs answer 12m</span>`)}${rows('text.2', v => `<span style="font-size:${v};letter-spacing:-0.01em">Needs answer</span>`)}
+    <h3>space</h3>${rows('space.', v => `<span class="g-bar" style="width:${v}"></span>`)}
+    <h3>radius</h3>${rows('radius.', v => `<span class="g-radius" style="border-radius:${v}"></span>`)}
+    <h3>elevation</h3>${rows('shadow.', () => '')}
+    <h3>motion</h3>${rows('duration.', () => '')}${rows('ease.', () => '')}`;
+  host.append(scale);
+}
+
+function mountControls(): void {
+  const root = document.documentElement;
+  document.addEventListener('change', event => {
+    const input = event.target as HTMLInputElement;
+    if (input.name === 'g-view') root.dataset.view = input.value;
+    if (input.name === 'g-vision') {
+      if (input.value === 'cvd') root.dataset.vision = 'cvd';
+      else delete root.dataset.vision;
+    }
+  });
+  document.addEventListener('click', event => {
+    const button = (event.target as Element).closest<HTMLElement>(
+      '[data-toast]'
+    );
+    if (!button?.dataset.toast) return;
+    const options = JSON.parse(button.dataset.toast) as ToastOptions & {
+      action?: { label: string; key?: string };
+    };
+    toast({
+      ...options,
+      action: options.action
+        ? {
+            ...options.action,
+            onSelect: () => toast({ message: 'Undone', duration: 1500 }),
+          }
+        : undefined,
+    });
+  });
+  for (const el of document.querySelectorAll('[data-version]')) {
+    el.textContent = __VERSION__;
+  }
+}
+
+mountDemos();
+mountStateTable();
+mountNav();
+mountControls();
+void mountTokens();
+
+const only = new URLSearchParams(location.search).get('only');
+if (only) {
+  const keep = new Set(only.split(','));
+  for (const section of document.querySelectorAll<HTMLElement>(
+    '.g-section[id]'
+  )) {
+    section.hidden = !keep.has(section.id);
+  }
+}

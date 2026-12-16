@@ -1,0 +1,212 @@
+{
+  "bg": {
+    "sidebar": {
+      "$type": "color",
+      "$value": "Canvas"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "Canvas"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "Canvas"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "Canvas"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "Canvas"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "Highlight"
+    },
+    "inset": {
+      "$type": "color",
+      "$value": "Canvas"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "CanvasText"
+    },
+    "default": {
+      "$type": "color",
+      "$value": "CanvasText"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "CanvasText"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "CanvasText"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "CanvasText"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "CanvasText"
+    },
+    "dim": {
+      "$type": "color",
+      "$value": "GrayText"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "HighlightText"
+    }
+  },
+  "accent": {
+    "base": {
+      "$type": "color",
+      "$value": "Highlight"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "Highlight"
+    },
+    "fill-hover": {
+      "$type": "color",
+      "$value": "Highlight"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "LinkText"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "Highlight"
+    }
+  },
+  "status": {
+    "working": {
+      "fill": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "needs": {
+      "fill": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "done": {
+      "fill": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "error": {
+      "fill": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "idle": {
+      "fill": {
+        "$type": "color",
+        "$value": "GrayText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "GrayText"
+      }
+    },
+    "muted": {
+      "fill": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "merged": {
+      "fill": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    }
+  },
+  "destructive": {
+    "fill": {
+      "$type": "color",
+      "$value": "Mark"
+    },
+    "fill-hover": {
+      "$type": "color",
+      "$value": "Mark"
+    }
+  },
+  "diff": {
+    "add": {
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "sign": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "del": {
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      },
+      "sign": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    },
+    "hunk": {
+      "text": {
+        "$type": "color",
+        "$value": "CanvasText"
+      }
+    }
+  },
+  "kbd": {
+    "border": {
+      "$type": "color",
+      "$value": "CanvasText"
+    }
+  }
+}

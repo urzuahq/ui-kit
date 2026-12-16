@@ -1,0 +1,260 @@
+{
+  "bg": {
+    "sidebar": {
+      "$type": "color",
+      "$value": "#f1f1ef"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "#f5f5f4"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "hover": {
+      "$type": "color",
+      "$value": "#1b1c1a0d"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "#1b1c1a14"
+    },
+    "inset": {
+      "$type": "color",
+      "$value": "#1b1c1a08"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "#1b1c1a66"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "#1b1c1a14"
+    },
+    "default": {
+      "$type": "color",
+      "$value": "#1b1c1a1f"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "#1b1c1a33"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "#1b1c1a"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#4b4b47"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#6b6a66"
+    },
+    "dim": {
+      "$type": "color",
+      "$value": "#82817c"
+    },
+    "on-fill": {
+      "$type": "color",
+      "$value": "#ffffff"
+    }
+  },
+  "accent": {
+    "base": {
+      "$type": "color",
+      "$value": "#2563eb"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "#2563eb"
+    },
+    "fill-hover": {
+      "$type": "color",
+      "$value": "#1d4fd8"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#2563eb"
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "#2563eb14"
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "#2563eb"
+    },
+    "halo": {
+      "$type": "color",
+      "$value": "#2563eb33"
+    }
+  },
+  "status": {
+    "working": {
+      "fill": {
+        "$type": "color",
+        "$value": "#3b82f6"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#2563eb"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#3b82f614"
+      }
+    },
+    "needs": {
+      "fill": {
+        "$type": "color",
+        "$value": "#b57600"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#8a5a00"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#f2a20c14"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "#f2a20c4d"
+      }
+    },
+    "done": {
+      "fill": {
+        "$type": "color",
+        "$value": "#1f9a4b"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#2c7a39"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#22b3571a"
+      }
+    },
+    "error": {
+      "fill": {
+        "$type": "color",
+        "$value": "#e5484d"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#c42b3a"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#e5484d14"
+      }
+    },
+    "idle": {
+      "fill": {
+        "$type": "color",
+        "$value": "#858480"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#6b6a66"
+      }
+    },
+    "muted": {
+      "fill": {
+        "$type": "color",
+        "$value": "#6b6a66"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#6b6a66"
+      }
+    },
+    "merged": {
+      "fill": {
+        "$type": "color",
+        "$value": "#7c4dcc"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#7c4dcc"
+      },
+      "tint": {
+        "$type": "color",
+        "$value": "#7c4dcc14"
+      }
+    }
+  },
+  "destructive": {
+    "fill": {
+      "$type": "color",
+      "$value": "#c42b3a"
+    },
+    "fill-hover": {
+      "$type": "color",
+      "$value": "#a8202e"
+    }
+  },
+  "diff": {
+    "add": {
+      "bg": {
+        "$type": "color",
+        "$value": "#22b3571f"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#174d22"
+      },
+      "sign": {
+        "$type": "color",
+        "$value": "#2c7a39"
+      }
+    },
+    "del": {
+      "bg": {
+        "$type": "color",
+        "$value": "#e5484d1a"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#6e1820"
+      },
+      "sign": {
+        "$type": "color",
+        "$value": "#c42b3a"
+      }
+    },
+    "hunk": {
+      "bg": {
+        "$type": "color",
+        "$value": "#3b82f614"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "#2563eb"
+      }
+    }
+  },
+  "kbd": {
+    "bg": {
+      "$type": "color",
+      "$value": "#1b1c1a0a"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#1b1c1a26"
+    }
+  }
+}

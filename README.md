@@ -1,0 +1,105 @@
+# urzuahq UI kit
+
+A framework-free UI kit for supervising agents: inboxes, approvals, review
+queues and status pages. Design tokens are defined with
+[Clafoutis](https://github.com/Dessert-Labs/clafoutis). Components are plain
+CSS classes, plus small custom elements with no runtime dependencies where
+they need behaviour.
+
+**Gallery:** https://urzuahq.github.io/ui-kit/ shows every component in every
+state, in dark and light, with a live keyboard map.
+
+## Use it
+
+Pin a release tag and take its assets. There's no npm package.
+
+```html
+<link rel="stylesheet" href="ui-kit.css" />
+<!-- tokens + components -->
+<script type="module" src="ui-kit.js"></script>
+<!-- custom elements -->
+
+<body class="uk-app">
+  <!-- dark (default) -->
+  <body class="uk-app" data-theme="light">
+    <body class="uk-app" data-theme="auto">
+      <!-- follows the OS -->
+      <html data-vision="cvd">
+        <!-- colour-blind diffs -->
+      </html>
+    </body>
+  </body>
+</body>
+```
+
+Release assets for each `vX.Y.Z`:
+
+| Asset                      | What                                                                         |
+| -------------------------- | ---------------------------------------------------------------------------- |
+| `ui-kit.css`               | Tokens and every component class                                             |
+| `ui-kit.js`, `ui-kit.d.ts` | ES module that defines the custom elements, with types                       |
+| `css.tokens.css`           | Tokens only (custom properties, prefix `--uk-`)                              |
+| `css.tokens.json`          | Dark, light, colour-blind and forced-colours values, plus the 14-state table |
+
+You can fetch them directly
+(`https://github.com/urzuahq/ui-kit/releases/download/v1.0.0/ui-kit.css`) or
+use Clafoutis:
+
+```json
+{
+  "repo": "urzuahq/ui-kit",
+  "version": "v1.0.0",
+  "files": {
+    "ui-kit.css": "static/ui-kit.css",
+    "ui-kit.js": "static/ui-kit.js",
+    "css.tokens.json": "src/ui/tokens.json"
+  }
+}
+```
+
+`npx @clafoutis/cli sync` then writes the files into your repo, ready to
+commit.
+
+### Server-rendered first
+
+Every component renders correctly from HTML alone, including a page Rust
+serves with no JavaScript. The custom elements only add behaviour: ticking
+timers, keyboard maps, hold-to-confirm and so on.
+
+```html
+<span class="uk-state" data-tone="needs">
+  <span class="uk-glyph" data-state="needs-answer" aria-hidden="true"></span>
+  <span class="uk-state__label">Needs answer</span>
+  <span class="uk-state__timer">12m</span>
+</span>
+
+<!-- or, with ui-kit.js loaded -->
+<uk-state-label
+  state="needs-answer"
+  since="-720"
+  overdue-after="1800"
+></uk-state-label>
+```
+
+## Principles
+
+- **Label first.** Every state renders a word. Glyph shape is the second cue
+  and colour the third.
+- **WCAG AA.** `pnpm contrast` checks every pairing the components render,
+  in all four modes, and runs in CI.
+- **Quiet motion.** Only working loops. Needs-you pulses on arrival and then
+  holds. `prefers-reduced-motion` freezes spinners into full rings.
+- **One state model.** There are 14 states in a fixed precedence. See
+  `src/states.ts` or `tokens.json`.
+
+## Develop
+
+```bash
+make init       # pnpm install + pre-commit hook
+make serve      # build the gallery and serve it on :4173
+make tokens     # after editing tokens/*.json
+make ci         # everything CI runs
+```
+
+See [AGENTS.md](AGENTS.md) for conventions and [ROADMAP.md](ROADMAP.md) for
+phases.

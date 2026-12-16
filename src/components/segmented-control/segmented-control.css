@@ -1,0 +1,88 @@
+/* SegmentedControl: native radios, so arrow keys and forms work without JS.
+   With JS, a thumb glides between options. */
+
+.uk-segmented {
+  position: relative;
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--uk-bg-inset);
+  box-shadow: inset 0 0 0 1px var(--uk-border-subtle);
+  isolation: isolate;
+}
+
+.uk-segmented > label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  min-height: 24px;
+  padding: 0 var(--uk-space-10);
+  border-radius: 7px;
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.uk-segmented > label:hover {
+  color: var(--uk-text-primary);
+}
+
+.uk-segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uk-segmented > label:has(input:checked) {
+  background: var(--uk-bg-raised);
+  color: var(--uk-text-primary);
+  box-shadow: var(--uk-shadow-1);
+}
+
+.uk-segmented > label:has(input:focus-visible) {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: 1px;
+}
+
+.uk-segmented__count {
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enhanced: the thumb carries the selected fill and moves instead. */
+.uk-segmented[data-enhanced] > label:has(input:checked) {
+  background: transparent;
+  box-shadow: none;
+}
+
+.uk-segmented__thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+  z-index: -1;
+  width: var(--_w, 0);
+  border-radius: 7px;
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-1);
+  transform: translateX(var(--_x, 0));
+  transition:
+    transform 220ms var(--uk-ease-out),
+    width 220ms var(--uk-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uk-segmented__thumb {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .uk-segmented > label:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
+}

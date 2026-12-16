@@ -1,0 +1,48 @@
+/* StateLabel: glyph + word + optional timer. Reads correctly with the glyph removed. */
+
+:where(.uk-state, uk-state-label) {
+  --_text: var(--uk-status-idle-text);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--_text);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-medium);
+  line-height: var(--uk-leading-ui);
+  white-space: nowrap;
+}
+
+:is(.uk-state, uk-state-label):is([data-tone='error']) {
+  --_text: var(--uk-status-error-text);
+}
+:is(.uk-state, uk-state-label):is([data-tone='needs']) {
+  --_text: var(--uk-status-needs-text);
+}
+:is(.uk-state, uk-state-label):is([data-tone='done']) {
+  --_text: var(--uk-status-done-text);
+}
+:is(.uk-state, uk-state-label):is([data-tone='working']) {
+  --_text: var(--uk-status-working-text);
+}
+:is(.uk-state, uk-state-label):is([data-tone='merged']) {
+  --_text: var(--uk-status-merged-text);
+}
+:is(.uk-state, uk-state-label):is([data-tone='muted'], [data-tone='idle']) {
+  --_text: var(--uk-text-muted);
+}
+
+.uk-state__timer {
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-state__timer::before {
+  content: '·';
+  margin-inline-end: var(--uk-space-6);
+}
+
+/* Waiting too long: the age takes over as the escalating signal. */
+:is(.uk-state, uk-state-label)[data-overdue] .uk-state__timer {
+  color: var(--uk-status-needs-text);
+  font-weight: var(--uk-weight-semibold);
+}

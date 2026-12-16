@@ -1,0 +1,60 @@
+/**
+ * Every foreground/background pairing the components actually render.
+ * `on` lists backgrounds top-first; the last must be opaque.
+ * 4.5 = WCAG AA text, 3 = large text and non-text (glyphs, borders, focus).
+ */
+export interface ContrastPair {
+  fg: string;
+  on: string[];
+  min: number;
+  use: string;
+}
+
+const surfaces = ['bg.canvas', 'bg.surface', 'bg.raised', 'bg.sidebar'];
+const tones = ['working', 'needs', 'done', 'error', 'merged'] as const;
+
+function across(
+  fg: string,
+  min: number,
+  use: string,
+  bgs = surfaces
+): ContrastPair[] {
+  return bgs.map(bg => ({ fg, on: [bg], min, use }));
+}
+
+export const CONTRAST_PAIRS: ContrastPair[] = [
+  ...across('text.primary', 4.5, 'body text'),
+  ...across('text.secondary', 4.5, 'secondary text'),
+  ...across('text.muted', 4.5, 'meta text (the floor for meaning)'),
+  ...across('text.dim', 3, 'decorative meta: ages, key hints'),
+  ...across('accent.text', 4.5, 'links'),
+  ...across('focus.ring', 3, 'focus ring'),
+  ...tones.flatMap(t => across(`status.${t}.text`, 4.5, `${t} label`)),
+  ...tones.flatMap(t => across(`status.${t}.fill`, 3, `${t} glyph`)),
+  ...across('status.idle.fill', 3, 'idle glyph'),
+  ...across('status.idle.text', 4.5, 'idle label'),
+  ...across('status.muted.fill', 3, 'muted glyph'),
+  ...across('border.strong', 1.5, 'strong hairline (decorative)'),
+  { fg: 'text.primary', on: ['bg.selected', 'bg.raised'], min: 4.5, use: 'selected row' },
+  { fg: 'text.muted', on: ['bg.selected', 'bg.raised'], min: 4.5, use: 'selected row meta' },
+  { fg: 'text.primary', on: ['bg.hover', 'bg.surface'], min: 4.5, use: 'hovered row' },
+  { fg: 'text.primary', on: ['status.needs.tint', 'bg.canvas'], min: 4.5, use: 'needs-you section' },
+  { fg: 'status.needs.text', on: ['status.needs.tint', 'bg.canvas'], min: 4.5, use: 'question in needs-you section' },
+  { fg: 'text.muted', on: ['status.needs.tint', 'bg.canvas'], min: 4.5, use: 'meta in needs-you section' },
+  { fg: 'text.on-fill', on: ['accent.fill'], min: 4.5, use: 'primary button' },
+  { fg: 'text.on-fill', on: ['accent.fill-hover'], min: 4.5, use: 'primary button hover' },
+  { fg: 'text.on-fill', on: ['destructive.fill'], min: 4.5, use: 'destructive button' },
+  { fg: 'text.on-fill', on: ['destructive.fill-hover'], min: 4.5, use: 'destructive button hover' },
+  { fg: 'text.primary', on: ['kbd.bg', 'bg.raised'], min: 4.5, use: 'key chip' },
+  { fg: 'text.secondary', on: ['kbd.bg', 'bg.surface'], min: 4.5, use: 'key chip on surface' },
+  { fg: 'diff.add.text', on: ['diff.add.bg', 'bg.surface'], min: 4.5, use: 'diff added line' },
+  { fg: 'diff.del.text', on: ['diff.del.bg', 'bg.surface'], min: 4.5, use: 'diff deleted line' },
+  { fg: 'diff.add.sign', on: ['diff.add.bg', 'bg.surface'], min: 3, use: 'diff + sign' },
+  { fg: 'diff.del.sign', on: ['diff.del.bg', 'bg.surface'], min: 3, use: 'diff − sign' },
+  { fg: 'diff.hunk.text', on: ['diff.hunk.bg', 'bg.surface'], min: 4.5, use: 'diff hunk header' },
+  { fg: 'status.working.text', on: ['status.working.tint', 'bg.surface'], min: 4.5, use: 'working chip' },
+  { fg: 'status.done.text', on: ['status.done.tint', 'bg.surface'], min: 4.5, use: 'done chip' },
+  { fg: 'status.error.text', on: ['status.error.tint', 'bg.surface'], min: 4.5, use: 'error chip' },
+  { fg: 'status.merged.text', on: ['status.merged.tint', 'bg.surface'], min: 4.5, use: 'merged chip' },
+  { fg: 'accent.text', on: ['accent.tint', 'bg.raised'], min: 4.5, use: 'keyboard-selected palette row' },
+];
