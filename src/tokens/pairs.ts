@@ -73,4 +73,11 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { fg: 'status.error.text', on: ['status.error.tint', 'bg.surface'], min: 4.5, use: 'error chip' },
   { fg: 'status.merged.text', on: ['status.merged.tint', 'bg.surface'], min: 4.5, use: 'merged chip' },
   { fg: 'accent.text', on: ['accent.tint', 'bg.raised'], min: 4.5, use: 'keyboard-selected palette row' },
+  { fg: 'text.secondary', on: ['bg.inset', 'field.bg'], min: 4.5, use: 'read-only input, text adornment, combobox chip' },
+  ...across('text.muted', 4.5, 'field hint, character count', ['field.bg']),
+  ...across('status.error.text', 3, 'invalid control border', ['field.bg']),
+  ...across('accent.fill', 3, 'checked box, switch track, slider fill', ['field.bg', ...surfaces]),
+  { fg: 'text.secondary', on: ['bg.inset', 'field.bg'], min: 3, use: 'switch knob when off' },
+  { fg: 'accent.base', on: ['bg.raised'], min: 3, use: 'combobox selected check' },
+  { fg: 'text.primary', on: ['bg.hover', 'bg.raised'], min: 4.5, use: 'combobox active option' },
 ];

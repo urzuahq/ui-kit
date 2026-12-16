@@ -7,6 +7,7 @@ import {
 } from '../src/components/attention/attention';
 import { auditRow } from '../src/components/audit-trail/audit-trail';
 import type { BatchDetail } from '../src/components/batch-approval/batch-approval';
+import { syncIndeterminate } from '../src/components/choice/choice';
 import type {
   CommandDetail,
   CommandPalette,
@@ -481,6 +482,7 @@ function mountIcons(): void {
 
 mountIcons();
 mountDemos();
+syncIndeterminate(document);
 mountAudit();
 mountAttention();
 mountPalette();

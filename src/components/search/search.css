@@ -1,0 +1,124 @@
+/* Search: a search field with a leading icon, a clear button and an optional shortcut hint. */
+
+/*
+ * <uk-search shortcut="/"><div class="uk-search">
+ *   <span class="uk-icon" data-icon="search" aria-hidden="true"></span>
+ *   <input class="uk-search__input" type="search" aria-label="Search sessions" />
+ *   <button class="uk-search__clear" type="button" aria-label="Clear search" hidden>…</button>
+ *   <kbd class="uk-kbd uk-search__kbd">/</kbd></div></uk-search>
+ */
+
+uk-search {
+  display: block;
+  min-width: 0;
+}
+
+.uk-search {
+  --_h: var(--uk-size-control);
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  min-height: var(--_h);
+  padding-inline: var(--uk-space-10);
+  border: var(--uk-line-hairline) solid var(--uk-field-border);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-field-bg);
+  color: var(--uk-text-muted);
+  box-sizing: border-box;
+}
+
+.uk-search--sm {
+  --_h: var(--uk-size-control-sm);
+  padding-inline: var(--uk-space-6);
+}
+
+.uk-search--lg {
+  --_h: var(--uk-size-control-lg);
+  padding-inline: var(--uk-space-12);
+}
+
+.uk-search:hover:not(:has(:disabled)) {
+  border-color: var(--uk-field-border-hover);
+}
+
+.uk-search:has(.uk-search__input:focus-visible) {
+  outline: var(--uk-line-focus) solid var(--uk-focus-ring);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--uk-focus-halo);
+}
+
+.uk-search:has(.uk-search__input:disabled) {
+  background: var(--uk-bg-inset);
+  opacity: var(--uk-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.uk-search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  min-height: calc(var(--_h) - 2 * var(--uk-line-hairline));
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-size: var(--uk-text-13);
+  appearance: none;
+}
+
+.uk-search__input::placeholder {
+  color: var(--uk-field-placeholder);
+  opacity: 1;
+}
+
+.uk-search__input::-webkit-search-cancel-button,
+.uk-search__input::-webkit-search-decoration {
+  appearance: none;
+  display: none;
+}
+
+.uk-search__clear {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uk-radius-full);
+  background: transparent;
+  color: var(--uk-text-muted);
+  cursor: pointer;
+}
+
+.uk-search__clear:hover {
+  background: var(--uk-bg-hover);
+  color: var(--uk-text-primary);
+}
+
+.uk-search__clear[hidden] {
+  display: none;
+}
+
+.uk-search__kbd {
+  flex: none;
+}
+
+.uk-search:focus-within .uk-search__kbd,
+.uk-search[data-filled] .uk-search__kbd {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .uk-search {
+    border-color: ButtonText;
+  }
+
+  .uk-search:has(.uk-search__input:disabled) {
+    border-color: GrayText;
+    opacity: 1;
+  }
+}

@@ -28,3 +28,10 @@
 @import './components/phone/phone.css';
 @import './components/hub-tile/hub-tile.css';
 @import './components/icon/icon.css';
+@import './components/field/field.css';
+@import './components/input/input.css';
+@import './components/select/select.css';
+@import './components/choice/choice.css';
+@import './components/slider/slider.css';
+@import './components/search/search.css';
+@import './components/combobox/combobox.css';

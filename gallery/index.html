@@ -2970,6 +2970,1054 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
             <p class="uk-palette__empty" hidden>No matches</p>
           </dialog>
         </uk-command-palette>
+        <section class="g-section" id="field" data-phase="Forms">
+          <h2>Field and form</h2>
+          <p>
+            A field is a label, one control, an optional hint and an error. The
+            <code>&lt;uk-field&gt;</code> element links them for screen readers,
+            checks the value with the browser's own rules when you leave the
+            control, and swaps in the message you wrote in a
+            <code>data-error-*</code> attribute. Errors show a warning icon and
+            text, never colour alone. Tab through the form and leave "Branch
+            name" empty to see it.
+          </p>
+          <template class="g-demo">
+            <form class="uk-form" novalidate>
+              <uk-field
+                class="uk-field"
+                data-error-value-missing="Name the branch first."
+              >
+                <label class="uk-field__label">Branch name</label>
+                <input
+                  class="uk-input"
+                  name="branch"
+                  placeholder="feat/billing-retry"
+                  required
+                />
+                <p class="uk-field__hint">
+                  Lowercase, no spaces. The agent pushes here.
+                </p>
+                <p class="uk-field__error" hidden></p>
+              </uk-field>
+              <uk-field class="uk-field">
+                <label class="uk-field__label"
+                  >Reviewer
+                  <span class="uk-field__marker">Optional</span></label
+                >
+                <input
+                  class="uk-input"
+                  name="reviewer"
+                  placeholder="Nobody by default"
+                />
+              </uk-field>
+              <uk-field class="uk-field" data-invalid>
+                <label class="uk-field__label">Budget per day</label>
+                <input
+                  class="uk-input"
+                  name="budget"
+                  value="-4"
+                  aria-invalid="true"
+                />
+                <p class="uk-field__error">
+                  <span
+                    class="uk-icon"
+                    data-icon="warning"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="uk-field__message"
+                    >Budget must be more than $0.</span
+                  >
+                </p>
+              </uk-field>
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Worktree path</label>
+                <input
+                  class="uk-input uk-input--mono"
+                  value="/srv/agents/billing-worker"
+                  readonly
+                />
+                <p class="uk-field__hint">
+                  Read-only. Set when the session starts.
+                </p>
+              </uk-field>
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Machine</label>
+                <input class="uk-input" value="mac-mini" disabled />
+                <p class="uk-field__hint">
+                  Disabled while the session is running.
+                </p>
+              </uk-field>
+              <div class="uk-form__actions">
+                <button class="uk-btn uk-btn--quiet" type="reset">Reset</button>
+                <button class="uk-btn uk-btn--primary" type="button">
+                  Start session
+                </button>
+              </div>
+            </form>
+          </template>
+          <template class="g-demo">
+            <form class="uk-form uk-form--inline" novalidate>
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Agent</label>
+                <input class="uk-input" value="docs-site" />
+                <p class="uk-field__hint">
+                  Inline layout: label column on the left.
+                </p>
+              </uk-field>
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Max turns</label>
+                <input
+                  class="uk-input"
+                  type="number"
+                  value="40"
+                  min="1"
+                  max="200"
+                />
+              </uk-field>
+              <fieldset class="uk-fieldset">
+                <legend class="uk-fieldset__legend">Limits</legend>
+                <uk-field class="uk-field">
+                  <label class="uk-field__label">Timeout (minutes)</label>
+                  <input
+                    class="uk-input uk-input--sm"
+                    type="number"
+                    value="30"
+                  />
+                </uk-field>
+              </fieldset>
+            </form>
+          </template>
+          <template class="g-demo">
+            <fieldset class="uk-fieldset uk-fieldset--boxed">
+              <legend class="uk-fieldset__legend">Notifications</legend>
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Quiet hours start</label>
+                <input class="uk-input" type="time" value="22:00" />
+              </uk-field>
+              <div class="uk-form__actions">
+                <button class="uk-btn" type="button">Cancel</button>
+                <button class="uk-btn uk-btn--primary" type="button">
+                  Save
+                </button>
+              </div>
+            </fieldset>
+          </template>
+        </section>
+
+        <section class="g-section" id="input" data-phase="Forms">
+          <h2>Input, input group and textarea</h2>
+          <p>
+            Text inputs come in three sizes and keep the same height in a group
+            with adornments: an icon, a fixed prefix like <code>https://</code>,
+            a key hint or a quiet button. A read-only input has a dashed border
+            and a muted fill, so it never looks editable. The textarea grows
+            with what you type up to <code>max-rows</code> and counts characters
+            when a limit is set; the count is announced politely only when you
+            are close to it.
+          </p>
+          <template class="g-demo">
+            <div class="uk-form">
+              <div class="g-stack" style="align-items: stretch">
+                <input
+                  class="uk-input uk-input--sm"
+                  placeholder="Small"
+                  aria-label="Small input"
+                />
+                <input
+                  class="uk-input"
+                  placeholder="Default: agent name"
+                  aria-label="Default input"
+                />
+                <input
+                  class="uk-input uk-input--lg"
+                  placeholder="Large"
+                  aria-label="Large input"
+                />
+                <input
+                  class="uk-input"
+                  type="email"
+                  value="ops@example.com"
+                  aria-label="Email"
+                />
+                <input
+                  class="uk-input"
+                  type="password"
+                  value="hunter2hunter2"
+                  aria-label="Token"
+                />
+                <input
+                  class="uk-input"
+                  type="number"
+                  value="25"
+                  aria-label="Retries"
+                />
+                <input
+                  class="uk-input"
+                  type="url"
+                  placeholder="https://hooks.example.com"
+                  aria-label="Webhook URL"
+                />
+                <input
+                  class="uk-input"
+                  value="Read-only value"
+                  readonly
+                  aria-label="Read-only input"
+                />
+                <input
+                  class="uk-input"
+                  value="Disabled value"
+                  disabled
+                  aria-label="Disabled input"
+                />
+                <input
+                  class="uk-input"
+                  value="not a url"
+                  aria-invalid="true"
+                  aria-label="Invalid input"
+                />
+                <p class="uk-field__error">
+                  <span
+                    class="uk-icon"
+                    data-icon="warning"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="uk-field__message"
+                    >Enter a full URL, starting with https://.</span
+                  >
+                </p>
+              </div>
+            </div>
+          </template>
+          <template class="g-demo">
+            <div class="uk-form">
+              <div class="uk-input-group">
+                <span class="uk-input-group__addon"
+                  ><span
+                    class="uk-icon"
+                    data-icon="search"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+                <input
+                  class="uk-input"
+                  placeholder="Leading icon"
+                  aria-label="Find a session"
+                />
+              </div>
+              <div class="uk-input-group">
+                <span class="uk-input-group__addon uk-input-group__addon--text"
+                  >https://</span
+                >
+                <input
+                  class="uk-input"
+                  value="docs-site.internal"
+                  aria-label="Host"
+                />
+              </div>
+              <div class="uk-input-group">
+                <input class="uk-input" value="12" aria-label="Memory" />
+                <span class="uk-input-group__addon uk-input-group__addon--text"
+                  >GB</span
+                >
+              </div>
+              <div class="uk-input-group">
+                <input
+                  class="uk-input"
+                  placeholder="Jump to…"
+                  aria-label="Jump to"
+                />
+                <span class="uk-input-group__addon"
+                  ><kbd class="uk-kbd">K</kbd></span
+                >
+              </div>
+              <div class="uk-input-group">
+                <input
+                  class="uk-input"
+                  value="sk-live-4f8a"
+                  type="password"
+                  aria-label="API key"
+                />
+                <button class="uk-btn uk-btn--quiet" type="button">Show</button>
+              </div>
+              <div class="uk-input-group uk-input-group--sm">
+                <span class="uk-input-group__addon uk-input-group__addon--text"
+                  >$</span
+                >
+                <input class="uk-input" value="40" aria-label="Small budget" />
+              </div>
+              <div class="uk-input-group uk-input-group--lg">
+                <span class="uk-input-group__addon uk-input-group__addon--text"
+                  >$</span
+                >
+                <input class="uk-input" value="40" aria-label="Large budget" />
+              </div>
+              <div class="uk-input-group">
+                <span class="uk-input-group__addon"
+                  ><span
+                    class="uk-icon"
+                    data-icon="lock"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+                <input
+                  class="uk-input"
+                  value="Read-only in a group"
+                  readonly
+                  aria-label="Read-only group input"
+                />
+              </div>
+              <div class="uk-input-group">
+                <span class="uk-input-group__addon uk-input-group__addon--text"
+                  >https://</span
+                >
+                <input
+                  class="uk-input"
+                  value="disabled"
+                  disabled
+                  aria-label="Disabled group input"
+                />
+              </div>
+              <div class="uk-input-group">
+                <span class="uk-input-group__addon uk-input-group__addon--text"
+                  >https://</span
+                >
+                <input
+                  class="uk-input"
+                  value="bad host"
+                  aria-invalid="true"
+                  aria-label="Invalid group input"
+                />
+              </div>
+            </div>
+          </template>
+          <template class="g-demo">
+            <div class="uk-form">
+              <uk-field class="uk-field">
+                <label class="uk-field__label"
+                  >Instructions for the agent</label
+                >
+                <uk-textarea max-rows="6">
+                  <textarea
+                    class="uk-textarea"
+                    rows="3"
+                    maxlength="200"
+                    placeholder="What should billing-worker do first?"
+                  >
+        Run the migration on staging, then open a PR with the diff.</textarea>
+                </uk-textarea>
+                <p class="uk-field__hint">
+                  Grows up to six lines, then scrolls.
+                </p>
+              </uk-field>
+              <uk-field class="uk-field" data-invalid>
+                <label class="uk-field__label">Auto-approve pattern</label>
+                <uk-textarea>
+                  <textarea class="uk-textarea" rows="2" aria-invalid="true">
+        rm -rf *</textarea>
+                </uk-textarea>
+                <p class="uk-field__error">
+                  <span
+                    class="uk-icon"
+                    data-icon="warning"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="uk-field__message"
+                    >This pattern would allow every delete.</span
+                  >
+                </p>
+              </uk-field>
+              <textarea
+                class="uk-textarea"
+                rows="2"
+                readonly
+                aria-label="Read-only notes"
+              >
+        Read-only notes from the last run.</textarea>
+              <textarea
+                class="uk-textarea"
+                rows="2"
+                disabled
+                aria-label="Disabled notes"
+              >
+        Disabled while the agent is working.</textarea>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="select" data-phase="Forms">
+          <h2>Select</h2>
+          <p>
+            A native <code>select</code> in the kit's frame, with a drawn
+            chevron. The picker itself is the browser's, so it works with every
+            keyboard, screen reader and phone. Without the wrapper it still
+            works and keeps the browser's own arrow.
+          </p>
+          <template class="g-demo">
+            <div class="uk-form">
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Machine</label>
+                <span class="uk-select-wrap">
+                  <select class="uk-select">
+                    <option>mac-mini</option>
+                    <option>devbox</option>
+                    <option>build-farm</option>
+                  </select>
+                  <span
+                    class="uk-icon"
+                    data-icon="chevron-down"
+                    aria-hidden="true"
+                  ></span>
+                </span>
+                <p class="uk-field__hint">Where the agent runs.</p>
+              </uk-field>
+              <span class="uk-select-wrap">
+                <select
+                  class="uk-select uk-select--sm"
+                  aria-label="Small select"
+                >
+                  <option>Small</option>
+                </select>
+                <span
+                  class="uk-icon"
+                  data-icon="chevron-down"
+                  aria-hidden="true"
+                ></span>
+              </span>
+              <span class="uk-select-wrap">
+                <select
+                  class="uk-select uk-select--lg"
+                  aria-label="Large select"
+                >
+                  <option>Large</option>
+                </select>
+                <span
+                  class="uk-icon"
+                  data-icon="chevron-down"
+                  aria-hidden="true"
+                ></span>
+              </span>
+              <span class="uk-select-wrap">
+                <select class="uk-select" disabled aria-label="Disabled select">
+                  <option>Disabled: laptop</option>
+                </select>
+                <span
+                  class="uk-icon"
+                  data-icon="chevron-down"
+                  aria-hidden="true"
+                ></span>
+              </span>
+              <uk-field class="uk-field" data-invalid>
+                <label class="uk-field__label">Model</label>
+                <span class="uk-select-wrap">
+                  <select class="uk-select" aria-invalid="true">
+                    <option value="">Choose a model</option>
+                    <option>small</option>
+                    <option>large</option>
+                  </select>
+                  <span
+                    class="uk-icon"
+                    data-icon="chevron-down"
+                    aria-hidden="true"
+                  ></span>
+                </span>
+                <p class="uk-field__error">
+                  <span
+                    class="uk-icon"
+                    data-icon="warning"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="uk-field__message"
+                    >Choose a model before starting.</span
+                  >
+                </p>
+              </uk-field>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="choice" data-phase="Forms">
+          <h2>Checkbox, radio and switch</h2>
+          <p>
+            Native inputs drawn by the kit, each with a label and an optional
+            line of description. A checkbox can be mixed, for a parent of partly
+            chosen children. A switch is a checkbox with
+            <code>role="switch"</code> and can show the words On and Off beside
+            it, so state is never only a position or a colour. Nothing here
+            animates.
+          </p>
+          <template class="g-demo">
+            <div class="uk-form">
+              <fieldset class="uk-choice-group">
+                <legend class="uk-choice-group__legend">
+                  Allow these tools
+                </legend>
+                <label class="uk-check">
+                  <input class="uk-check__input" type="checkbox" checked />
+                  <span class="uk-check__text">
+                    <span class="uk-check__label">Read files</span>
+                    <span class="uk-check__desc"
+                      >Always safe in the worktree.</span
+                    >
+                  </span>
+                </label>
+                <label class="uk-check">
+                  <input class="uk-check__input" type="checkbox" />
+                  <span class="uk-check__text">
+                    <span class="uk-check__label">Run shell commands</span>
+                    <span class="uk-check__desc"
+                      >Asks before anything outside the repo.</span
+                    >
+                  </span>
+                </label>
+                <label class="uk-check">
+                  <input
+                    class="uk-check__input"
+                    type="checkbox"
+                    data-indeterminate
+                  />
+                  <span class="uk-check__text">
+                    <span class="uk-check__label">All network access</span>
+                    <span class="uk-check__desc"
+                      >Mixed: 2 of 4 hosts allowed.</span
+                    >
+                  </span>
+                </label>
+                <label class="uk-check">
+                  <input class="uk-check__input" type="checkbox" disabled />
+                  <span class="uk-check__text">
+                    <span class="uk-check__label">Push to main</span>
+                    <span class="uk-check__desc">Disabled by your policy.</span>
+                  </span>
+                </label>
+                <label class="uk-check">
+                  <input
+                    class="uk-check__input"
+                    type="checkbox"
+                    checked
+                    disabled
+                  />
+                  <span class="uk-check__text">
+                    <span class="uk-check__label">Log every action</span>
+                    <span class="uk-check__desc"
+                      >Required, so it cannot be turned off.</span
+                    >
+                  </span>
+                </label>
+                <label class="uk-check">
+                  <input
+                    class="uk-check__input"
+                    type="checkbox"
+                    aria-invalid="true"
+                  />
+                  <span class="uk-check__text">
+                    <span class="uk-check__label">I accept the budget cap</span>
+                  </span>
+                </label>
+                <p class="uk-field__error">
+                  <span
+                    class="uk-icon"
+                    data-icon="warning"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="uk-field__message"
+                    >Accept the cap to continue.</span
+                  >
+                </p>
+              </fieldset>
+            </div>
+          </template>
+          <template class="g-demo">
+            <div class="uk-form">
+              <fieldset class="uk-choice-group">
+                <legend class="uk-choice-group__legend">
+                  When the agent needs you
+                </legend>
+                <label class="uk-radio">
+                  <input
+                    class="uk-radio__input"
+                    type="radio"
+                    name="g-notify-{{uid}}"
+                    checked
+                  />
+                  <span class="uk-radio__text">
+                    <span class="uk-radio__label">Notify my phone</span>
+                    <span class="uk-radio__desc"
+                      >Push, with the answer buttons.</span
+                    >
+                  </span>
+                </label>
+                <label class="uk-radio">
+                  <input
+                    class="uk-radio__input"
+                    type="radio"
+                    name="g-notify-{{uid}}"
+                  />
+                  <span class="uk-radio__text">
+                    <span class="uk-radio__label">Badge only</span>
+                  </span>
+                </label>
+                <label class="uk-radio">
+                  <input
+                    class="uk-radio__input"
+                    type="radio"
+                    name="g-notify-{{uid}}"
+                    disabled
+                  />
+                  <span class="uk-radio__text">
+                    <span class="uk-radio__label">Email</span>
+                    <span class="uk-radio__desc"
+                      >Disabled: no address on file.</span
+                    >
+                  </span>
+                </label>
+              </fieldset>
+              <fieldset class="uk-choice-group uk-choice-group--inline">
+                <legend class="uk-choice-group__legend">
+                  Environment (inline)
+                </legend>
+                <label class="uk-radio">
+                  <input
+                    class="uk-radio__input"
+                    type="radio"
+                    name="g-env-{{uid}}"
+                    checked
+                  />
+                  <span class="uk-radio__text"
+                    ><span class="uk-radio__label">Staging</span></span
+                  >
+                </label>
+                <label class="uk-radio">
+                  <input
+                    class="uk-radio__input"
+                    type="radio"
+                    name="g-env-{{uid}}"
+                  />
+                  <span class="uk-radio__text"
+                    ><span class="uk-radio__label">Production</span></span
+                  >
+                </label>
+              </fieldset>
+            </div>
+          </template>
+          <template class="g-demo">
+            <div class="uk-form">
+              <label class="uk-switch">
+                <input
+                  class="uk-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  checked
+                />
+                <span class="uk-switch__text">
+                  <span class="uk-switch__label"
+                    >Auto-approve safe commands</span
+                  >
+                  <span class="uk-switch__desc"
+                    >Reads and test runs, nothing else.</span
+                  >
+                </span>
+                <span class="uk-switch__state" aria-hidden="true">
+                  <span class="uk-switch__on">On</span
+                  ><span class="uk-switch__off">Off</span>
+                </span>
+              </label>
+              <label class="uk-switch">
+                <input class="uk-switch__input" type="checkbox" role="switch" />
+                <span class="uk-switch__text">
+                  <span class="uk-switch__label">Pause overnight</span>
+                </span>
+                <span class="uk-switch__state" aria-hidden="true">
+                  <span class="uk-switch__on">On</span
+                  ><span class="uk-switch__off">Off</span>
+                </span>
+              </label>
+              <label class="uk-switch">
+                <input
+                  class="uk-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  checked
+                  disabled
+                />
+                <span class="uk-switch__text">
+                  <span class="uk-switch__label">Sync with docs-site</span>
+                  <span class="uk-switch__desc"
+                    >Disabled: managed by your admin.</span
+                  >
+                </span>
+                <span class="uk-switch__state" aria-hidden="true">
+                  <span class="uk-switch__on">On</span
+                  ><span class="uk-switch__off">Off</span>
+                </span>
+              </label>
+              <label class="uk-switch">
+                <input
+                  class="uk-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  disabled
+                />
+                <span class="uk-switch__text">
+                  <span class="uk-switch__label">Share traces</span>
+                </span>
+                <span class="uk-switch__state" aria-hidden="true">
+                  <span class="uk-switch__on">On</span
+                  ><span class="uk-switch__off">Off</span>
+                </span>
+              </label>
+              <label class="uk-switch">
+                <input
+                  class="uk-switch__input"
+                  type="checkbox"
+                  role="switch"
+                  checked
+                />
+                <span class="uk-switch__text">
+                  <span class="uk-switch__label"
+                    >Without the On and Off text</span
+                  >
+                </span>
+              </label>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="slider" data-phase="Forms">
+          <h2>Slider</h2>
+          <p>
+            A native range input with a filled track. The
+            <code>&lt;uk-slider&gt;</code> element keeps the fill and the value
+            label in step, and gives screen readers the formatted value, like
+            "$40/day". It honours <code>step</code> and arrow keys as the
+            browser does. In server HTML, set <code>--_value</code> (0 to 100)
+            inline so the fill is right before the script runs.
+          </p>
+          <template class="g-demo">
+            <div class="uk-form">
+              <uk-slider prefix="$" suffix="/day">
+                <div class="uk-slider__head">
+                  <label>Budget per day</label>
+                  <output class="uk-slider__value">$40/day</output>
+                </div>
+                <input
+                  class="uk-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  step="5"
+                  value="40"
+                  style="--_value: 40"
+                />
+                <div class="uk-slider__scale">
+                  <span>$0</span><span>$100</span>
+                </div>
+              </uk-slider>
+              <uk-slider suffix=" turns">
+                <div class="uk-slider__head">
+                  <label>Max turns</label>
+                  <output class="uk-slider__value">10 turns</output>
+                </div>
+                <input
+                  class="uk-slider"
+                  type="range"
+                  min="1"
+                  max="50"
+                  step="1"
+                  value="10"
+                  style="--_value: 18.37"
+                />
+                <div class="uk-slider__scale">
+                  <span>1</span><span>50</span>
+                </div>
+              </uk-slider>
+              <uk-slider suffix="%">
+                <div class="uk-slider__head">
+                  <label>Concurrency (disabled)</label>
+                  <output class="uk-slider__value">60%</output>
+                </div>
+                <input
+                  class="uk-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="60"
+                  disabled
+                  style="--_value: 60"
+                />
+                <div class="uk-slider__scale">
+                  <span>0%</span><span>100%</span>
+                </div>
+              </uk-slider>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="search" data-phase="Forms">
+          <h2>Search</h2>
+          <p>
+            A search field with a leading icon. The clear button appears once
+            there is text, and Esc clears too. Set <code>shortcut</code> and the
+            <kbd class="uk-kbd">/</kbd> key focuses the field from anywhere
+            except another text field. The element fires
+            <code>uk-search</code> with the query 150 milliseconds after you
+            stop typing, or at once on Enter and clear. Try it: press
+            <kbd class="uk-kbd">/</kbd>, type, then press Esc.
+          </p>
+          <template class="g-demo">
+            <div class="uk-form">
+              <uk-search shortcut="/">
+                <div class="uk-search">
+                  <span
+                    class="uk-icon"
+                    data-icon="search"
+                    aria-hidden="true"
+                  ></span>
+                  <input
+                    class="uk-search__input"
+                    type="search"
+                    placeholder="Search sessions"
+                    aria-label="Search sessions"
+                  />
+                  <button
+                    class="uk-search__clear"
+                    type="button"
+                    aria-label="Clear search"
+                    hidden
+                  >
+                    <span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                  <kbd class="uk-kbd uk-search__kbd" aria-hidden="true">/</kbd>
+                </div>
+              </uk-search>
+              <uk-search>
+                <div class="uk-search uk-search--sm">
+                  <span
+                    class="uk-icon"
+                    data-icon="search"
+                    aria-hidden="true"
+                  ></span>
+                  <input
+                    class="uk-search__input"
+                    type="search"
+                    value="billing-worker"
+                    aria-label="Small search"
+                  />
+                  <button
+                    class="uk-search__clear"
+                    type="button"
+                    aria-label="Clear search"
+                    hidden
+                  >
+                    <span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+              </uk-search>
+              <uk-search>
+                <div class="uk-search uk-search--lg">
+                  <span
+                    class="uk-icon"
+                    data-icon="search"
+                    aria-hidden="true"
+                  ></span>
+                  <input
+                    class="uk-search__input"
+                    type="search"
+                    placeholder="Large search"
+                    aria-label="Large search"
+                  />
+                  <button
+                    class="uk-search__clear"
+                    type="button"
+                    aria-label="Clear search"
+                    hidden
+                  >
+                    <span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+              </uk-search>
+              <uk-search>
+                <div class="uk-search">
+                  <span
+                    class="uk-icon"
+                    data-icon="search"
+                    aria-hidden="true"
+                  ></span>
+                  <input
+                    class="uk-search__input"
+                    type="search"
+                    placeholder="Search is off"
+                    aria-label="Disabled search"
+                    disabled
+                  />
+                  <button
+                    class="uk-search__clear"
+                    type="button"
+                    aria-label="Clear search"
+                    hidden
+                  >
+                    <span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+              </uk-search>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="combobox" data-phase="Forms">
+          <h2>Combobox</h2>
+          <p>
+            A text field with a filtered list, built on the ARIA combobox and
+            listbox pattern. Type to filter; Up and Down move; Home and End
+            jump; Enter picks; Esc closes. The list is plain server HTML, so the
+            options can come from your template. A hidden input keeps the value
+            in a normal form post. With
+            <code>multiple</code>, each pick becomes a chip you can remove with
+            its button or with Backspace. A chosen option shows a check and bold
+            text. The first demo is rendered open; the others open when you
+            click or press Down.
+          </p>
+          <template class="g-demo">
+            <div class="uk-form">
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Machine</label>
+                <uk-combobox name="machine" data-open>
+                  <div class="uk-combobox__control">
+                    <input
+                      class="uk-combobox__input"
+                      placeholder="Pick a machine"
+                    />
+                    <span
+                      class="uk-icon"
+                      data-icon="chevron-down"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                  <ul class="uk-combobox__list">
+                    <li role="option" data-value="mac-mini">mac-mini</li>
+                    <li role="option" data-value="devbox" aria-selected="true">
+                      devbox
+                    </li>
+                    <li role="option" data-value="build-farm">build-farm</li>
+                    <li role="option" data-value="laptop" aria-disabled="true">
+                      laptop (offline)
+                    </li>
+                  </ul>
+                </uk-combobox>
+                <p class="uk-field__hint">
+                  Open-ready markup, with one chosen and one unavailable option.
+                </p>
+              </uk-field>
+            </div>
+            <div class="uk-form" style="margin-top: 150px">
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Agents to notify</label>
+                <uk-combobox name="agents" multiple>
+                  <div class="uk-combobox__control">
+                    <input
+                      class="uk-combobox__input"
+                      placeholder="Add an agent"
+                    />
+                    <span
+                      class="uk-icon"
+                      data-icon="chevron-down"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                  <ul class="uk-combobox__list">
+                    <li
+                      role="option"
+                      data-value="billing-worker"
+                      aria-selected="true"
+                    >
+                      billing-worker
+                    </li>
+                    <li
+                      role="option"
+                      data-value="docs-site"
+                      aria-selected="true"
+                    >
+                      docs-site
+                    </li>
+                    <li role="option" data-value="search-indexer">
+                      search-indexer
+                    </li>
+                    <li role="option" data-value="release-bot">release-bot</li>
+                  </ul>
+                </uk-combobox>
+                <p class="uk-field__hint">
+                  Multiple: chips with remove buttons.
+                </p>
+              </uk-field>
+              <uk-field class="uk-field" data-invalid>
+                <label class="uk-field__label">Machine</label>
+                <uk-combobox name="machine-required">
+                  <div class="uk-combobox__control">
+                    <input
+                      class="uk-combobox__input"
+                      placeholder="Pick a machine"
+                      aria-invalid="true"
+                    />
+                    <span
+                      class="uk-icon"
+                      data-icon="chevron-down"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                  <ul class="uk-combobox__list">
+                    <li role="option" data-value="mac-mini">mac-mini</li>
+                    <li role="option" data-value="devbox">devbox</li>
+                  </ul>
+                </uk-combobox>
+                <p class="uk-field__error">
+                  <span
+                    class="uk-icon"
+                    data-icon="warning"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="uk-field__message"
+                    >Pick a machine to run on.</span
+                  >
+                </p>
+              </uk-field>
+              <uk-field class="uk-field">
+                <label class="uk-field__label">Machine (disabled)</label>
+                <uk-combobox name="machine-off" disabled>
+                  <div class="uk-combobox__control">
+                    <input
+                      class="uk-combobox__input"
+                      placeholder="Pick a machine"
+                      disabled
+                    />
+                    <span
+                      class="uk-icon"
+                      data-icon="chevron-down"
+                      aria-hidden="true"
+                    ></span>
+                  </div>
+                  <ul class="uk-combobox__list">
+                    <li role="option" data-value="mac-mini">mac-mini</li>
+                  </ul>
+                </uk-combobox>
+              </uk-field>
+            </div>
+          </template>
+        </section>
       </main>
     </div>
   </body>

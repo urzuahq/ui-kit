@@ -1,0 +1,156 @@
+/* Slider: a native range input with a filled track, value label and scale. */
+
+/*
+ * <uk-slider><div class="uk-slider__head"><label>…</label><output class="uk-slider__value"></output></div>
+ * <input class="uk-slider" type="range" style="--_value: 40" />
+ * <div class="uk-slider__scale"><span>min</span><span>max</span></div></uk-slider>
+ * --_value is the thumb position, 0 to 100. The element keeps it current; set it inline for server HTML.
+ */
+
+uk-slider {
+  --_thumb: 16px;
+  --_track: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-4);
+  min-width: 0;
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-slider__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+  font-weight: var(--uk-weight-medium);
+}
+
+.uk-slider__value {
+  color: var(--uk-text-secondary);
+  font-weight: var(--uk-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-slider__scale {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-slider {
+  --_value: 0;
+  --_thumb: 16px;
+  --_track: 4px;
+  --_fill: calc(
+    var(--_thumb) / 2 + (100% - var(--_thumb)) * var(--_value) / 100
+  );
+  appearance: none;
+  width: 100%;
+  height: var(--uk-size-control-sm);
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.uk-slider:disabled {
+  opacity: var(--uk-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.uk-slider::-webkit-slider-runnable-track {
+  height: var(--_track);
+  border-radius: var(--uk-radius-full);
+  background: linear-gradient(
+    to right,
+    var(--uk-accent-fill) var(--_fill),
+    var(--uk-field-border) var(--_fill)
+  );
+}
+
+.uk-slider::-moz-range-track {
+  height: var(--_track);
+  border-radius: var(--uk-radius-full);
+  background: linear-gradient(
+    to right,
+    var(--uk-accent-fill) var(--_fill),
+    var(--uk-field-border) var(--_fill)
+  );
+}
+
+.uk-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  margin-top: calc((var(--_track) - var(--_thumb)) / 2);
+  border: var(--uk-line-thick) solid var(--uk-field-bg);
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-accent-fill);
+  box-shadow: 0 0 0 var(--uk-line-hairline) var(--uk-accent-fill);
+}
+
+.uk-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border: var(--uk-line-thick) solid var(--uk-field-bg);
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-accent-fill);
+  box-shadow: 0 0 0 var(--uk-line-hairline) var(--uk-accent-fill);
+}
+
+.uk-slider:hover:not(:disabled)::-webkit-slider-thumb {
+  background: var(--uk-accent-fill-hover);
+}
+
+.uk-slider:hover:not(:disabled)::-moz-range-thumb {
+  background: var(--uk-accent-fill-hover);
+}
+
+.uk-slider:focus-visible {
+  outline: none;
+}
+
+.uk-slider:focus-visible::-webkit-slider-thumb {
+  outline: var(--uk-line-focus) solid var(--uk-focus-ring);
+  outline-offset: 2px;
+}
+
+.uk-slider:focus-visible::-moz-range-thumb {
+  outline: var(--uk-line-focus) solid var(--uk-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  .uk-slider {
+    forced-color-adjust: none;
+  }
+
+  .uk-slider::-webkit-slider-runnable-track,
+  .uk-slider::-moz-range-track {
+    background: linear-gradient(
+      to right,
+      Highlight var(--_fill),
+      ButtonText var(--_fill)
+    );
+  }
+
+  .uk-slider::-webkit-slider-thumb,
+  .uk-slider::-moz-range-thumb {
+    border-color: Canvas;
+    background: Highlight;
+    box-shadow: 0 0 0 var(--uk-line-hairline) ButtonText;
+  }
+
+  .uk-slider:disabled {
+    opacity: 1;
+  }
+
+  .uk-slider:disabled::-webkit-slider-runnable-track,
+  .uk-slider:disabled::-moz-range-track {
+    background: GrayText;
+  }
+}

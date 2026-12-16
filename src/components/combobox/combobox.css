@@ -1,0 +1,184 @@
+/* Combobox: a text field with a filtered listbox, single or multiple. */
+
+/*
+ * <uk-combobox name="machine"><div class="uk-combobox__control">
+ *   <input class="uk-combobox__input" /><span class="uk-icon" data-icon="chevron-down" aria-hidden="true"></span></div>
+ * <ul class="uk-combobox__list"><li role="option" data-value="mac-mini">mac-mini</li>…</ul></uk-combobox>
+ * aria-selected="true" on an option marks it chosen. Add data-open to render the list open.
+ */
+
+uk-combobox {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.uk-combobox__control {
+  --_h: var(--uk-size-control);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-4);
+  min-height: var(--_h);
+  padding: var(--uk-space-2) var(--uk-space-10);
+  border: var(--uk-line-hairline) solid var(--uk-field-border);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-field-bg);
+  color: var(--uk-text-muted);
+  box-sizing: border-box;
+}
+
+.uk-combobox__control:hover {
+  border-color: var(--uk-field-border-hover);
+}
+
+.uk-combobox__control:has(.uk-combobox__input:focus-visible) {
+  outline: var(--uk-line-focus) solid var(--uk-focus-ring);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px var(--uk-focus-halo);
+}
+
+.uk-combobox__control:has(.uk-combobox__input[aria-invalid='true']) {
+  border-color: var(--uk-status-error-text);
+}
+
+.uk-combobox__control:has(.uk-combobox__input:disabled) {
+  background: var(--uk-bg-inset);
+  opacity: var(--uk-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.uk-combobox__input {
+  flex: 1;
+  min-width: 80px;
+  min-height: calc(var(--uk-size-control) - 2 * var(--uk-space-4));
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-size: var(--uk-text-13);
+}
+
+.uk-combobox__input::placeholder {
+  color: var(--uk-field-placeholder);
+  opacity: 1;
+}
+
+.uk-combobox__chips {
+  display: contents;
+}
+
+.uk-combobox__chip {
+  height: 22px;
+  padding-inline-end: var(--uk-space-2);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-medium);
+}
+
+.uk-combobox__chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uk-radius-xs);
+  background: transparent;
+  color: var(--uk-text-secondary);
+  cursor: pointer;
+}
+
+.uk-combobox__chip-remove:hover {
+  background: var(--uk-bg-hover);
+  color: var(--uk-text-primary);
+}
+
+.uk-combobox__list {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--uk-space-4));
+  z-index: var(--uk-z-dropdown);
+  display: none;
+  max-height: 240px;
+  margin: 0;
+  padding: var(--uk-space-4);
+  overflow-y: auto;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  list-style: none;
+}
+
+uk-combobox[data-open] .uk-combobox__list {
+  display: block;
+}
+
+.uk-combobox__list [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  padding: var(--uk-space-6) var(--uk-space-8);
+  border-radius: var(--uk-radius-sm);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+  cursor: pointer;
+}
+
+.uk-combobox__list [role='option'][hidden] {
+  display: none;
+}
+
+.uk-combobox__list [role='option'][data-active] {
+  background: var(--uk-bg-hover);
+}
+
+.uk-combobox__list [role='option'][aria-selected='true'] {
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-combobox__list [role='option'][aria-selected='true']::after {
+  content: '';
+  width: var(--uk-size-icon);
+  height: var(--uk-size-icon);
+  margin-inline-start: auto;
+  background: var(--uk-accent-base);
+  -webkit-mask: var(--_check) center / contain no-repeat;
+  mask: var(--_check) center / contain no-repeat;
+  --_check: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>");
+}
+
+.uk-combobox__list [role='option'][aria-disabled='true'] {
+  opacity: var(--uk-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.uk-combobox__empty {
+  padding: var(--uk-space-8);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-13);
+}
+
+.uk-combobox__empty[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .uk-combobox__control,
+  .uk-combobox__list {
+    border-color: CanvasText;
+  }
+
+  .uk-combobox__list [role='option'][data-active] {
+    background: Highlight;
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  .uk-combobox__list [role='option'][aria-selected='true']::after {
+    background: currentColor;
+  }
+}

@@ -1,0 +1,52 @@
+/* Select: the native element with a drawn chevron. Control rules live in input.css. */
+
+/* <span class="uk-select-wrap"><select class="uk-select">…</select><span class="uk-icon" data-icon="chevron-down" aria-hidden="true"></span></span> */
+
+.uk-select-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.uk-select-wrap > .uk-select {
+  appearance: none;
+  padding-inline-end: calc(var(--uk-space-10) * 2 + var(--uk-size-icon));
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.uk-select-wrap > .uk-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--uk-space-10);
+  margin-block: auto;
+  color: var(--uk-text-muted);
+  pointer-events: none;
+}
+
+.uk-select-wrap:has(.uk-select--sm) > .uk-icon {
+  inset-inline-end: var(--uk-space-6);
+}
+
+.uk-select-wrap:has(.uk-select:disabled) > .uk-icon {
+  opacity: var(--uk-opacity-disabled);
+}
+
+.uk-select-wrap:has(.uk-select[aria-invalid='true']) > .uk-icon {
+  color: var(--uk-status-error-text);
+}
+
+.uk-select:disabled {
+  cursor: not-allowed;
+}
+
+.uk-select option,
+.uk-select optgroup {
+  background: var(--uk-field-bg);
+  color: var(--uk-text-primary);
+}
+
+.uk-select[multiple],
+.uk-select[size]:not([size='1']) {
+  padding-block: var(--uk-space-4);
+}

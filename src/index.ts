@@ -25,6 +25,12 @@ export {
 } from './components/audit-trail/audit-trail';
 export type { BatchDetail } from './components/batch-approval/batch-approval';
 export { BatchApproval } from './components/batch-approval/batch-approval';
+export {
+  setIndeterminate,
+  syncIndeterminate,
+} from './components/choice/choice';
+export type { ComboboxDetail } from './components/combobox/combobox';
+export { UkCombobox } from './components/combobox/combobox';
 export type { CommandDetail } from './components/command-palette/command-palette';
 export { CommandPalette } from './components/command-palette/command-palette';
 export type {
@@ -53,11 +59,13 @@ export {
   parseUnifiedDiff,
   splitRows,
 } from './components/diff-view/parse';
+export { Field } from './components/field/field';
 export { HoldButton } from './components/hold-button/hold-button';
 export type { HubSession, HubSummary } from './components/hub-tile/hub-tile';
 export { HubTile, summariseHub } from './components/hub-tile/hub-tile';
 export type { IconName } from './components/icon/names';
 export { ICON_NAMES } from './components/icon/names';
+export { UkTextarea } from './components/input/input';
 export type {
   Delivery,
   NoteDetail,
@@ -88,6 +96,8 @@ export type {
   ReviewDetail,
 } from './components/review-card/review-card';
 export { ReviewQueue } from './components/review-card/review-card';
+export type { SearchDetail } from './components/search/search';
+export { UkSearch } from './components/search/search';
 export { SegmentedControl } from './components/segmented-control/segmented-control';
 export type {
   SessionCounts,
@@ -105,6 +115,7 @@ export {
   renderKeymap,
   ShortcutSheet,
 } from './components/shortcut-sheet/shortcut-sheet';
+export { UkSlider } from './components/slider/slider';
 export { StateLabel } from './components/state-label/state-label';
 export { StatusGlyph } from './components/status-glyph/status-glyph';
 export type {

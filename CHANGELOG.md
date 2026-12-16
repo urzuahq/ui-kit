@@ -1,5 +1,27 @@
 # Changelog
 
+## v1.6.0
+
+Forms:
+
+- `<uk-field>` links a label, hint and error to its control, and checks the
+  value with the browser's rules when you leave it. Messages come from
+  `data-error-*` attributes. `.uk-form`, `.uk-form--inline` and
+  `.uk-fieldset` lay forms out.
+- Inputs, input groups (icon, text, kbd or button adornments), textareas and
+  selects share one look in three sizes, with hover, focus, read-only,
+  disabled and invalid states. `<uk-textarea>` grows with its text and
+  counts characters when it has a `maxlength`.
+- Checkboxes (including mixed), radios and switches are native inputs with a
+  label and an optional description. A switch can show the words On and Off.
+- `<uk-slider>` fills its track and keeps a value label in step.
+- `<uk-search>` clears with a button or Esc, focuses on `/`, and fires a
+  debounced `uk-search`.
+- `<uk-combobox>` filters a server-rendered list, works by keyboard and
+  mouse, holds several values as chips with `multiple`, and posts its values
+  through hidden inputs.
+- Every error shows an icon and text. Contrast check: 870 pairs.
+
 ## v1.5.0
 
 Tokens:
