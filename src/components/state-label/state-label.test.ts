@@ -2,6 +2,8 @@ import './state-label';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { render } from '../../test-utils';
+
 beforeEach(() => {
   vi.useFakeTimers();
   vi.setSystemTime(new Date('2026-12-16T12:00:00Z'));
@@ -13,8 +15,7 @@ afterEach(() => {
 });
 
 function mount(html: string): HTMLElement {
-  document.body.innerHTML = html;
-  return document.body.firstElementChild as HTMLElement;
+  return render(html);
 }
 
 describe('<uk-state-label>', () => {

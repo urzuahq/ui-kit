@@ -1,4 +1,28 @@
+export type {
+  Decision,
+  DecisionDetail,
+} from './components/approval-card/approval-card';
+export { ApprovalCard } from './components/approval-card/approval-card';
+export { CountHeader } from './components/count-header/count-header';
+export type { AnswerDetail } from './components/question-card/question-card';
+export { QuestionCard } from './components/question-card/question-card';
 export { SegmentedControl } from './components/segmented-control/segmented-control';
+export type {
+  SessionCounts,
+  SessionGroup,
+  SessionLike,
+} from './components/session-list/group';
+export {
+  countSessions,
+  groupSessions,
+  sectionOf,
+} from './components/session-list/group';
+export type { SessionEventDetail } from './components/session-list/session-list';
+export { SessionList } from './components/session-list/session-list';
+export {
+  renderKeymap,
+  ShortcutSheet,
+} from './components/shortcut-sheet/shortcut-sheet';
 export { StateLabel } from './components/state-label/state-label';
 export { StatusGlyph } from './components/status-glyph/status-glyph';
 export type {
@@ -7,7 +31,18 @@ export type {
   ToastOptions,
 } from './components/toast/toast';
 export { toast, ToastRegion } from './components/toast/toast';
+export type { UndoHandle, UndoOptions } from './components/undo-bar/undo-bar';
+export { UndoBar } from './components/undo-bar/undo-bar';
 export { define, isTyping } from './core/dom';
+export type { Binding, Combo } from './core/keys';
+export {
+  comboLabel,
+  handleEscape,
+  KEYMAP,
+  matches,
+  parseCombo,
+  pushEscape,
+} from './core/keys';
 export { formatAge, onTick, parseSince } from './core/time';
 export type { Motion, SectionId, StateId, StateInfo, Tone } from './states';
 export { isStateId, loudestState, SECTIONS, stateInfo, STATES } from './states';

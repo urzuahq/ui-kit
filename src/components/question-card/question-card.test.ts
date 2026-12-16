@@ -1,0 +1,84 @@
+import './question-card';
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { render } from '../../test-utils';
+import type { QuestionCard } from './question-card';
+
+beforeEach(() => vi.useFakeTimers());
+
+afterEach(() => {
+  document.body.replaceChildren();
+  vi.useRealTimers();
+});
+
+function mount(multiple = false): QuestionCard {
+  render(`
+    <uk-question-card ${multiple ? 'multiple' : ''}>
+      <h3 class="uk-qcard__question">Which?</h3>
+      <ol class="uk-options">
+        <li><button class="uk-option" data-value="a"><span class="uk-option__num"></span><span class="uk-option__body"><span class="uk-option__label">Alpha</span></span></button></li>
+        <li><button class="uk-option" data-value="b"><span class="uk-option__num"></span><span class="uk-option__body"><span class="uk-option__label">Beta</span></span></button></li>
+      </ol>
+      <button data-action="send">Send</button>
+    </uk-question-card>`);
+  return document.querySelector('uk-question-card') as QuestionCard;
+}
+
+const press = (el: Element, key: string, code = key): void => {
+  el.dispatchEvent(
+    new KeyboardEvent('keydown', { key, code, bubbles: true, cancelable: true })
+  );
+};
+
+describe('<uk-question-card>', () => {
+  it('numbers the options', () => {
+    const card = mount();
+    expect(
+      [...card.querySelectorAll('.uk-option__num')].map(n => n.textContent)
+    ).toEqual(['1', '2']);
+  });
+
+  it('sends a single pick after the undo window', () => {
+    const card = mount();
+    const answers: unknown[] = [];
+    card.addEventListener('uk-answer', e =>
+      answers.push((e as CustomEvent).detail)
+    );
+    press(card, '2', 'Digit2');
+    expect(card.hasAttribute('data-answered')).toBe(true);
+    expect(
+      card.querySelector('[data-value="b"]')?.getAttribute('aria-pressed')
+    ).toBe('true');
+    vi.advanceTimersByTime(2000);
+    expect(answers).toEqual([{ values: ['b'], labels: ['Beta'] }]);
+    expect(card.hasAttribute('data-sent')).toBe(true);
+    expect(card.textContent).toContain('Answer sent · Beta');
+  });
+
+  it('undoes with Esc', () => {
+    const card = mount();
+    const answers: unknown[] = [];
+    card.addEventListener('uk-answer', e => answers.push(e));
+    press(card, '1', 'Digit1');
+    press(card, 'Escape');
+    vi.advanceTimersByTime(3000);
+    expect(answers).toEqual([]);
+    expect(card.hasAttribute('data-answered')).toBe(false);
+    expect(card.querySelector('[aria-pressed="true"]')).toBeNull();
+  });
+
+  it('toggles several picks and sends on Enter when multiple', () => {
+    const card = mount(true);
+    const answers: { values: string[] }[] = [];
+    card.addEventListener('uk-answer', e =>
+      answers.push((e as CustomEvent).detail)
+    );
+    press(card, '1', 'Digit1');
+    press(card, '2', 'Digit2');
+    expect(card.hasAttribute('data-answered')).toBe(false);
+    press(card, 'Enter');
+    vi.advanceTimersByTime(2000);
+    expect(answers[0]?.values).toEqual(['a', 'b']);
+  });
+});

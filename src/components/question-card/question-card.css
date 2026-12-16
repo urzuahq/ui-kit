@@ -1,0 +1,185 @@
+/* QuestionCard and the numbered options it shares with PeekPanel. */
+
+.uk-qcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-12);
+  max-width: 560px;
+  padding: var(--uk-space-16);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-primary);
+}
+
+.uk-qcard:focus-within {
+  border-color: var(--uk-border-strong);
+}
+
+.uk-qcard__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-qcard__pos {
+  font-weight: var(--uk-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-qcard__context {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-6);
+}
+
+.uk-bubble {
+  max-width: 85%;
+  margin: 0;
+  padding: var(--uk-space-6) var(--uk-space-10);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-inset);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  line-height: var(--uk-leading-prose);
+}
+
+.uk-bubble--you {
+  align-self: flex-end;
+  background: var(--uk-accent-tint);
+  color: var(--uk-text-primary);
+}
+
+.uk-qcard__question {
+  margin: 0;
+  font-size: var(--uk-text-15);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-tight);
+  line-height: 1.4;
+}
+
+.uk-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-option {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  column-gap: var(--uk-space-10);
+  align-items: start;
+  width: 100%;
+  padding: var(--uk-space-8) var(--uk-space-10);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-raised);
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-size: var(--uk-text-13);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    opacity var(--uk-duration-state) var(--uk-ease-out),
+    background-color var(--uk-duration-hover) var(--uk-ease-out);
+}
+
+.uk-option:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-option:active {
+  transform: scale(var(--uk-press-row));
+}
+
+.uk-option__num {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--uk-kbd-border);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-kbd-bg);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-option__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.uk-option__label {
+  font-weight: var(--uk-weight-medium);
+}
+
+.uk-option__desc {
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-option[aria-pressed='true'] {
+  border-color: var(--uk-status-done-fill);
+  background: var(--uk-status-done-tint);
+}
+
+.uk-option[aria-pressed='true'] .uk-option__num {
+  border-color: transparent;
+  background: var(--uk-status-done-fill);
+  color: #0b0b0c;
+}
+
+.uk-option[aria-pressed='true'] .uk-option__label::after {
+  content: ' · Picked';
+  color: var(--uk-status-done-text);
+  font-weight: var(--uk-weight-semibold);
+}
+
+/* Once answered, the picked option stays and the rest fade to 40%. */
+:is(.uk-qcard, .uk-peek)[data-answered] .uk-option:not([aria-pressed='true']) {
+  opacity: 0.4;
+}
+
+.uk-qcard__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+}
+
+.uk-qcard[data-sent] {
+  gap: var(--uk-space-6);
+  opacity: 0.7;
+}
+
+.uk-qcard[data-sent] > :not(.uk-qcard__head, .uk-qcard__sent) {
+  display: none;
+}
+
+.uk-qcard__sent {
+  margin: 0;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-qcard__sent[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .uk-option[aria-pressed='true'] {
+    outline: 2px solid Highlight;
+  }
+}

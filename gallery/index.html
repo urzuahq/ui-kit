@@ -397,6 +397,1002 @@
             </div>
           </template>
         </section>
+
+        <section class="g-section" id="inbox" data-phase="Inbox">
+          <h2>Inbox, live</h2>
+          <p>
+            CountHeader, SessionList, SessionRow, PeekPanel and UndoBar, working
+            together. Click a row, then use the keyboard. Needs you sorts first,
+            oldest waiting at the top. After any key press the order holds still
+            for 1.5s so rows never move under you.
+          </p>
+          <template class="g-demo" data-plain>
+            <div class="g-inbox" data-inbox>
+              <div class="g-inbox__main">
+                <uk-count-header for="g-inbox-list"></uk-count-header>
+                <uk-session-list id="g-inbox-list" aria-label="Agent sessions">
+                  <article
+                    class="uk-session"
+                    data-id="s1"
+                    data-state="needs-answer"
+                    data-since="-1460"
+                    data-unread
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">orders-api</span>
+                    <span class="uk-session__summary" data-question
+                      >Run the index migration on staging first, or straight to
+                      prod?</span
+                    >
+                    <span class="uk-session__meta"
+                      ><span
+                        class="uk-machine"
+                        style="--uk-identity: var(--uk-identity-teal)"
+                        >build-1</span
+                      ></span
+                    >
+                    <uk-state-label
+                      class="uk-session__state"
+                      overdue-after="1200"
+                    ></uk-state-label>
+                    <span class="uk-session__path"
+                      >feat/orders-index · ~/code/orders-api</span
+                    >
+                    <div class="uk-peek" hidden>
+                      <p class="uk-peek__question">
+                        Run the index migration on staging first, or straight to
+                        prod?
+                      </p>
+                      <div class="uk-peek__meta">
+                        <span class="uk-peek__waiting"></span><span>·</span
+                        ><span class="uk-chip" data-tone="needs"
+                          >#412 checks pending</span
+                        >
+                      </div>
+                      <ol class="uk-options">
+                        <li>
+                          <button class="uk-option">
+                            <span class="uk-option__num"></span
+                            ><span class="uk-option__body"
+                              ><span class="uk-option__label"
+                                >Staging first</span
+                              ><span class="uk-option__desc"
+                                >Run it, wait for the smoke test, then
+                                prod</span
+                              ></span
+                            ><span class="uk-chip" data-tone="done"
+                              >Recommended</span
+                            >
+                          </button>
+                        </li>
+                        <li>
+                          <button class="uk-option">
+                            <span class="uk-option__num"></span
+                            ><span class="uk-option__body"
+                              ><span class="uk-option__label"
+                                >Straight to prod</span
+                              ></span
+                            >
+                          </button>
+                        </li>
+                      </ol>
+                      <textarea
+                        class="uk-reply"
+                        rows="2"
+                        placeholder="Reply, or press 1–2"
+                      ></textarea>
+                      <div class="uk-peek__actions">
+                        <button
+                          class="uk-btn uk-btn--primary"
+                          type="button"
+                          data-action="send"
+                        >
+                          Send <kbd class="uk-kbd">↵</kbd>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s2"
+                    data-state="needs-approval"
+                    data-since="-380"
+                    data-unread
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">billing-worker</span>
+                    <span class="uk-session__summary" data-question
+                      >Allow: pnpm db:migrate --env staging</span
+                    >
+                    <span class="uk-session__meta"
+                      ><span
+                        class="uk-machine"
+                        style="--uk-identity: var(--uk-identity-violet)"
+                        >mac-mini</span
+                      ></span
+                    >
+                    <uk-state-label
+                      class="uk-session__state"
+                      overdue-after="1200"
+                    ></uk-state-label>
+                    <span class="uk-session__path"
+                      >fix/retry-backoff · ~/code/billing</span
+                    >
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s3"
+                    data-state="failed"
+                    data-since="-90"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">docs-site</span>
+                    <span class="uk-session__summary"
+                      >Build failed: 3 broken links in /guides</span
+                    >
+                    <span class="uk-session__meta"
+                      ><span
+                        class="uk-machine"
+                        style="--uk-identity: var(--uk-identity-teal)"
+                        >build-1</span
+                      ></span
+                    >
+                    <uk-state-label class="uk-session__state"></uk-state-label>
+                    <span class="uk-session__path">main · ~/code/docs</span>
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s4"
+                    data-state="ready"
+                    data-since="-2200"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">auth-service</span>
+                    <span class="uk-session__summary"
+                      >Rotated session keys; 14 tests added, all green</span
+                    >
+                    <span class="uk-session__meta"
+                      ><span class="uk-chip" data-tone="done">#398</span></span
+                    >
+                    <uk-state-label class="uk-session__state"></uk-state-label>
+                    <span class="uk-session__path"
+                      >feat/key-rotation · ~/code/auth</span
+                    >
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s5"
+                    data-state="working"
+                    data-since="-300"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">search-indexer</span>
+                    <span class="uk-session__summary"
+                      >Rebuilding the trigram index (step 3 of 5)</span
+                    >
+                    <span class="uk-session__meta"
+                      ><span
+                        class="uk-machine"
+                        style="--uk-identity: var(--uk-identity-violet)"
+                        >mac-mini</span
+                      ></span
+                    >
+                    <uk-state-label class="uk-session__state"></uk-state-label>
+                    <span class="uk-session__path"
+                      >perf/trigram · ~/code/search</span
+                    >
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s6"
+                    data-state="sleeping"
+                    data-since="-900"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">nightly-report</span>
+                    <span class="uk-session__summary">Next run at 02:00</span>
+                    <span class="uk-session__meta"></span>
+                    <uk-state-label
+                      class="uk-session__state"
+                      label="Sleeping until 02:00"
+                    ></uk-state-label>
+                    <span class="uk-session__path">main · ~/code/reports</span>
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s7"
+                    data-state="merged"
+                    data-since="-5400"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">ui-copy</span>
+                    <span class="uk-session__summary"
+                      >Merged #391 into main</span
+                    >
+                    <span class="uk-session__meta"
+                      ><span class="uk-chip" data-tone="merged"
+                        >#391</span
+                      ></span
+                    >
+                    <uk-state-label class="uk-session__state"></uk-state-label>
+                    <span class="uk-session__path"
+                      >copy/empty-states · ~/code/web</span
+                    >
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s8"
+                    data-state="done"
+                    data-since="-7200"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">deps-bump</span>
+                    <span class="uk-session__summary"
+                      >Bumped 12 packages, no breaking changes</span
+                    >
+                    <span class="uk-session__meta"></span>
+                    <uk-state-label class="uk-session__state"></uk-state-label>
+                    <span class="uk-session__path"
+                      >chore/deps · ~/code/web</span
+                    >
+                  </article>
+                  <article
+                    class="uk-session"
+                    data-id="s9"
+                    data-state="idle"
+                    data-since="-86400"
+                  >
+                    <uk-status-glyph
+                      class="uk-session__glyph"
+                      decorative
+                    ></uk-status-glyph>
+                    <span class="uk-session__title">scratch</span>
+                    <span class="uk-session__summary">No activity</span>
+                    <span class="uk-session__meta"
+                      ><span
+                        class="uk-machine"
+                        data-offline
+                        style="--uk-identity: var(--uk-identity-apricot)"
+                        >laptop</span
+                      ></span
+                    >
+                    <uk-state-label class="uk-session__state"></uk-state-label>
+                    <span class="uk-session__path">main · ~/scratch</span>
+                  </article>
+                </uk-session-list>
+                <div class="uk-hintbar">
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">J</kbd
+                    ><kbd class="uk-kbd">K</kbd> move</span
+                  >
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">Space</kbd> peek</span
+                  >
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">1</kbd>–<kbd class="uk-kbd">9</kbd>
+                    pick</span
+                  >
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">↵</kbd> send / open</span
+                  >
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">E</kbd> clear</span
+                  >
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">Esc</kbd> undo</span
+                  >
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd" data-combo="mod+/"></kbd> all
+                    keys</span
+                  >
+                </div>
+              </div>
+              <aside class="g-inbox__side">
+                <h3>Keyboard map</h3>
+                <div data-keymap></div>
+                <h3>Events</h3>
+                <ol class="g-log" data-log aria-live="polite"></ol>
+              </aside>
+            </div>
+            <uk-shortcut-sheet></uk-shortcut-sheet>
+          </template>
+        </section>
+
+        <section class="g-section" id="count-header" data-phase="Inbox">
+          <h2>CountHeader</h2>
+          <p>
+            One line of counts, and each count filters the list. Zero counts are
+            left out. Needs you takes the needs colour, and every count names
+            its meaning in words.
+          </p>
+          <template class="g-demo">
+            <nav class="uk-counts" aria-label="Filter sessions">
+              <button
+                class="uk-count"
+                type="button"
+                data-tone="needs"
+                aria-pressed="false"
+              >
+                <b>2</b> need you</button
+              ><span class="uk-counts__sep" aria-hidden="true">·</span>
+              <button class="uk-count" type="button" aria-pressed="false">
+                <b>1</b> to review</button
+              ><span class="uk-counts__sep" aria-hidden="true">·</span>
+              <button class="uk-count" type="button" aria-pressed="true">
+                <b>3</b> working</button
+              ><span class="uk-counts__sep" aria-hidden="true">·</span>
+              <button class="uk-count" type="button" aria-pressed="false">
+                <b>5</b> done
+              </button>
+            </nav>
+          </template>
+        </section>
+
+        <section class="g-section" id="session-row" data-phase="Inbox">
+          <h2>SessionRow, every state</h2>
+          <p>
+            Compact rows are 28px: glyph, title, the live summary or the literal
+            question (in the needs colour), meta chips, then the state word and
+            age. The summary fades out instead of ending in an ellipsis. Unread
+            is shown by weight and a dot, never by colour. Settled rows step
+            back to 60%. Comfortable rows add a mono
+            <code>branch · path</code> line.
+          </p>
+          <template class="g-demo">
+            <div class="uk-session-list">
+              <article
+                class="uk-session"
+                data-each-state
+                data-state="{{id}}"
+                aria-selected="false"
+              >
+                <span
+                  class="uk-glyph uk-session__glyph"
+                  data-state="{{id}}"
+                  aria-hidden="true"
+                ></span>
+                <span class="uk-session__title">orders-api</span>
+                <span class="uk-session__summary"
+                  >Rebuilding the index, step 3 of 5, then the smoke tests</span
+                >
+                <span class="uk-session__meta"
+                  ><span
+                    class="uk-machine"
+                    style="--uk-identity: var(--uk-identity-teal)"
+                    >build-1</span
+                  ></span
+                >
+                <span class="uk-state uk-session__state" data-tone="{{tone}}"
+                  ><span class="uk-state__label">{{label}}</span
+                  ><span class="uk-state__timer">{{age}}s</span></span
+                >
+              </article>
+            </div>
+          </template>
+          <h3>Selected, unread, question, comfortable</h3>
+          <template class="g-demo">
+            <div class="uk-session-list" data-density="comfortable">
+              <article
+                class="uk-session"
+                data-state="needs-answer"
+                data-unread
+                aria-selected="true"
+              >
+                <span
+                  class="uk-glyph uk-session__glyph"
+                  data-state="needs-answer"
+                  aria-hidden="true"
+                ></span>
+                <span class="uk-session__title">orders-api</span>
+                <span class="uk-session__summary" data-question
+                  >Run the index migration on staging first, or straight to
+                  prod?</span
+                >
+                <span class="uk-session__meta"
+                  ><span class="uk-chip" data-tone="needs">#412</span></span
+                >
+                <span
+                  class="uk-state uk-session__state"
+                  data-tone="needs"
+                  data-overdue
+                  ><span class="uk-state__label">Needs answer</span
+                  ><span class="uk-state__timer">24m</span></span
+                >
+                <span class="uk-session__path"
+                  >feat/orders-index · ~/code/orders-api</span
+                >
+              </article>
+              <article
+                class="uk-session"
+                data-state="working"
+                aria-selected="false"
+              >
+                <span
+                  class="uk-glyph uk-session__glyph"
+                  data-state="working"
+                  aria-hidden="true"
+                ></span>
+                <span class="uk-session__title">search-indexer</span>
+                <span class="uk-session__summary"
+                  >Rebuilding the trigram index (step 3 of 5)</span
+                >
+                <span class="uk-session__meta"
+                  ><span
+                    class="uk-machine"
+                    data-offline
+                    style="--uk-identity: var(--uk-identity-apricot)"
+                    >laptop</span
+                  ></span
+                >
+                <span class="uk-state uk-session__state" data-tone="working"
+                  ><span class="uk-state__label">Working</span
+                  ><span class="uk-state__timer">5m</span></span
+                >
+                <span class="uk-session__path"
+                  >perf/trigram · ~/code/search</span
+                >
+              </article>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="session-list" data-phase="Inbox">
+          <h2>SessionList sections</h2>
+          <p>
+            The order is fixed: Pinned, Needs you, Ready for review, Working,
+            Completed, then "… N more". Needs you is a tinted box. Give
+            <code>&lt;uk-session-list&gt;</code> rows in any order and it sorts
+            them. Without JS, render the same sections from the server.
+          </p>
+          <template class="g-demo">
+            <uk-session-list aria-label="Sections demo">
+              <article
+                class="uk-session"
+                data-state="working"
+                data-since="-120"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">indexer</span
+                ><span class="uk-session__summary">Step 2 of 4</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+              <article
+                class="uk-session"
+                data-state="needs-answer"
+                data-since="-200"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">orders-api</span
+                ><span class="uk-session__summary" data-question
+                  >Staging first?</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+              <article
+                class="uk-session"
+                data-state="needs-approval"
+                data-since="-900"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">billing</span
+                ><span class="uk-session__summary" data-question
+                  >Allow pnpm db:migrate?</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+              <article class="uk-session" data-state="ready" data-since="-1800">
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">auth</span
+                ><span class="uk-session__summary">14 tests added</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+              <article class="uk-session" data-state="done" data-since="-7200">
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">deps</span
+                ><span class="uk-session__summary">Bumped 12 packages</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+              <article
+                class="uk-session"
+                data-state="working"
+                data-pinned
+                data-since="-60"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">release-train</span
+                ><span class="uk-session__summary">Pinned</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label
+                  class="uk-session__state"
+                  label="Pinned"
+                ></uk-state-label>
+              </article>
+              <article class="uk-session" data-state="idle" data-since="-90000">
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">scratch</span
+                ><span class="uk-session__summary">No activity</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+              <article
+                class="uk-session"
+                data-state="offline"
+                data-since="-90000"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph
+                ><span class="uk-session__title">old-laptop</span
+                ><span class="uk-session__summary">Machine offline</span
+                ><span class="uk-session__meta"></span
+                ><uk-state-label class="uk-session__state"></uk-state-label>
+              </article>
+            </uk-session-list>
+          </template>
+        </section>
+
+        <section class="g-section" id="peek-panel" data-phase="Inbox">
+          <h2>PeekPanel</h2>
+          <p>
+            Space expands the selected row in place to show the full question,
+            linked PRs, how long it has waited, and a reply box. Digits fill the
+            reply and Enter sends. ↑/↓ carry the open peek to the next row, so
+            one panel triages a whole column.
+          </p>
+          <template class="g-demo">
+            <div class="uk-session-list">
+              <article
+                class="uk-session"
+                data-state="needs-answer"
+                aria-selected="true"
+                data-peek
+              >
+                <span
+                  class="uk-glyph uk-session__glyph"
+                  data-state="needs-answer"
+                  aria-hidden="true"
+                ></span>
+                <span class="uk-session__title">orders-api</span>
+                <span class="uk-session__summary" data-question
+                  >Run the index migration on staging first?</span
+                >
+                <span class="uk-session__meta"></span>
+                <span class="uk-state uk-session__state" data-tone="needs"
+                  ><span class="uk-state__label">Needs answer</span
+                  ><span class="uk-state__timer">3m</span></span
+                >
+                <div class="uk-peek" data-answered>
+                  <p class="uk-peek__question">
+                    Run the index migration on staging first, or straight to
+                    prod?
+                  </p>
+                  <div class="uk-peek__meta">
+                    <span>waiting 3m</span><span>·</span
+                    ><span class="uk-chip" data-tone="needs"
+                      >#412 checks pending</span
+                    >
+                  </div>
+                  <ol class="uk-options">
+                    <li>
+                      <button
+                        class="uk-option"
+                        type="button"
+                        aria-pressed="true"
+                      >
+                        <span class="uk-option__num">1</span
+                        ><span class="uk-option__body"
+                          ><span class="uk-option__label">Staging first</span
+                          ><span class="uk-option__desc"
+                            >Run it, wait for the smoke test, then prod</span
+                          ></span
+                        ><span class="uk-chip" data-tone="done"
+                          >Recommended</span
+                        >
+                      </button>
+                    </li>
+                    <li>
+                      <button
+                        class="uk-option"
+                        type="button"
+                        aria-pressed="false"
+                      >
+                        <span class="uk-option__num">2</span
+                        ><span class="uk-option__body"
+                          ><span class="uk-option__label"
+                            >Straight to prod</span
+                          ></span
+                        >
+                      </button>
+                    </li>
+                  </ol>
+                  <textarea class="uk-reply" rows="2" aria-label="Reply">
+Staging first</textarea>
+                  <div class="uk-peek__actions">
+                    <button class="uk-btn uk-btn--primary" type="button">
+                      Send <kbd class="uk-kbd">↵</kbd>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="question-card" data-phase="Inbox">
+          <h2>QuestionCard</h2>
+          <p>
+            Shows "1 of 4" with the keys that move between cards, two bubbles of
+            thread context, the question at 15/600, then numbered options.
+            Picking turns the option green and fades the rest to 40%. The answer
+            waits out a 2s undo window, then the card collapses.
+          </p>
+          <template class="g-demo">
+            <uk-question-card>
+              <header class="uk-qcard__head">
+                <span class="uk-qcard__pos">1 of 4</span>
+                <span class="uk-keyhint"
+                  ><kbd class="uk-kbd">J</kbd><kbd class="uk-kbd">K</kbd> move ·
+                  <kbd class="uk-kbd">Esc</kbd> undo</span
+                >
+              </header>
+              <div class="uk-qcard__context">
+                <p class="uk-bubble uk-bubble--you">
+                  Add an index for the orders lookup and ship it.
+                </p>
+                <p class="uk-bubble">
+                  The migration locks the table for about 40s on prod-sized
+                  data.
+                </p>
+              </div>
+              <h3 class="uk-qcard__question">
+                Run it on staging first, or straight to prod?
+              </h3>
+              <ol class="uk-options">
+                <li>
+                  <button class="uk-option" data-value="staging">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label">Staging first</span
+                      ><span class="uk-option__desc"
+                        >Smoke test, then prod in a quiet window</span
+                      ></span
+                    ><span class="uk-chip" data-tone="done">Recommended</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="prod">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label">Straight to prod</span
+                      ><span class="uk-option__desc"
+                        >Accept the 40s lock now</span
+                      ></span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button class="uk-option" data-value="wait">
+                    <span class="uk-option__num"></span
+                    ><span class="uk-option__body"
+                      ><span class="uk-option__label">Wait for me</span></span
+                    >
+                  </button>
+                </li>
+              </ol>
+            </uk-question-card>
+          </template>
+          <h3>Answered, multi-select and sent</h3>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="uk-qcard" data-answered>
+                <header class="uk-qcard__head">
+                  <span class="uk-qcard__pos">2 of 4</span>
+                </header>
+                <h3 class="uk-qcard__question">Which environment?</h3>
+                <ol class="uk-options">
+                  <li>
+                    <button class="uk-option" type="button" aria-pressed="true">
+                      <span class="uk-option__num">1</span
+                      ><span class="uk-option__body"
+                        ><span class="uk-option__label">Staging</span></span
+                      >
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      class="uk-option"
+                      type="button"
+                      aria-pressed="false"
+                    >
+                      <span class="uk-option__num">2</span
+                      ><span class="uk-option__body"
+                        ><span class="uk-option__label">Production</span></span
+                      >
+                    </button>
+                  </li>
+                </ol>
+                <div class="uk-undo">
+                  <span class="uk-undo__message"
+                    ><strong>Answer sent</strong> · Staging · Esc to undo</span
+                  ><button class="uk-btn uk-btn--quiet" type="button">
+                    Undo <kbd class="uk-kbd">Esc</kbd></button
+                  ><span class="uk-undo__progress" aria-hidden="true"></span>
+                </div>
+              </div>
+              <uk-question-card multiple>
+                <header class="uk-qcard__head">
+                  <span class="uk-qcard__pos">3 of 4</span><span>Pick any</span>
+                </header>
+                <h3 class="uk-qcard__question">
+                  Which checks should block the merge?
+                </h3>
+                <ol class="uk-options">
+                  <li>
+                    <button class="uk-option" aria-pressed="true">
+                      <span class="uk-option__num"></span
+                      ><span class="uk-option__body"
+                        ><span class="uk-option__label">Unit tests</span></span
+                      >
+                    </button>
+                  </li>
+                  <li>
+                    <button class="uk-option" aria-pressed="true">
+                      <span class="uk-option__num"></span
+                      ><span class="uk-option__body"
+                        ><span class="uk-option__label">Type check</span></span
+                      >
+                    </button>
+                  </li>
+                  <li>
+                    <button class="uk-option">
+                      <span class="uk-option__num"></span
+                      ><span class="uk-option__body"
+                        ><span class="uk-option__label">Visual diff</span></span
+                      >
+                    </button>
+                  </li>
+                </ol>
+                <div class="uk-qcard__foot">
+                  <span class="uk-keyhint"
+                    ><kbd class="uk-kbd">1</kbd>–<kbd class="uk-kbd">3</kbd>
+                    toggle</span
+                  ><button
+                    class="uk-btn uk-btn--primary"
+                    type="button"
+                    data-action="send"
+                  >
+                    Send <kbd class="uk-kbd">↵</kbd>
+                  </button>
+                </div>
+              </uk-question-card>
+              <div class="uk-qcard" data-sent>
+                <header class="uk-qcard__head">
+                  <span class="uk-qcard__pos">4 of 4</span>
+                </header>
+                <p class="uk-qcard__sent">
+                  Answer sent · Keep the old endpoint for a week
+                </p>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="approval-card" data-phase="Inbox">
+          <h2>ApprovalCard</h2>
+          <p>
+            Starts with an uppercase kind label in the kind's colour, the agent,
+            what it wants and why, then the exact input. Each decision shows its
+            key, and a card shows only the decisions the agent supports. Input
+            is ignored for 500ms after the card appears. Bypass is red and has
+            no shortcut. Once decided, the card collapses to one dim line saying
+            who decided and when.
+          </p>
+          <template class="g-demo">
+            <uk-approval-card data-kind="permission">
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind">Permission</span>
+                <span class="uk-agent"
+                  ><span
+                    class="uk-avatar"
+                    style="--uk-identity: var(--uk-identity-violet)"
+                    >B</span
+                  >billing-worker</span
+                >
+                <uk-state-label
+                  state="needs-approval"
+                  since="-380"
+                ></uk-state-label>
+              </header>
+              <p class="uk-approval__what">
+                Run a database migration on staging
+                <span class="uk-approval__why"
+                  >to add the retry_at column the backoff fix needs.</span
+                >
+              </p>
+              <pre class="uk-code">pnpm db:migrate --env staging</pre>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button" data-decision="deny">
+                  Deny <kbd class="uk-kbd">N</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-decision="allow-once"
+                >
+                  Allow once <kbd class="uk-kbd">↵</kbd>
+                </button>
+                <button
+                  class="uk-btn"
+                  type="button"
+                  data-decision="always-allow"
+                >
+                  Always allow <kbd class="uk-kbd" data-combo="mod+enter"></kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--danger"
+                  type="button"
+                  data-decision="bypass"
+                >
+                  Bypass
+                </button>
+              </div>
+            </uk-approval-card>
+          </template>
+          <h3>Kinds, locked and decided</h3>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="uk-approval" data-kind="plan" data-locked>
+                <header class="uk-approval__head">
+                  <span class="uk-approval__kind">Plan</span
+                  ><span class="uk-agent"
+                    ><span
+                      class="uk-avatar"
+                      style="--uk-identity: var(--uk-identity-teal)"
+                      >S</span
+                    >search-indexer</span
+                  >
+                </header>
+                <p class="uk-approval__what">
+                  Split the index rebuild into 5 batches
+                  <span class="uk-approval__why"
+                    >so reads stay under 50ms.</span
+                  >
+                </p>
+                <div class="uk-approval__actions">
+                  <button class="uk-btn" type="button">
+                    Deny <kbd class="uk-kbd">N</kbd></button
+                  ><button class="uk-btn uk-btn--primary" type="button">
+                    Approve plan <kbd class="uk-kbd">↵</kbd>
+                  </button>
+                </div>
+              </div>
+              <div class="uk-approval" data-kind="question">
+                <header class="uk-approval__head">
+                  <span class="uk-approval__kind">Question</span
+                  ><span class="uk-agent"
+                    ><span
+                      class="uk-avatar"
+                      style="--uk-identity: var(--uk-identity-coral)"
+                      >D</span
+                    >docs-site</span
+                  >
+                </header>
+                <p class="uk-approval__what">
+                  Fix the 3 broken links, or remove the pages?
+                </p>
+                <div class="uk-approval__actions">
+                  <button class="uk-btn uk-btn--primary" type="button">
+                    Answer <kbd class="uk-kbd">↵</kbd>
+                  </button>
+                </div>
+              </div>
+              <div
+                class="uk-approval"
+                data-kind="permission"
+                data-decided="allow-once"
+              >
+                <header class="uk-approval__head">
+                  <span class="uk-approval__kind">Permission</span
+                  ><span class="uk-agent"
+                    ><span
+                      class="uk-avatar"
+                      style="--uk-identity: var(--uk-identity-violet)"
+                      >B</span
+                    >billing-worker</span
+                  >
+                </header>
+                <p class="uk-approval__submitted">
+                  Submitted · Allowed once by you, 14:02
+                </p>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="undo-bar" data-phase="Inbox">
+          <h2>UndoBar</h2>
+          <p>
+            Routine answers aren't sent until a 2s undo window runs out. Esc
+            undoes. Starting a new action commits the one before. Under reduced
+            motion the bar steps down instead of gliding.
+          </p>
+          <template class="g-demo">
+            <div class="uk-undo">
+              <span class="uk-undo__message"
+                ><strong>Answer sent</strong> to orders-api · Esc to undo</span
+              ><button class="uk-btn uk-btn--quiet" type="button">
+                Undo <kbd class="uk-kbd">Esc</kbd></button
+              ><span
+                class="uk-undo__progress"
+                aria-hidden="true"
+                style="animation-iteration-count: infinite"
+              ></span>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="keyboard-map" data-phase="Inbox">
+          <h2>Keyboard map</h2>
+          <p>
+            One map, exported as <code>KEYMAP</code>, drives the components,
+            this sheet and the hint bars. <code>mod</code> means ⌘ on Apple
+            platforms and Ctrl elsewhere. Single-letter keys never fire while
+            you type in a field. Esc works in layers: undo first, then close the
+            peek, then clear the selection.
+          </p>
+          <template class="g-demo">
+            <div class="g-keymap" data-keymap-static></div>
+          </template>
+        </section>
       </main>
     </div>
   </body>

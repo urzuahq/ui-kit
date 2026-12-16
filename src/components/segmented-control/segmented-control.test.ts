@@ -2,6 +2,7 @@ import './segmented-control';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { render } from '../../test-utils';
 import type { SegmentedControl } from './segmented-control';
 
 afterEach(() => {
@@ -9,11 +10,11 @@ afterEach(() => {
 });
 
 function mount(): SegmentedControl {
-  document.body.innerHTML = `
+  render(`
     <uk-segmented aria-label="Filter">
       <label><input type="radio" name="f" value="all" checked>All</label>
       <label><input type="radio" name="f" value="needs">Needs you</label>
-    </uk-segmented>`;
+    </uk-segmented>`);
   return document.querySelector('uk-segmented') as SegmentedControl;
 }
 

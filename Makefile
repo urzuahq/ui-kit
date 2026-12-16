@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 # Load NVM and the Node version from .nvmrc when NVM is installed.
-NODE := export NVM_DIR="$${NVM_DIR:-$$HOME/.nvm}"; [ -s "$$NVM_DIR/nvm.sh" ] && . "$$NVM_DIR/nvm.sh" && nvm use >/dev/null; true
+NODE := export NVM_DIR="$${NVM_DIR:-$$HOME/.nvm}"; [ -s "$$NVM_DIR/nvm.sh" ] && . "$$NVM_DIR/nvm.sh" && nvm use >/dev/null 2>&1; true
 
 .PHONY: help init install tokens build site serve test contrast lint-check lint-fix format-check format-fix type-check check-all fix-all ci pre-commit clean
 

@@ -1,6 +1,8 @@
 import '../src/index';
 
+import { renderKeymap } from '../src/components/shortcut-sheet/shortcut-sheet';
 import { toast, type ToastOptions } from '../src/components/toast/toast';
+import { bindingFor, comboLabel, digitOf } from '../src/core/keys';
 import { SECTIONS, STATES } from '../src/states';
 import type { TokensJson } from '../src/tokens/render';
 
@@ -217,7 +219,103 @@ function mountControls(): void {
   }
 }
 
+function mountKeymaps(): void {
+  for (const host of document.querySelectorAll(
+    '[data-keymap], [data-keymap-static]'
+  )) {
+    host.append(renderKeymap());
+  }
+  for (const kbd of document.querySelectorAll<HTMLElement>('kbd[data-combo]')) {
+    kbd.textContent = comboLabel(kbd.dataset.combo ?? '');
+  }
+}
+
+function mountInbox(): void {
+  const inbox = document.querySelector<HTMLElement>('[data-inbox]');
+  const log = inbox?.querySelector('[data-log]');
+  const map = inbox?.querySelector('[data-keymap]');
+  if (!inbox || !log || !map) return;
+
+  const write = (text: string): void => {
+    const item = document.createElement('li');
+    item.textContent = text;
+    log.prepend(item);
+    while (log.children.length > 8) log.lastElementChild?.remove();
+  };
+
+  const flash = (id: string): void => {
+    const row = map.querySelector<HTMLElement>(`[data-binding="${id}"]`);
+    if (!row) return;
+    row.dataset.hit = '';
+    setTimeout(() => delete row.dataset.hit, 600);
+  };
+
+  inbox.addEventListener('keydown', event => {
+    const binding = bindingFor(event);
+    if (binding) flash(binding.id);
+    else if (digitOf(event, true)) flash('jump-row');
+    else if (digitOf(event)) flash('pick');
+  });
+
+  const title = (event: Event): string =>
+    (event as CustomEvent<{ row: HTMLElement }>).detail.row?.querySelector(
+      '.uk-session__title'
+    )?.textContent ?? '';
+
+  const handlers: Record<string, (event: Event) => void> = {
+    'uk-open': e => toast({ message: `Open ${title(e)}` }),
+    'uk-answer': e => {
+      const { row, answer } = (
+        e as CustomEvent<{ row: HTMLElement; answer: string }>
+      ).detail;
+      row.dataset.state = 'working';
+      delete row.dataset.unread;
+      const summary = row.querySelector('.uk-session__summary');
+      if (summary) {
+        summary.removeAttribute('data-question');
+        summary.textContent = `Got it: ${answer}. Working…`;
+      }
+      row.dataset.since = String(Date.now());
+      toast({
+        title: 'Delivered',
+        message: `${title(e)} received your answer`,
+        tone: 'done',
+      });
+    },
+    'uk-merge': e => {
+      const { row } = (e as CustomEvent<{ row: HTMLElement }>).detail;
+      row.dataset.state = 'landing';
+      setTimeout(() => (row.dataset.state = 'merged'), 1500);
+    },
+    'uk-to-back': e =>
+      toast({ message: `${title(e)} moved to the back of the queue` }),
+  };
+  for (const type of [
+    'uk-open',
+    'uk-answer',
+    'uk-clear',
+    'uk-remove',
+    'uk-archive',
+    'uk-merge',
+    'uk-to-back',
+    'uk-shortcuts',
+    'uk-palette',
+  ]) {
+    inbox.addEventListener(type, event => {
+      const name = title(event);
+      const answer = (event as CustomEvent<{ answer?: string }>).detail.answer;
+      write(
+        `${type}${name ? ` · ${name}` : ''}${answer ? ` · "${answer}"` : ''}`
+      );
+      handlers[type]?.(event);
+    });
+  }
+  write('Click a row, then try J, K, Space, 1, Enter, E, Esc');
+}
+
 mountDemos();
+mountKeymaps();
+mountInbox();
 mountStateTable();
 mountNav();
 mountControls();

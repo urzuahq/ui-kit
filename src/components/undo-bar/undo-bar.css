@@ -1,0 +1,57 @@
+/* UndoBar: "Answer sent · Esc to undo" with a 2px bar that runs down over the undo window. */
+
+.uk-undo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  min-height: 32px;
+  padding: var(--uk-space-6) var(--uk-space-8) var(--uk-space-6)
+    var(--uk-space-12);
+  overflow: hidden;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-raised);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-undo[hidden] {
+  display: none;
+}
+
+.uk-undo__message {
+  flex: 1;
+  min-width: 0;
+}
+
+.uk-undo__message strong {
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-undo__progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--uk-accent-base);
+  transform-origin: left;
+  animation: uk-undo-run var(--uk-undo-duration, var(--uk-duration-undo)) linear
+    forwards;
+}
+
+@keyframes uk-undo-run {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The countdown still carries information, so it steps instead of gliding. */
+  .uk-undo__progress {
+    animation-timing-function: steps(4, end);
+  }
+}

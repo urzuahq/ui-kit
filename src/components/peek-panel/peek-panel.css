@@ -1,0 +1,58 @@
+/* PeekPanel: expands a row in place. ↑/↓ carry it to the next row without closing. */
+
+.uk-peek {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-10);
+  margin: var(--uk-space-4) 0 var(--uk-space-8);
+  padding: var(--uk-space-12);
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+  cursor: auto;
+}
+
+.uk-peek[hidden] {
+  display: none;
+}
+
+.uk-peek__question {
+  margin: 0;
+  font-size: var(--uk-text-14);
+  font-weight: var(--uk-weight-semibold);
+  line-height: var(--uk-leading-prose);
+}
+
+.uk-peek__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-8);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-reply {
+  width: 100%;
+  min-height: 56px;
+  padding: var(--uk-space-8) var(--uk-space-10);
+  resize: vertical;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-canvas);
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-size: var(--uk-text-13);
+}
+
+.uk-reply::placeholder {
+  color: var(--uk-text-muted);
+}
+
+.uk-peek__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--uk-space-8);
+}

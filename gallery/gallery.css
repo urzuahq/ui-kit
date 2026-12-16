@@ -111,7 +111,8 @@ body {
   letter-spacing: var(--uk-tracking-tight);
 }
 
-.g-section h3 {
+.g-section > h3,
+.g-inbox__side h3 {
   margin: 20px 0 8px;
   color: var(--uk-text-secondary);
   font-size: var(--uk-text-13);
@@ -349,5 +350,47 @@ code {
 
   .g-scale-row {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+.g-inbox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 16px;
+}
+
+.g-inbox__main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.g-inbox__side h3 {
+  margin: 0 0 6px;
+}
+
+.g-inbox__side .uk-keymap {
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 0 0 12px;
+}
+
+.g-log {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--uk-text-secondary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-11);
+  line-height: 1.7;
+}
+
+.g-keymap .uk-keymap {
+  padding: 0;
+}
+
+@media (max-width: 1100px) {
+  .g-inbox {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

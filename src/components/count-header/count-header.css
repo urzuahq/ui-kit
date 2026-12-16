@@ -1,0 +1,53 @@
+/* CountHeader: "2 need you · 3 working · 5 done". Each count filters the list. */
+
+.uk-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-2) var(--uk-space-4);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-13);
+}
+
+.uk-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--uk-space-4);
+  padding: var(--uk-space-2) var(--uk-space-6);
+  border: 0;
+  border-radius: var(--uk-radius-xs);
+  background: transparent;
+  color: var(--uk-text-secondary);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.uk-count:hover {
+  background: var(--uk-bg-hover);
+  color: var(--uk-text-primary);
+}
+
+.uk-count b {
+  color: var(--uk-text-primary);
+  font-weight: var(--uk-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-count[data-tone='needs'] b {
+  color: var(--uk-status-needs-text);
+}
+
+.uk-count[aria-pressed='true'] {
+  background: var(--uk-bg-selected);
+  color: var(--uk-text-primary);
+  box-shadow: inset 0 0 0 1px var(--uk-border-strong);
+}
+
+.uk-counts__sep {
+  color: var(--uk-text-dim);
+}
+
+.uk-counts__sep:last-child {
+  display: none;
+}

@@ -1,0 +1,67 @@
+/* ShortcutSheet: the keyboard map, generated from KEYMAP so docs never drift. */
+
+.uk-sheet {
+  width: min(560px, calc(100% - 32px));
+  max-height: min(640px, calc(100% - 32px));
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-lg);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+}
+
+.uk-sheet::backdrop {
+  background: var(--uk-bg-scrim);
+}
+
+.uk-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--uk-space-12) var(--uk-space-16);
+  border-bottom: 1px solid var(--uk-border-subtle);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-keymap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--uk-space-16);
+  padding: var(--uk-space-16);
+}
+
+.uk-keymap__group h4 {
+  margin: 0 0 var(--uk-space-6);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-keymap__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-12);
+  min-height: 26px;
+  font-size: var(--uk-text-13);
+}
+
+.uk-keymap__keys {
+  display: inline-flex;
+  flex: none;
+  gap: var(--uk-space-4);
+}
+
+.uk-keymap__row[data-hit] {
+  color: var(--uk-accent-text);
+}
+
+.uk-keymap__row[data-hit] .uk-kbd {
+  border-color: var(--uk-accent-base);
+  background: var(--uk-accent-tint);
+  color: var(--uk-accent-text);
+}

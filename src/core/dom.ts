@@ -44,3 +44,15 @@ export function isTyping(event: Event): boolean {
   }
   return false;
 }
+
+/**
+ * Runs `fn` once the element's children exist. A classic (non-module) script
+ * can upgrade an element before the parser has reached its children.
+ */
+export function whenParsed(fn: () => void): void {
+  if (typeof document !== 'undefined' && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fn, { once: true });
+  } else {
+    fn();
+  }
+}

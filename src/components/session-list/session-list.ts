@@ -1,0 +1,656 @@
+import '../state-label/state-label';
+import '../status-glyph/status-glyph';
+import '../undo-bar/undo-bar';
+
+import { define, el, isTyping, nextId, whenParsed } from '../../core/dom';
+import {
+  bindingFor,
+  digitOf,
+  handleEscape,
+  isApple,
+  pushEscape,
+} from '../../core/keys';
+import {
+  optionLabel,
+  optionsIn,
+  pickedOptions,
+  pickOption,
+  prepareOptions,
+  resetOptions,
+} from '../../core/options';
+import { formatAge, parseSince } from '../../core/time';
+import type { UndoBar } from '../undo-bar/undo-bar';
+import {
+  countSessions,
+  groupSessions,
+  type SessionCounts,
+  type SessionLike,
+} from './group';
+
+/** After any press the order holds still briefly, so rows don't move under the cursor. */
+const FREEZE_MS = 1500;
+const DOUBLE_PRESS_MS = 600;
+
+interface Row extends SessionLike {
+  el: HTMLElement;
+}
+
+export interface SessionEventDetail {
+  id: string;
+  row: HTMLElement;
+  answer?: string;
+}
+
+/**
+ * `<uk-session-list>` groups `.uk-session` rows into the fixed sections,
+ * oldest waiting first in Needs you, and runs the inbox keyboard map.
+ *
+ * Events (bubbling, detail `{ id, row }`): uk-open, uk-answer (+ `answer`),
+ * uk-clear, uk-remove, uk-archive, uk-merge, uk-to-back, uk-shortcuts,
+ * uk-palette, uk-counts (detail: counts).
+ */
+export class SessionList extends HTMLElement {
+  static observedAttributes = ['filter', 'density'];
+
+  counts: SessionCounts = countSessions([]);
+  private selectedId: string | null = null;
+  private peekRow: HTMLElement | null = null;
+  private closePeekLayer: (() => void) | null = null;
+  private undo: UndoBar = el('uk-undo-bar' as 'div') as unknown as UndoBar;
+  private observer: MutationObserver | null = null;
+  private frozenUntil = 0;
+  private regroupTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastBackspace = 0;
+  private sectionIds = new Map<string, string>();
+
+  connectedCallback(): void {
+    this.classList.add('uk-session-list');
+    this.setAttribute('role', 'listbox');
+    if (!this.getAttribute('aria-label'))
+      this.setAttribute('aria-label', 'Sessions');
+    this.undo.classList.add('uk-session-list__undo');
+    this.append(this.undo);
+    this.addEventListener('keydown', this.onKeyDown);
+    this.addEventListener('keyup', this.onKeyUp);
+    this.addEventListener('click', this.onClick);
+    this.addEventListener('focusout', this.onFocusOut);
+    this.observer = new MutationObserver(() => this.scheduleRegroup());
+    whenParsed(() => this.regroup());
+  }
+
+  disconnectedCallback(): void {
+    this.observer?.disconnect();
+    this.removeEventListener('keydown', this.onKeyDown);
+    this.removeEventListener('keyup', this.onKeyUp);
+    this.removeEventListener('click', this.onClick);
+    this.removeEventListener('focusout', this.onFocusOut);
+    this.closePeekLayer?.();
+  }
+
+  attributeChangedCallback(name: string): void {
+    if (!this.isConnected) return;
+    if (name === 'density') {
+      const density = this.getAttribute('density');
+      if (density) this.dataset.density = density;
+      else delete this.dataset.density;
+    }
+    this.applyFilter();
+  }
+
+  /** The selected row's id. */
+  get selected(): string | null {
+    return this.selectedId;
+  }
+
+  select(id: string | null, focus = true): void {
+    this.selectedId = id;
+    for (const row of this.rowEls()) {
+      const on = row.dataset.id === id;
+      row.setAttribute('aria-selected', String(on));
+      row.tabIndex = on ? 0 : -1;
+      if (on && focus) {
+        row.focus({ preventScroll: true });
+        row.scrollIntoView?.({ block: 'nearest' });
+      }
+    }
+    if (this.peekRow && id && this.peekRow.dataset.id !== id) {
+      const target = this.rowById(id);
+      if (target) this.openPeek(target);
+    }
+  }
+
+  /** Rows in visual order, skipping hidden ones. */
+  visibleRows(): HTMLElement[] {
+    return this.rowEls().filter(row => {
+      if (row.hidden) return false;
+      const section = row.closest<HTMLElement>('.uk-section');
+      if (!section) return true;
+      if (this.hasAttribute('filter') && !section.hasAttribute('data-match'))
+        return false;
+      return (
+        section.dataset.section !== 'more' ||
+        section.hasAttribute('data-expanded')
+      );
+    });
+  }
+
+  regroup(): void {
+    this.observer?.disconnect();
+    const rows = this.readRows();
+    for (const old of this.querySelectorAll(':scope > .uk-section')) {
+      if (!old.querySelector('.uk-session')) old.remove();
+    }
+    const groups = groupSessions(rows);
+    const fragment = document.createDocumentFragment();
+    groups.forEach(group => {
+      const section = this.sectionFor(
+        group.id,
+        group.label,
+        group.items.length
+      );
+      const body = section.querySelector('.uk-section__rows') as HTMLElement;
+      body.append(...group.items.map(r => r.el));
+      fragment.append(section);
+    });
+    for (const stale of this.querySelectorAll(':scope > .uk-section'))
+      stale.remove();
+    this.insertBefore(fragment, this.undo);
+    rows.forEach((row, i) => this.syncRow(row, i));
+    this.numberRows();
+
+    if (!this.selectedId || !this.rowById(this.selectedId)) {
+      this.selectedId = this.visibleRows()[0]?.dataset.id ?? null;
+    }
+    this.select(this.selectedId, false);
+    this.applyFilter();
+
+    this.counts = countSessions(rows);
+    this.dispatchEvent(
+      new CustomEvent('uk-counts', { bubbles: true, detail: this.counts })
+    );
+    this.observer?.observe(this, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      attributeFilter: ['data-state', 'data-since', 'data-pinned', 'hidden'],
+    });
+  }
+
+  private scheduleRegroup(): void {
+    if (this.regroupTimer) return;
+    const wait = Math.max(0, this.frozenUntil - Date.now());
+    this.regroupTimer = setTimeout(() => {
+      this.regroupTimer = null;
+      if (Date.now() < this.frozenUntil) {
+        this.scheduleRegroup();
+        return;
+      }
+      this.regroup();
+    }, wait);
+  }
+
+  private freeze(): void {
+    this.frozenUntil = Date.now() + FREEZE_MS;
+  }
+
+  private rowEls(): HTMLElement[] {
+    return [...this.querySelectorAll<HTMLElement>('.uk-session')];
+  }
+
+  private rowById(id: string): HTMLElement | null {
+    return this.rowEls().find(r => r.dataset.id === id) ?? null;
+  }
+
+  private readRows(): Row[] {
+    const now = Date.now();
+    return this.rowEls()
+      .filter(row => !row.hidden)
+      .map(row => {
+        if (!row.dataset.id) row.dataset.id = nextId('uk-session');
+        const raw = row.dataset.since;
+        // Pin relative times ("-90") to an instant, so the age keeps growing.
+        if (raw && /^-\d/.test(raw)) {
+          row.dataset.since = String(parseSince(raw, now));
+        }
+        return {
+          id: row.dataset.id,
+          state: row.dataset.state ?? 'idle',
+          since: parseSince(row.dataset.since, now),
+          pinned: row.hasAttribute('data-pinned'),
+          el: row,
+        };
+      });
+  }
+
+  private sectionFor(id: string, label: string, count: number): HTMLElement {
+    const existing = this.querySelector<HTMLElement>(
+      `:scope > .uk-section[data-section="${id}"]`
+    );
+    const section =
+      existing ?? el('section', { class: 'uk-section', 'data-section': id });
+    let headerId = this.sectionIds.get(id);
+    if (!headerId) {
+      headerId = nextId('uk-section');
+      this.sectionIds.set(id, headerId);
+    }
+    section.setAttribute('role', 'group');
+    section.setAttribute('aria-labelledby', headerId);
+    const header = el(
+      'h3',
+      { class: 'uk-section__header', id: headerId },
+      el('span', {}, label),
+      el('span', { class: 'uk-section__count' }, String(count))
+    );
+    const rows =
+      section.querySelector<HTMLElement>('.uk-section__rows') ??
+      el('div', { class: 'uk-section__rows' });
+    const children: Node[] = [header, rows];
+    if (id === 'more') {
+      const expanded = section.hasAttribute('data-expanded');
+      const toggle = el(
+        'button',
+        {
+          class: 'uk-btn uk-btn--quiet uk-section__more',
+          type: 'button',
+          'aria-expanded': String(expanded),
+          'data-action': 'toggle-more',
+        },
+        expanded ? 'Show less' : `… ${count} more`
+      );
+      children.push(toggle);
+    }
+    section.replaceChildren(...children);
+    return section;
+  }
+
+  private syncRow(row: Row, _index: number): void {
+    const { el: node, state } = row;
+    node.setAttribute('role', 'option');
+    if (!node.hasAttribute('aria-selected'))
+      node.setAttribute('aria-selected', 'false');
+    for (const target of node.querySelectorAll<HTMLElement>(
+      '.uk-session__glyph, .uk-session__state'
+    )) {
+      if (target.getAttribute('state') !== state)
+        target.setAttribute('state', state);
+      if (target.classList.contains('uk-glyph')) target.dataset.state = state;
+      if (
+        target.classList.contains('uk-session__state') &&
+        node.dataset.since
+      ) {
+        if (target.getAttribute('since') !== node.dataset.since) {
+          target.setAttribute('since', node.dataset.since);
+        }
+      }
+    }
+    let more = node.querySelector<HTMLElement>('.uk-session__more');
+    if (!more) {
+      more = el(
+        'button',
+        {
+          class: 'uk-session__more',
+          type: 'button',
+          tabindex: '-1',
+          'aria-label': 'More actions',
+          'data-action': 'more',
+        },
+        '⋯'
+      );
+      const peek = node.querySelector('.uk-peek');
+      node.insertBefore(more, peek);
+    }
+  }
+
+  private numberRows(): void {
+    for (const hint of this.querySelectorAll('.uk-session__digit'))
+      hint.remove();
+    const mod = isApple() ? '⌘' : 'Ctrl+';
+    this.visibleRows()
+      .slice(0, 9)
+      .forEach((row, i) => {
+        row.prepend(
+          el(
+            'kbd',
+            { class: 'uk-kbd uk-session__digit', 'aria-hidden': 'true' },
+            `${mod}${i + 1}`
+          )
+        );
+      });
+  }
+
+  private applyFilter(): void {
+    const filter = this.getAttribute('filter');
+    if (filter) this.dataset.filtered = '';
+    else delete this.dataset.filtered;
+    for (const section of this.querySelectorAll<HTMLElement>(
+      ':scope > .uk-section'
+    )) {
+      if (!filter || section.dataset.section === filter)
+        section.dataset.match = '';
+      else delete section.dataset.match;
+    }
+    const selected = this.selectedId ? this.rowById(this.selectedId) : null;
+    if (filter && selected && !this.visibleRows().includes(selected)) {
+      this.select(this.visibleRows()[0]?.dataset.id ?? null, false);
+    }
+  }
+
+  private move(delta: number): void {
+    const rows = this.visibleRows();
+    if (!rows.length) return;
+    const current = rows.findIndex(r => r.dataset.id === this.selectedId);
+    const next = rows[Math.min(rows.length - 1, Math.max(0, current + delta))];
+    if (next?.dataset.id) this.select(next.dataset.id);
+  }
+
+  private emit(
+    type: string,
+    row: HTMLElement,
+    extra: Partial<SessionEventDetail> = {}
+  ): boolean {
+    return this.dispatchEvent(
+      new CustomEvent<SessionEventDetail>(type, {
+        bubbles: true,
+        cancelable: true,
+        detail: { id: row.dataset.id ?? '', row, ...extra },
+      })
+    );
+  }
+
+  private titleOf(row: HTMLElement): string {
+    return (
+      row.querySelector('.uk-session__title')?.textContent?.trim() ?? 'session'
+    );
+  }
+
+  /** Hides a row behind an undo window, then removes it unless undone. */
+  private dismiss(row: HTMLElement, verb: string): void {
+    const rows = this.visibleRows();
+    const index = rows.indexOf(row);
+    if (this.peekRow === row) this.closePeek();
+    row.hidden = true;
+    const next = rows[index + 1] ?? rows[index - 1];
+    this.select(next?.dataset.id ?? null);
+    this.undo.start({
+      message: el('span', {}, el('strong', {}, verb), ` ${this.titleOf(row)}`),
+      onUndo: () => {
+        row.hidden = false;
+        this.select(row.dataset.id ?? null);
+      },
+      onCommit: () => row.remove(),
+    });
+  }
+
+  // Peek
+
+  private peekFor(row: HTMLElement): HTMLElement {
+    let peek = row.querySelector<HTMLElement>('.uk-peek');
+    if (!peek) {
+      const summary =
+        row.querySelector('.uk-session__summary')?.textContent?.trim() ?? '';
+      peek = el(
+        'div',
+        { class: 'uk-peek', hidden: '' },
+        el('p', { class: 'uk-peek__question' }, summary),
+        el('textarea', { class: 'uk-reply', rows: '2', placeholder: 'Reply…' }),
+        el(
+          'div',
+          { class: 'uk-peek__actions' },
+          el(
+            'button',
+            {
+              class: 'uk-btn uk-btn--primary',
+              type: 'button',
+              'data-action': 'send',
+            },
+            'Send ',
+            el('kbd', { class: 'uk-kbd' }, '↵')
+          )
+        )
+      );
+      row.append(peek);
+    }
+    prepareOptions(peek);
+    const meta = peek.querySelector('.uk-peek__waiting');
+    const since = parseSince(row.dataset.since);
+    if (meta && since)
+      meta.textContent = `waiting ${formatAge(Date.now() - since)}`;
+    return peek;
+  }
+
+  private openPeek(row: HTMLElement): void {
+    if (this.peekRow && this.peekRow !== row) {
+      this.peekFor(this.peekRow).hidden = true;
+      delete this.peekRow.dataset.peek;
+    }
+    const peek = this.peekFor(row);
+    peek.hidden = false;
+    row.dataset.peek = '';
+    row.setAttribute('aria-expanded', 'true');
+    this.peekRow = row;
+    if (!this.closePeekLayer) {
+      this.closePeekLayer = pushEscape(() => {
+        this.closePeek();
+        return true;
+      });
+    }
+  }
+
+  closePeek(): void {
+    if (this.peekRow) {
+      this.peekFor(this.peekRow).hidden = true;
+      delete this.peekRow.dataset.peek;
+      this.peekRow.setAttribute('aria-expanded', 'false');
+      const row = this.peekRow;
+      this.peekRow = null;
+      if (
+        this.contains(document.activeElement) &&
+        document.activeElement !== row
+      ) {
+        row.focus();
+      }
+    }
+    this.closePeekLayer?.();
+    this.closePeekLayer = null;
+  }
+
+  private replyOf(peek: HTMLElement): HTMLTextAreaElement | null {
+    return peek.querySelector('textarea.uk-reply');
+  }
+
+  private send(row: HTMLElement): void {
+    const peek = this.peekFor(row);
+    const reply = this.replyOf(peek);
+    const answer =
+      reply?.value.trim() ||
+      pickedOptions(peek)
+        .map(o => optionLabel(o))
+        .join(', ');
+    if (!answer) {
+      reply?.focus();
+      return;
+    }
+    peek.dataset.answered = '';
+    const previousState = row.dataset.state;
+    this.closePeek();
+    row.focus();
+    this.undo.start({
+      message: el(
+        'span',
+        {},
+        el('strong', {}, 'Answer sent'),
+        ` to ${this.titleOf(row)}`
+      ),
+      onUndo: () => {
+        delete peek.dataset.answered;
+        if (previousState) row.dataset.state = previousState;
+        this.openPeek(row);
+      },
+      onCommit: () => {
+        delete peek.dataset.answered;
+        if (reply) reply.value = '';
+        resetOptions(peek);
+        this.emit('uk-answer', row, { answer });
+      },
+    });
+  }
+
+  private pickInPeek(index: number): boolean {
+    if (!this.peekRow) return false;
+    const peek = this.peekFor(this.peekRow);
+    if (!optionsIn(peek)[index]) return false;
+    const picked = pickOption(peek, index);
+    const reply = this.replyOf(peek);
+    if (picked && reply) reply.value = optionLabel(picked);
+    return true;
+  }
+
+  // Input
+
+  private onClick = (event: MouseEvent): void => {
+    const target = event.target as Element;
+    const action = target.closest<HTMLElement>('[data-action]');
+    const row = target.closest<HTMLElement>('.uk-session');
+    this.freeze();
+    if (action?.dataset.action === 'toggle-more') {
+      const section = action.closest<HTMLElement>('.uk-section');
+      if (section) {
+        section.toggleAttribute('data-expanded');
+        this.regroup();
+      }
+      return;
+    }
+    if (row?.dataset.id && row.dataset.id !== this.selectedId)
+      this.select(row.dataset.id);
+    if (!row) return;
+    const option = target.closest<HTMLElement>('.uk-option');
+    if (option && this.peekRow === row) {
+      this.pickInPeek(optionsIn(this.peekFor(row)).indexOf(option));
+      return;
+    }
+    if (action?.dataset.action === 'send') this.send(row);
+    else if (action?.dataset.action === 'more') this.emit('uk-more', row);
+  };
+
+  private onFocusOut = (event: FocusEvent): void => {
+    if (!this.contains(event.relatedTarget as Node)) delete this.dataset.hints;
+  };
+
+  private onKeyUp = (event: KeyboardEvent): void => {
+    if (event.key === 'Meta' || event.key === 'Control')
+      delete this.dataset.hints;
+  };
+
+  private onKeyDown = (event: KeyboardEvent): void => {
+    if (event.defaultPrevented) return;
+    const apple = isApple();
+    if (event.key === (apple ? 'Meta' : 'Control')) {
+      this.dataset.hints = '';
+      return;
+    }
+    const row = this.selectedId ? this.rowById(this.selectedId) : null;
+    const typing = isTyping(event);
+    const handled = (): void => {
+      event.preventDefault();
+      this.freeze();
+    };
+
+    if (event.key === 'Escape') {
+      if (handleEscape()) return handled();
+      if (this.selectedId) {
+        this.select(null, false);
+        return handled();
+      }
+      return;
+    }
+
+    if (typing) {
+      if (
+        event.key === 'Enter' &&
+        !event.shiftKey &&
+        row &&
+        this.peekRow === row
+      ) {
+        this.send(row);
+        handled();
+      }
+      return;
+    }
+
+    const jump = digitOf(event, true, apple);
+    if (jump) {
+      const target = this.visibleRows()[jump - 1];
+      if (target?.dataset.id) this.select(target.dataset.id);
+      return handled();
+    }
+    const digit = digitOf(event, false, apple);
+    if (digit) {
+      if (this.pickInPeek(digit - 1)) handled();
+      return;
+    }
+
+    const binding = bindingFor(event, apple);
+    if (binding?.id !== 'remove') this.lastBackspace = 0;
+    switch (binding?.id) {
+      case 'next':
+        this.move(1);
+        return handled();
+      case 'prev':
+        this.move(-1);
+        return handled();
+      case 'peek':
+        if (!row) return;
+        if (this.peekRow === row) this.closePeek();
+        else this.openPeek(row);
+        return handled();
+      case 'confirm':
+        if (!row) return;
+        if (this.peekRow === row) this.send(row);
+        else this.emit('uk-open', row);
+        return handled();
+      case 'clear':
+        if (row && this.emit('uk-clear', row)) this.dismiss(row, 'Cleared');
+        return handled();
+      case 'remove': {
+        if (!row) return;
+        const now = Date.now();
+        if (now - this.lastBackspace < DOUBLE_PRESS_MS) {
+          this.lastBackspace = 0;
+          if (this.emit('uk-remove', row)) this.dismiss(row, 'Removed');
+        } else {
+          this.lastBackspace = now;
+        }
+        return handled();
+      }
+      case 'archive':
+        if (row && this.emit('uk-archive', row)) this.dismiss(row, 'Archived');
+        return handled();
+      case 'merge':
+        if (row) this.emit('uk-merge', row);
+        return handled();
+      case 'latest-needs': {
+        const needs = this.readRows().filter(r =>
+          r.el.closest('[data-section="needs"]')
+        );
+        const latest = needs.sort((a, b) => (b.since ?? 0) - (a.since ?? 0))[0];
+        if (latest) this.select(latest.id);
+        return handled();
+      }
+      case 'to-back':
+        if (!row) return;
+        row.dataset.since = String(Date.now());
+        this.emit('uk-to-back', row);
+        return handled();
+      case 'shortcuts':
+        this.emit('uk-shortcuts', row ?? this);
+        return handled();
+      case 'palette':
+        this.emit('uk-palette', row ?? this);
+        return handled();
+      default:
+        return;
+    }
+  };
+}
+
+define('uk-session-list', SessionList);

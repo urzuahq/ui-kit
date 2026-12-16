@@ -2,13 +2,14 @@ import './status-glyph';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { render } from '../../test-utils';
+
 afterEach(() => {
   document.body.replaceChildren();
 });
 
 function mount(html: string): HTMLElement {
-  document.body.innerHTML = html;
-  return document.body.firstElementChild as HTMLElement;
+  return render(html);
 }
 
 describe('<uk-status-glyph>', () => {

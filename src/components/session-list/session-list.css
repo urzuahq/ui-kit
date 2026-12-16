@@ -1,0 +1,289 @@
+/* SessionList, SectionHeader and SessionRow. Compact rows are 28px; comfortable rows add a branch · path line. */
+
+.uk-session-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-12);
+  min-width: 0;
+  outline: none;
+}
+
+.uk-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.uk-section__header {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  margin: 0;
+  padding: 0 var(--uk-space-8) var(--uk-space-4);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-section__count {
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-section__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Needs you: a tinted box so it reads as the place to start. */
+.uk-section[data-section='needs'] {
+  padding: var(--uk-space-6) var(--uk-space-4) var(--uk-space-4);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-status-needs-tint);
+  box-shadow: inset 0 0 0 1px var(--uk-status-needs-ring);
+}
+
+.uk-section[data-section='needs'] .uk-section__header {
+  color: var(--uk-status-needs-text);
+}
+
+.uk-section[data-section='more']:not([data-expanded]) .uk-section__rows {
+  display: none;
+}
+
+.uk-section__more {
+  align-self: flex-start;
+  margin-inline-start: var(--uk-space-4);
+  color: var(--uk-text-muted);
+}
+
+.uk-session-list[data-filtered] .uk-section:not([data-match]) {
+  display: none;
+}
+
+/* Row */
+
+.uk-session {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    14px minmax(0, max-content) minmax(0, 1fr)
+    auto auto 24px;
+  column-gap: var(--uk-space-8);
+  align-items: center;
+  min-height: var(--uk-size-row-compact);
+  padding: 0 var(--uk-space-4) 0 var(--uk-space-12);
+  border-radius: var(--uk-radius-sm);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+  cursor: default;
+  outline: none;
+}
+
+.uk-session[hidden] {
+  display: none;
+}
+
+.uk-session:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-session[aria-selected='true'] {
+  background: var(--uk-bg-selected);
+}
+
+.uk-session:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--uk-focus-ring);
+}
+
+.uk-session__title {
+  max-width: 28ch;
+  overflow: hidden;
+  font-weight: var(--uk-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-session[data-unread] .uk-session__title {
+  font-weight: var(--uk-weight-semibold);
+}
+
+/* Unread is weight plus a 6px dot, never a hue. */
+.uk-session[data-unread]::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--uk-text-primary);
+}
+
+/* The live summary fades over 24px instead of an ellipsis. */
+.uk-session__summary {
+  overflow: hidden;
+  color: var(--uk-text-muted);
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 calc(100% - 24px),
+    transparent
+  );
+  mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent);
+}
+
+.uk-session__summary[data-question] {
+  color: var(--uk-status-needs-text);
+}
+
+.uk-session__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+}
+
+.uk-session__state {
+  justify-self: end;
+}
+
+.uk-session__state :is(.uk-glyph, uk-status-glyph) {
+  display: none;
+}
+
+.uk-session__more {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--uk-radius-xs);
+  background: transparent;
+  color: var(--uk-text-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.uk-session:hover .uk-session__more,
+.uk-session[aria-selected='true'] .uk-session__more,
+.uk-session__more:focus-visible {
+  opacity: 1;
+}
+
+.uk-session__more:hover {
+  background: var(--uk-bg-hover);
+  color: var(--uk-text-primary);
+}
+
+.uk-session__path {
+  display: none;
+  grid-column: 2 / -2;
+  overflow: hidden;
+  color: var(--uk-text-muted);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-11);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Settled rows step back. */
+.uk-session:is(
+    [data-state='done'],
+    [data-state='stopped'],
+    [data-state='idle'],
+    [data-state='offline']
+  ):not([aria-selected='true'])
+  > :not(.uk-peek) {
+  opacity: 0.6;
+}
+
+/* Comfortable density */
+.uk-session-list[data-density='comfortable'] .uk-session {
+  min-height: var(--uk-size-row-comfortable);
+  padding-block: var(--uk-space-4);
+}
+
+.uk-session-list[data-density='comfortable'] .uk-session__path {
+  display: block;
+}
+
+/* ⌘-hold digit hints */
+.uk-session__digit {
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  z-index: 1;
+  display: none;
+  transform: translateY(-50%);
+}
+
+.uk-session-list[data-hints] .uk-session__digit {
+  display: inline-flex;
+}
+
+/* Identity and machine chips */
+
+.uk-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--uk-identity, var(--uk-identity-cloud));
+  color: #0b0b0c;
+  font-size: 9px;
+  font-weight: var(--uk-weight-semibold);
+  line-height: 1;
+}
+
+.uk-machine {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-4);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  white-space: nowrap;
+}
+
+.uk-machine::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--uk-identity, var(--uk-identity-cloud));
+}
+
+.uk-machine[data-offline]::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--uk-status-idle-fill);
+}
+
+.uk-machine[data-offline]::after {
+  content: '· Offline';
+}
+
+.uk-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-medium);
+}
+
+@media (forced-colors: active) {
+  .uk-session[aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .uk-section[data-section='needs'] {
+    border: 1px solid CanvasText;
+  }
+}
