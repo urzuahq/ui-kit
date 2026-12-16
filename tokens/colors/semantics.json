@@ -256,5 +256,23 @@
       "$type": "color",
       "$value": "#1b1c1a26"
     }
+  },
+  "field": {
+    "bg": {
+      "$type": "color",
+      "$value": "#ffffff"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "#858480"
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "#5f5e5b"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "#6f6e6a"
+    }
   }
 }

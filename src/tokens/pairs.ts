@@ -43,6 +43,14 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { fg: 'text.muted', on: ['accent.tint', 'bg.raised'], min: 4.5, use: 'palette selection meta' },
   { fg: 'status.needs.text', on: ['status.needs.tint', 'bg.surface'], min: 4.5, use: 'attention badge, ambient count' },
   { fg: 'status.working.text', on: ['status.working.tint', 'bg.raised'], min: 4.5, use: 'palette filter chip' },
+  { fg: 'text.primary', on: ['field.bg'], min: 4.5, use: 'field value' },
+  { fg: 'field.placeholder', on: ['field.bg'], min: 4.5, use: 'field placeholder' },
+  { fg: 'field.border', on: ['field.bg'], min: 3, use: 'field boundary' },
+  ...across('field.border', 3, 'field boundary on page'),
+  { fg: 'status.error.text', on: ['field.bg'], min: 4.5, use: 'field error text' },
+  ...[1, 2, 3, 4, 5, 6, 7, 8].flatMap(i =>
+    across(`chart.cat.${i}`, 3, `chart series ${i}`, ['bg.canvas', 'bg.surface'])
+  ),
   { fg: 'text.primary', on: ['bg.selected', 'bg.raised'], min: 4.5, use: 'selected row' },
   { fg: 'text.muted', on: ['bg.selected', 'bg.raised'], min: 4.5, use: 'selected row meta' },
   { fg: 'text.primary', on: ['bg.hover', 'bg.surface'], min: 4.5, use: 'hovered row' },

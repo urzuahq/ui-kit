@@ -1,0 +1,20 @@
+{
+  "size": {
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "36px"
+    },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "44px"
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "36px"
+    }
+  }
+}

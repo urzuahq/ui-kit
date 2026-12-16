@@ -76,7 +76,7 @@
 
 /* Input lock: a brief pause after the card appears so a stray keypress can't decide. */
 .uk-approval[data-locked] .uk-approval__actions {
-  opacity: 0.55;
+  opacity: var(--uk-opacity-disabled);
   pointer-events: none;
 }
 

@@ -8,8 +8,10 @@ page can load.
 
 - `tokens/`: DTCG JSON, the only place token values live. Suffixes choose
   the layer: `x.json` is light/base, `x.dark.json`, `x.cvd.json`,
-  `x.cvd.dark.json` and `x.forced.json`.
-- `generators/kit-css.ts`: the Clafoutis plugin. It writes `build/css/tokens.{css,json}`.
+  `x.cvd.dark.json`, `x.contrast.json`, `x.contrast.dark.json`,
+  `x.comfortable.json` (density) and `x.forced.json`.
+- `generators/`: Clafoutis plugins. `kit-css.ts` writes `build/css/tokens.{css,json}`;
+  `kit-tailwind.ts` writes `build/tailwind/{preset.js,theme.css}`.
   `build/` is committed. Never edit it by hand.
 - `src/tokens/`: the token loader, renderer and contrast checker (`pairs.ts`
   lists every fg/bg pairing).
@@ -45,7 +47,7 @@ page can load.
 - `make ci` runs everything CI runs. `make pre-commit` runs on every commit.
 - `pnpm test` runs vitest with happy-dom. Tests sit next to the source.
 - `make tokens` regenerates after editing `tokens/`. CI fails if `build/` is
-  stale.
+  stale. `pnpm icons` regenerates the icon CSS from `scripts/icons.ts`.
 - `make serve` serves the gallery on `:4173`. `?only=id1,id2` shows just those
   sections.
 

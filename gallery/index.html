@@ -58,6 +58,37 @@
             />Colour-blind</label
           >
         </uk-segmented>
+        <uk-segmented aria-label="Contrast">
+          <label
+            ><input
+              type="radio"
+              name="g-contrast"
+              value="default"
+              checked
+            />Standard</label
+          >
+          <label
+            ><input type="radio" name="g-contrast" value="more" />More
+            contrast</label
+          >
+        </uk-segmented>
+        <uk-segmented aria-label="Density">
+          <label
+            ><input
+              type="radio"
+              name="g-density"
+              value="compact"
+              checked
+            />Compact</label
+          >
+          <label
+            ><input
+              type="radio"
+              name="g-density"
+              value="comfortable"
+            />Comfortable</label
+          >
+        </uk-segmented>
       </div>
     </header>
 
@@ -109,6 +140,171 @@
             components render is contrast-checked in CI.
           </p>
           <div class="g-tokens" data-tokens></div>
+        </section>
+
+        <section class="g-section" id="modes" data-phase="Foundation">
+          <h2>Modes: contrast and density</h2>
+          <p>
+            Four switches, all plain attributes, all from the same tokens:
+            <code>data-theme</code> (dark, light, auto),
+            <code>data-vision="cvd"</code> for colour-blind safe hues,
+            <code>data-contrast="more"</code> for stronger text and borders
+            (also on automatically when the OS asks for more contrast; opt out
+            with <code>data-contrast="default"</code>), and
+            <code>data-density="comfortable"</code> for larger controls and
+            rows. Forced colours map to system colours on their own. Use the
+            switches at the top to see every demo change.
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <div class="g-mode" data-contrast="more">
+                <strong>More contrast</strong>
+                <span class="uk-state" data-tone="needs"
+                  ><span
+                    class="uk-glyph"
+                    data-state="needs-answer"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="uk-state__label">Needs answer</span
+                  ><span class="uk-state__timer">4m</span></span
+                >
+                <span class="g-mode__meta"
+                  >Muted text and hairlines get stronger</span
+                >
+              </div>
+              <div class="g-mode" data-density="comfortable">
+                <strong>Comfortable</strong>
+                <button
+                  class="uk-btn"
+                  type="button"
+                  style="min-height: var(--uk-size-control)"
+                >
+                  Control at --uk-size-control
+                </button>
+                <span class="g-mode__meta"
+                  >Controls grow to 36px and rows to 36px</span
+                >
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="icons" data-phase="Foundation">
+          <h2>Icons</h2>
+          <p>
+            Drawn on a 24px grid with 2px round strokes and painted with CSS
+            masks, so they take <code>currentColor</code>, need no image files
+            and follow forced colours.
+            <code
+              >&lt;span class="uk-icon" data-icon="search"
+              aria-hidden="true"&gt;</code
+            >. Sizes: <code>uk-icon--sm</code> (12), default (16),
+            <code>uk-icon--lg</code> (20). An icon never stands alone: give it
+            text or an <code>aria-label</code>.
+          </p>
+          <div class="g-icons" data-icons></div>
+        </section>
+
+        <section class="g-section" id="chart-palette" data-phase="Foundation">
+          <h2>Chart palette</h2>
+          <p>
+            Eight categorical colours that stay apart for colour-blind readers,
+            and a five-step sequential ramp. Every categorical colour reaches
+            3:1 on canvas and surface in both themes. Label series in text, not
+            by colour alone.
+          </p>
+          <template class="g-demo">
+            <div class="g-chart">
+              <div class="g-chart__bars">
+                <span
+                  style="--h: 72%; background: var(--uk-chart-cat-1)"
+                ></span>
+                <span
+                  style="--h: 54%; background: var(--uk-chart-cat-2)"
+                ></span>
+                <span
+                  style="--h: 88%; background: var(--uk-chart-cat-3)"
+                ></span>
+                <span
+                  style="--h: 40%; background: var(--uk-chart-cat-4)"
+                ></span>
+                <span
+                  style="--h: 63%; background: var(--uk-chart-cat-5)"
+                ></span>
+                <span
+                  style="--h: 30%; background: var(--uk-chart-cat-6)"
+                ></span>
+                <span
+                  style="--h: 77%; background: var(--uk-chart-cat-7)"
+                ></span>
+                <span
+                  style="--h: 46%; background: var(--uk-chart-cat-8)"
+                ></span>
+              </div>
+              <div class="g-chart__legend">
+                <span
+                  ><i style="background: var(--uk-chart-cat-1)"></i>api</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-2)"></i>web</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-3)"></i>docs</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-4)"></i>infra</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-5)"></i
+                  >billing</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-6)"></i>search</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-7)"></i>mobile</span
+                >
+                <span
+                  ><i style="background: var(--uk-chart-cat-8)"></i>other</span
+                >
+              </div>
+              <div class="g-chart__seq">
+                <span style="background: var(--uk-chart-seq-1)">1</span>
+                <span style="background: var(--uk-chart-seq-2)">2</span>
+                <span style="background: var(--uk-chart-seq-3)">3</span>
+                <span style="background: var(--uk-chart-seq-4)">4</span>
+                <span style="background: var(--uk-chart-seq-5)">5</span>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="tailwind" data-phase="Foundation">
+          <h2>Tailwind</h2>
+          <p>
+            Clafoutis also writes the tokens as a Tailwind preset (v3) and a
+            <code>@theme</code> file (v4). Every utility reads the live
+            <code>--uk-</code> variable, so <code>data-theme</code>,
+            colour-blind, contrast and density keep working, and
+            <code>dark:</code> follows <code>data-theme="dark"</code>. Load
+            <code>tokens.css</code> as well.
+          </p>
+          <template class="g-demo" data-plain>
+            <pre class="uk-code">
+/* Tailwind v4: app.css */
+@import "tailwindcss";
+@import "./tailwind.theme.css";   /* release asset, or @urzuahq/ui-kit/tailwind.theme.css */
+@import "./tokens.css";
+
+/* Tailwind v3: tailwind.config.js */
+import ukPreset from "./tailwind.preset.js";
+export default { presets: [ukPreset], content: ["./src/**/*.html"] };
+
+&lt;div class="bg-bg-surface text-text-primary border border-border-subtle
+            rounded-md p-12 text-13 shadow-1 z-popover"&gt;
+  &lt;span class="text-status-needs-text bg-status-needs-tint"&gt;Needs answer&lt;/span&gt;
+&lt;/div&gt;</pre>
+          </template>
         </section>
 
         <section class="g-section" id="states" data-phase="Foundation">

@@ -55,6 +55,29 @@ export function renderTokensCss(layers: TokenLayers): string {
     '',
     block(cvdLight, declarations(layers.cvd)),
     '',
+    block("[data-density='comfortable']", declarations(layers.comfortable)),
+    '',
+    `@media (prefers-contrast: more) {\n${block(
+      "  :root:not([data-contrast='default']),\n  :root:not([data-contrast='default']) [data-theme='dark']",
+      declarations(layers.contrastDark, '    ')
+    ).replace(/\n}$/, '\n  }')}\n${block(
+      "  :root:not([data-contrast='default'])[data-theme='light'],\n  :root:not([data-contrast='default']) [data-theme='light']",
+      declarations(layers.contrast, '    ')
+    ).replace(/\n}$/, '\n  }')}\n}`,
+    '',
+    // @scope makes the nearest data-theme win, so a dark pane inside a light page stays dark.
+    block("[data-contrast='more']", declarations(layers.contrastDark)),
+    '',
+    `@scope ([data-theme='dark']) {\n${block(
+      "  :scope:is([data-contrast='more'], [data-contrast='more'] *),\n  [data-contrast='more']",
+      declarations(layers.contrastDark, '    ')
+    ).replace(/\n}$/, '\n  }')}\n}`,
+    '',
+    `@scope ([data-theme='light']) {\n${block(
+      "  :scope:is([data-contrast='more'], [data-contrast='more'] *),\n  [data-contrast='more']",
+      declarations(layers.contrast, '    ')
+    ).replace(/\n}$/, '\n  }')}\n}`,
+    '',
     `@media (forced-colors: active) {\n${block(
       '  :root,\n  [data-theme]',
       declarations(layers.forced, '    ')
@@ -71,6 +94,8 @@ export interface TokensJson {
     light: Record<string, string>;
   };
   vision: { cvd: { dark: Record<string, string>; light: Record<string, string> } };
+  contrast: { more: { dark: Record<string, string>; light: Record<string, string> } };
+  density: { comfortable: Record<string, string> };
   forcedColors: Record<string, string>;
   states: typeof STATES;
   sections: typeof SECTIONS;
@@ -89,6 +114,10 @@ export function renderTokensJson(layers: TokenLayers): string {
     vision: {
       cvd: { dark: pick(layers.cvdDark), light: pick(layers.cvd) },
     },
+    contrast: {
+      more: { dark: pick(layers.contrastDark), light: pick(layers.contrast) },
+    },
+    density: { comfortable: pick(layers.comfortable) },
     forcedColors: pick(layers.forced),
     states: STATES,
     sections: SECTIONS,

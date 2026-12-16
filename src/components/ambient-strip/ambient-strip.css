@@ -82,7 +82,7 @@
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
-  z-index: 10;
+  z-index: var(--uk-z-popover);
   min-width: 260px;
   margin: 0;
   padding: var(--uk-space-6);

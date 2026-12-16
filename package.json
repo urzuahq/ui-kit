@@ -1,6 +1,6 @@
 {
   "name": "@urzuahq/ui-kit",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "description": "Framework-free UI kit for agent inboxes and status pages: Clafoutis design tokens, CSS components and dependency-free custom elements.",
   "license": "UNLICENSED",
@@ -18,7 +18,9 @@
     },
     "./ui-kit.css": "./dist/ui-kit.css",
     "./tokens.css": "./build/css/tokens.css",
-    "./tokens.json": "./build/css/tokens.json"
+    "./tokens.json": "./build/css/tokens.json",
+    "./tailwind.preset.js": "./build/tailwind/preset.js",
+    "./tailwind.theme.css": "./build/tailwind/theme.css"
   },
   "scripts": {
     "prepare": "husky",
@@ -27,6 +29,7 @@
     "tokens": "clafoutis generate",
     "tokens:check": "clafoutis format --tokens tokens --check && clafoutis generate && git diff --exit-code -- build && test -z \"$(git status --porcelain -- build)\"",
     "contrast": "tsx scripts/check-contrast.ts",
+    "icons": "tsx scripts/icons.ts && prettier --write src/components/icon",
     "site": "tsx scripts/build-site.ts",
     "lint:check": "eslint .",
     "lint:write": "eslint . --fix",

@@ -39,6 +39,8 @@ Release assets for each `vX.Y.Z`:
 | `ui-kit.css`               | Tokens and every component class                                             |
 | `ui-kit.js`, `ui-kit.d.ts` | ES module that defines the custom elements, with types                       |
 | `css.tokens.css`           | Tokens only (custom properties, prefix `--uk-`)                              |
+| `tailwind.preset.js`       | Tailwind v3 preset reading the `--uk-` variables                             |
+| `tailwind.theme.css`       | Tailwind v4 `@theme` block reading the `--uk-` variables                     |
 | `css.tokens.json`          | Dark, light, colour-blind and forced-colours values, plus the 14-state table |
 
 You can fetch them directly
@@ -80,6 +82,36 @@ timers, keyboard maps, hold-to-confirm and so on.
   overdue-after="1800"
 ></uk-state-label>
 ```
+
+## Tailwind
+
+Clafoutis also writes the tokens for Tailwind. Every utility reads the live
+`--uk-` variable, so themes, colour-blind, contrast and density modes keep
+working. Load `tokens.css` alongside.
+
+```css
+/* Tailwind v4 */
+@import 'tailwindcss';
+@import './tailwind.theme.css';
+@import './tokens.css';
+```
+
+```js
+// Tailwind v3: tailwind.config.js
+import ukPreset from './tailwind.preset.js';
+export default { presets: [ukPreset], content: ['./src/**/*.html'] };
+```
+
+Class names follow the token path: `bg-bg-surface`, `text-text-muted`,
+`bg-status-needs-tint`, `p-12`, `text-13`, `rounded-md`, `z-modal`. `dark:`
+matches `data-theme="dark"`.
+
+## Modes
+
+All plain attributes, all from the same tokens: `data-theme` (`dark`,
+`light`, `auto`), `data-vision="cvd"`, `data-contrast="more"` (also on when
+the OS asks for more contrast), and `data-density="comfortable"`. Forced
+colours map to system colours on their own.
 
 ## Principles
 

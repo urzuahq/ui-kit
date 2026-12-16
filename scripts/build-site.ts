@@ -31,6 +31,8 @@ const copies: [string, string][] = [
   ['dist/ui-kit.js', 'ui-kit.js'],
   ['build/css/tokens.css', 'tokens.css'],
   ['build/css/tokens.json', 'tokens.json'],
+  ['build/tailwind/preset.js', 'tailwind.preset.js'],
+  ['build/tailwind/theme.css', 'tailwind.theme.css'],
 ];
 for (const [from, to] of copies) {
   const source = path.join(root, from);

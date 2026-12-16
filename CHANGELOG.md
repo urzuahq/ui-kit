@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.5.0
+
+Tokens:
+
+- Layers (`--uk-z-*`, raised to tooltip), opacity steps, line widths
+  (hairline, thick, focus), breakpoints, control sizes (sm, default, lg),
+  row height and icon sizes.
+- Field colours (`--uk-field-bg`, `-border`, `-border-hover`,
+  `-placeholder`). Field borders reach 3:1 against the field and the page.
+- Chart palettes: eight categorical colours that stay distinct for
+  colour-blind readers, each at least 3:1 on canvas and surface, plus a
+  five-step sequential ramp.
+- Higher contrast: `x.contrast.json` and `x.contrast.dark.json` layers.
+  They apply with `data-contrast="more"`, or automatically when the OS asks
+  for more contrast (opt out with `data-contrast="default"`). `@scope` makes
+  the nearest `data-theme` win, so nested themes stay correct.
+- Density: the `x.comfortable.json` layer applies with
+  `data-density="comfortable"`.
+- The contrast check covers dark and light, colour-blind and
+  higher-contrast: 804 pairs.
+- Icons: 50 CSS-mask icons on a 24px grid (`.uk-icon[data-icon]`), with
+  `ICON_NAMES` exported. `pnpm icons` regenerates them.
+- Tailwind: a second Clafoutis plugin writes `tailwind.preset.js` (v3) and
+  `tailwind.theme.css` (v4). Both point at the live `--uk-` variables, and
+  `dark:` matches `data-theme="dark"`. Both files are release assets and
+  package exports.
+- Components use the layer and opacity tokens instead of raw numbers.
+- Gallery: the page is light by default, with its own Light/Dark switch,
+  plus Contrast and Density switches. New sections cover modes, icons,
+  chart palettes and Tailwind.
+
 ## v1.4.0
 
 Phone:

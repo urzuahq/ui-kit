@@ -56,6 +56,8 @@ export {
 export { HoldButton } from './components/hold-button/hold-button';
 export type { HubSession, HubSummary } from './components/hub-tile/hub-tile';
 export { HubTile, summariseHub } from './components/hub-tile/hub-tile';
+export type { IconName } from './components/icon/names';
+export { ICON_NAMES } from './components/icon/names';
 export type {
   Delivery,
   NoteDetail,

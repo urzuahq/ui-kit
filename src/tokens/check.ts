@@ -13,15 +13,17 @@ export interface ContrastResult {
 }
 
 const VARIANTS = [
-  { name: 'dark', theme: 'dark', vision: 'default' },
-  { name: 'light', theme: 'light', vision: 'default' },
-  { name: 'dark+cvd', theme: 'dark', vision: 'cvd' },
-  { name: 'light+cvd', theme: 'light', vision: 'cvd' },
+  { name: 'dark', theme: 'dark', vision: 'default', contrast: 'default' },
+  { name: 'light', theme: 'light', vision: 'default', contrast: 'default' },
+  { name: 'dark+cvd', theme: 'dark', vision: 'cvd', contrast: 'default' },
+  { name: 'light+cvd', theme: 'light', vision: 'cvd', contrast: 'default' },
+  { name: 'dark+more', theme: 'dark', vision: 'default', contrast: 'more' },
+  { name: 'light+more', theme: 'light', vision: 'default', contrast: 'more' },
 ] as const;
 
 export function checkContrast(layers: TokenLayers): ContrastResult[] {
-  return VARIANTS.flatMap(({ name, theme, vision }) => {
-    const values = themeValues(layers, theme, vision);
+  return VARIANTS.flatMap(({ name, theme, vision, contrast }) => {
+    const values = themeValues(layers, theme, vision, contrast);
     const get = (key: string): string => {
       const v = values[key];
       if (!v) throw new Error(`Contrast pair names unknown token ${key}`);

@@ -208,5 +208,23 @@
       "$type": "color",
       "$value": "CanvasText"
     }
+  },
+  "field": {
+    "bg": {
+      "$type": "color",
+      "$value": "Field"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "FieldText"
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "Highlight"
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "GrayText"
+    }
   }
 }

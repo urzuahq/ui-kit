@@ -1,0 +1,60 @@
+{
+  "chart": {
+    "cat": {
+      "1": {
+        "$type": "color",
+        "$value": "#1f6fc0"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#b86e00"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#00845f"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#c04f00"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#7a5cc7"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "#b2508a"
+      },
+      "7": {
+        "$type": "color",
+        "$value": "#007a8c"
+      },
+      "8": {
+        "$type": "color",
+        "$value": "#6b6b68"
+      }
+    },
+    "seq": {
+      "1": {
+        "$type": "color",
+        "$value": "#dbe7fb"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "#a9c6f5"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "#6f9fee"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "#3a78e0"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "#1f56b8"
+      }
+    }
+  }
+}

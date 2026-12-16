@@ -2,6 +2,7 @@
   "tokens": "./tokens",
   "output": "./build",
   "generators": {
-    "css": "./generators/kit-css.ts"
+    "css": "./generators/kit-css.ts",
+    "tailwind": "./generators/kit-tailwind.ts"
   }
 }

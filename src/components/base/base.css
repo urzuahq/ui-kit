@@ -93,7 +93,7 @@
 
 .uk-btn:disabled,
 .uk-btn[aria-disabled='true'] {
-  opacity: 0.5;
+  opacity: var(--uk-opacity-disabled);
   cursor: not-allowed;
   transform: none;
 }

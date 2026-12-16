@@ -217,7 +217,7 @@
   position: absolute;
   left: 2px;
   top: 50%;
-  z-index: 1;
+  z-index: var(--uk-z-raised);
   display: none;
   transform: translateY(-50%);
 }

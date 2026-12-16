@@ -11,6 +11,7 @@ import type {
   CommandDetail,
   CommandPalette,
 } from '../src/components/command-palette/command-palette';
+import { ICON_NAMES } from '../src/components/icon/names';
 import { renderKeymap } from '../src/components/shortcut-sheet/shortcut-sheet';
 import { toast, type ToastOptions } from '../src/components/toast/toast';
 import {
@@ -161,6 +162,8 @@ async function mountTokens(): Promise<void> {
     'accent',
     'status',
     'diff',
+    'field',
+    'chart',
     'identity',
   ];
   for (const group of groups) {
@@ -198,7 +201,12 @@ async function mountTokens(): Promise<void> {
     <h3>space</h3>${rows('space.', v => `<span class="g-bar" style="width:${v}"></span>`)}
     <h3>radius</h3>${rows('radius.', v => `<span class="g-radius" style="border-radius:${v}"></span>`)}
     <h3>elevation</h3>${rows('shadow.', () => '')}
-    <h3>motion</h3>${rows('duration.', () => '')}${rows('ease.', () => '')}`;
+    <h3>motion</h3>${rows('duration.', () => '')}${rows('ease.', () => '')}
+    <h3>sizes</h3>${rows('size.control', v => `<span class="g-bar" style="width:${v};height:${v}"></span>`)}${rows('size.row', () => '')}${rows('size.icon', v => `<span class="uk-icon" data-icon="sparkle" style="--uk-icon-size:${v}"></span>`)}
+    <h3>layers</h3>${rows('z.', () => '')}
+    <h3>opacity</h3>${rows('opacity.', v => `<span class="g-bar" style="width:48px;opacity:${v}"></span>`)}
+    <h3>lines</h3>${rows('line.', v => `<span class="g-bar" style="width:48px;height:${v}"></span>`)}
+    <h3>breakpoints</h3>${rows('breakpoint.', () => '')}`;
   host.append(scale);
 }
 
@@ -244,6 +252,14 @@ function mountControls(): void {
   document.addEventListener('change', event => {
     const input = event.target as HTMLInputElement;
     if (input.name === 'g-page') setPage(input.value);
+    if (input.name === 'g-contrast') {
+      if (input.value === 'more') root.dataset.contrast = 'more';
+      else delete root.dataset.contrast;
+    }
+    if (input.name === 'g-density') {
+      if (input.value === 'comfortable') root.dataset.density = 'comfortable';
+      else delete root.dataset.density;
+    }
     if (input.name === 'g-view') setView(input.value);
     if (input.name === 'g-vision') {
       if (input.value === 'cvd') root.dataset.vision = 'cvd';
@@ -452,6 +468,18 @@ function mountPalette(): void {
   });
 }
 
+function mountIcons(): void {
+  const host = document.querySelector('[data-icons]');
+  if (!host) return;
+  for (const name of ICON_NAMES) {
+    const cell = document.createElement('div');
+    cell.className = 'g-icon';
+    cell.innerHTML = `<span class="uk-icon uk-icon--lg" data-icon="${name}" aria-hidden="true"></span><code>${name}</code>`;
+    host.append(cell);
+  }
+}
+
+mountIcons();
 mountDemos();
 mountAudit();
 mountAttention();

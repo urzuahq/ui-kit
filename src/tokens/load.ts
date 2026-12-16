@@ -1,7 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export type Layer = 'base' | 'dark' | 'cvd' | 'cvdDark' | 'forced';
+export type Layer =
+  | 'base'
+  | 'dark'
+  | 'cvd'
+  | 'cvdDark'
+  | 'contrast'
+  | 'contrastDark'
+  | 'comfortable'
+  | 'forced';
 
 export interface FlatToken {
   name: string;
@@ -19,9 +27,16 @@ interface DtcgNode {
   [key: string]: unknown;
 }
 
-/** File suffix decides the layer: `x.json` base (light), `x.dark.json`, `x.cvd.json`, `x.cvd.dark.json`, `x.forced.json`. */
+/**
+ * File suffix decides the layer: `x.json` base (light), `x.dark.json`,
+ * `x.cvd.json`, `x.cvd.dark.json`, `x.contrast.json`, `x.contrast.dark.json`,
+ * `x.comfortable.json` (density) and `x.forced.json`.
+ */
 export function layerOf(file: string): Layer {
   if (file.endsWith('.cvd.dark.json')) return 'cvdDark';
+  if (file.endsWith('.contrast.dark.json')) return 'contrastDark';
+  if (file.endsWith('.contrast.json')) return 'contrast';
+  if (file.endsWith('.comfortable.json')) return 'comfortable';
   if (file.endsWith('.cvd.json')) return 'cvd';
   if (file.endsWith('.forced.json')) return 'forced';
   if (file.endsWith('.dark.json')) return 'dark';
@@ -102,6 +117,9 @@ export function loadTokenLayers(tokensDir: string): TokenLayers {
       dark: new Map(),
       cvd: new Map(),
       cvdDark: new Map(),
+      contrast: new Map(),
+      contrastDark: new Map(),
+      comfortable: new Map(),
       forced: new Map(),
     };
 
@@ -116,7 +134,9 @@ export function loadTokenLayers(tokensDir: string): TokenLayers {
     const lookup = (ref: string): unknown => {
       const hit =
         own.get(ref) ??
-        (layer === 'cvdDark' ? rawLayers.dark.get(ref) : undefined) ??
+        (layer === 'cvdDark' || layer === 'contrastDark'
+          ? rawLayers.dark.get(ref)
+          : undefined) ??
         rawLayers.base.get(ref);
       if (!hit) throw new Error(`Unknown token reference {${ref}} in ${layer}`);
       return hit.raw;
@@ -140,11 +160,15 @@ export function loadTokenLayers(tokensDir: string): TokenLayers {
 export function themeValues(
   layers: TokenLayers,
   theme: 'light' | 'dark',
-  vision: 'default' | 'cvd' = 'default'
+  vision: 'default' | 'cvd' = 'default',
+  contrast: 'default' | 'more' = 'default'
 ): Record<string, string> {
   const stack: TokenMap[] = [layers.base];
   if (theme === 'dark') stack.push(layers.dark);
   if (vision === 'cvd') stack.push(theme === 'dark' ? layers.cvdDark : layers.cvd);
+  if (contrast === 'more') {
+    stack.push(theme === 'dark' ? layers.contrastDark : layers.contrast);
+  }
   const out: Record<string, string> = {};
   for (const map of stack) {
     for (const [tokenPath, token] of Object.entries(map)) {

@@ -3,6 +3,19 @@
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
+  --uk-chart-cat-1: #56b4e9;
+  --uk-chart-cat-2: #e69f00;
+  --uk-chart-cat-3: #2fbf8f;
+  --uk-chart-cat-4: #ff7a33;
+  --uk-chart-cat-5: #a08cf0;
+  --uk-chart-cat-6: #e08ab8;
+  --uk-chart-cat-7: #3cc4d6;
+  --uk-chart-cat-8: #a3a19c;
+  --uk-chart-seq-1: #18253d;
+  --uk-chart-seq-2: #1f3e72;
+  --uk-chart-seq-3: #2b5fb0;
+  --uk-chart-seq-4: #4a86e8;
+  --uk-chart-seq-5: #8fb5f5;
   --uk-identity-coral: #ff6a5c;
   --uk-identity-apricot: #ff9a3c;
   --uk-identity-butter: #ffcb2e;
@@ -70,6 +83,10 @@
   --uk-diff-hunk-text: #54a2ff;
   --uk-kbd-bg: #ffffff0d;
   --uk-kbd-border: #ffffff1a;
+  --uk-field-bg: #0f0f11;
+  --uk-field-border: #6e6c68;
+  --uk-field-border-hover: #9a9792;
+  --uk-field-placeholder: #8d8a85;
   --uk-space-2: 2px;
   --uk-space-4: 4px;
   --uk-space-6: 6px;
@@ -90,6 +107,13 @@
   --uk-size-peek: 360px;
   --uk-size-palette: 640px;
   --uk-size-column: 728px;
+  --uk-size-control-sm: 24px;
+  --uk-size-control: 32px;
+  --uk-size-control-lg: 40px;
+  --uk-size-row: 28px;
+  --uk-size-icon-sm: 12px;
+  --uk-size-icon: 16px;
+  --uk-size-icon-lg: 20px;
   --uk-radius-xs: 4px;
   --uk-radius-sm: 6px;
   --uk-radius-md: 10px;
@@ -98,6 +122,25 @@
   --uk-radius-full: 9999px;
   --uk-shadow-1: 0 1px 2px #00000066;
   --uk-shadow-2: 0 16px 40px -8px #000000b3, 0 4px 12px #00000059, inset 0 1px 0 #ffffff14;
+  --uk-z-base: 0;
+  --uk-z-raised: 1;
+  --uk-z-sticky: 100;
+  --uk-z-dropdown: 200;
+  --uk-z-popover: 300;
+  --uk-z-overlay: 400;
+  --uk-z-modal: 500;
+  --uk-z-toast: 600;
+  --uk-z-tooltip: 700;
+  --uk-opacity-disabled: 0.45;
+  --uk-opacity-muted: 0.65;
+  --uk-opacity-subtle: 0.8;
+  --uk-line-hairline: 1px;
+  --uk-line-thick: 2px;
+  --uk-line-focus: 2px;
+  --uk-breakpoint-sm: 480px;
+  --uk-breakpoint-md: 768px;
+  --uk-breakpoint-lg: 1024px;
+  --uk-breakpoint-xl: 1280px;
   --uk-duration-instant: 80ms;
   --uk-duration-press: 140ms;
   --uk-duration-hover: 150ms;
@@ -142,6 +185,19 @@
 
 [data-theme='light'] {
   color-scheme: light;
+  --uk-chart-cat-1: #1f6fc0;
+  --uk-chart-cat-2: #b86e00;
+  --uk-chart-cat-3: #00845f;
+  --uk-chart-cat-4: #c04f00;
+  --uk-chart-cat-5: #7a5cc7;
+  --uk-chart-cat-6: #b2508a;
+  --uk-chart-cat-7: #007a8c;
+  --uk-chart-cat-8: #6b6b68;
+  --uk-chart-seq-1: #dbe7fb;
+  --uk-chart-seq-2: #a9c6f5;
+  --uk-chart-seq-3: #6f9fee;
+  --uk-chart-seq-4: #3a78e0;
+  --uk-chart-seq-5: #1f56b8;
   --uk-bg-sidebar: #f1f1ef;
   --uk-bg-canvas: #f5f5f4;
   --uk-bg-surface: #ffffff;
@@ -197,6 +253,10 @@
   --uk-diff-hunk-text: #2563eb;
   --uk-kbd-bg: #1b1c1a0a;
   --uk-kbd-border: #1b1c1a26;
+  --uk-field-bg: #ffffff;
+  --uk-field-border: #858480;
+  --uk-field-border-hover: #5f5e5b;
+  --uk-field-placeholder: #6f6e6a;
   --uk-shadow-1: 0 1px 2px #1b1c1a1f;
   --uk-shadow-2: 0 16px 40px -8px #1b1c1a40, 0 4px 12px #1b1c1a1f, inset 0 1px 0 #ffffff;
 }
@@ -204,6 +264,19 @@
 @media (prefers-color-scheme: light) {
   [data-theme='auto'] {
     color-scheme: light;
+    --uk-chart-cat-1: #1f6fc0;
+    --uk-chart-cat-2: #b86e00;
+    --uk-chart-cat-3: #00845f;
+    --uk-chart-cat-4: #c04f00;
+    --uk-chart-cat-5: #7a5cc7;
+    --uk-chart-cat-6: #b2508a;
+    --uk-chart-cat-7: #007a8c;
+    --uk-chart-cat-8: #6b6b68;
+    --uk-chart-seq-1: #dbe7fb;
+    --uk-chart-seq-2: #a9c6f5;
+    --uk-chart-seq-3: #6f9fee;
+    --uk-chart-seq-4: #3a78e0;
+    --uk-chart-seq-5: #1f56b8;
     --uk-bg-sidebar: #f1f1ef;
     --uk-bg-canvas: #f5f5f4;
     --uk-bg-surface: #ffffff;
@@ -259,6 +332,10 @@
     --uk-diff-hunk-text: #2563eb;
     --uk-kbd-bg: #1b1c1a0a;
     --uk-kbd-border: #1b1c1a26;
+    --uk-field-bg: #ffffff;
+    --uk-field-border: #858480;
+    --uk-field-border-hover: #5f5e5b;
+    --uk-field-placeholder: #6f6e6a;
     --uk-shadow-1: 0 1px 2px #1b1c1a1f;
     --uk-shadow-2: 0 16px 40px -8px #1b1c1a40, 0 4px 12px #1b1c1a1f, inset 0 1px 0 #ffffff;
   }
@@ -282,6 +359,82 @@
   --uk-diff-del-bg: #d966001a;
   --uk-diff-del-text: #6b3000;
   --uk-diff-del-sign: #a84f00;
+}
+
+[data-density='comfortable'] {
+  --uk-size-control-sm: 28px;
+  --uk-size-control: 36px;
+  --uk-size-control-lg: 44px;
+  --uk-size-row: 36px;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast='default']),
+  :root:not([data-contrast='default']) [data-theme='dark'] {
+    --uk-text-secondary: #ffffff;
+    --uk-text-muted: #d4d1cc;
+    --uk-text-dim: #b5b2ad;
+    --uk-border-subtle: #ffffff4d;
+    --uk-border-default: #ffffff80;
+    --uk-border-strong: #ffffff;
+    --uk-field-border: #ffffff80;
+    --uk-field-border-hover: #ffffff;
+    --uk-line-focus: 3px;
+  }
+  :root:not([data-contrast='default'])[data-theme='light'],
+  :root:not([data-contrast='default']) [data-theme='light'] {
+    --uk-text-secondary: #1b1c1a;
+    --uk-text-muted: #3d3c39;
+    --uk-text-dim: #55534f;
+    --uk-border-subtle: #1b1c1a59;
+    --uk-border-default: #1b1c1a8c;
+    --uk-border-strong: #1b1c1a;
+    --uk-field-border: #1b1c1a8c;
+    --uk-field-border-hover: #1b1c1a;
+    --uk-line-focus: 3px;
+  }
+}
+
+[data-contrast='more'] {
+  --uk-text-secondary: #ffffff;
+  --uk-text-muted: #d4d1cc;
+  --uk-text-dim: #b5b2ad;
+  --uk-border-subtle: #ffffff4d;
+  --uk-border-default: #ffffff80;
+  --uk-border-strong: #ffffff;
+  --uk-field-border: #ffffff80;
+  --uk-field-border-hover: #ffffff;
+  --uk-line-focus: 3px;
+}
+
+@scope ([data-theme='dark']) {
+  :scope:is([data-contrast='more'], [data-contrast='more'] *),
+  [data-contrast='more'] {
+    --uk-text-secondary: #ffffff;
+    --uk-text-muted: #d4d1cc;
+    --uk-text-dim: #b5b2ad;
+    --uk-border-subtle: #ffffff4d;
+    --uk-border-default: #ffffff80;
+    --uk-border-strong: #ffffff;
+    --uk-field-border: #ffffff80;
+    --uk-field-border-hover: #ffffff;
+    --uk-line-focus: 3px;
+  }
+}
+
+@scope ([data-theme='light']) {
+  :scope:is([data-contrast='more'], [data-contrast='more'] *),
+  [data-contrast='more'] {
+    --uk-text-secondary: #1b1c1a;
+    --uk-text-muted: #3d3c39;
+    --uk-text-dim: #55534f;
+    --uk-border-subtle: #1b1c1a59;
+    --uk-border-default: #1b1c1a8c;
+    --uk-border-strong: #1b1c1a;
+    --uk-field-border: #1b1c1a8c;
+    --uk-field-border-hover: #1b1c1a;
+    --uk-line-focus: 3px;
+  }
 }
 
 @media (forced-colors: active) {
@@ -330,5 +483,9 @@
     --uk-diff-del-sign: CanvasText;
     --uk-diff-hunk-text: CanvasText;
     --uk-kbd-border: CanvasText;
+    --uk-field-bg: Field;
+    --uk-field-border: FieldText;
+    --uk-field-border-hover: Highlight;
+    --uk-field-placeholder: GrayText;
   }
 }

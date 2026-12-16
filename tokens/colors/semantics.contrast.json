@@ -1,0 +1,46 @@
+{
+  "text": {
+    "secondary": {
+      "$type": "color",
+      "$value": "#1b1c1a"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#3d3c39"
+    },
+    "dim": {
+      "$type": "color",
+      "$value": "#55534f"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "#1b1c1a59"
+    },
+    "default": {
+      "$type": "color",
+      "$value": "#1b1c1a8c"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "#1b1c1a"
+    }
+  },
+  "field": {
+    "border": {
+      "$type": "color",
+      "$value": "#1b1c1a8c"
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "#1b1c1a"
+    }
+  },
+  "line": {
+    "focus": {
+      "$type": "dimension",
+      "$value": "3px"
+    }
+  }
+}

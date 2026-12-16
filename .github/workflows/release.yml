@@ -47,6 +47,8 @@ jobs:
           mkdir -p release
           cp build/css/tokens.css release/css.tokens.css
           cp build/css/tokens.json release/css.tokens.json
+          cp build/tailwind/preset.js release/tailwind.preset.js
+          cp build/tailwind/theme.css release/tailwind.theme.css
           cp dist/ui-kit.css dist/ui-kit.js dist/ui-kit.js.map dist/ui-kit.d.ts release/
 
       - name: Create release

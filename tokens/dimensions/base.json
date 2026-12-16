@@ -81,6 +81,34 @@
     "column": {
       "$type": "dimension",
       "$value": "728px"
+    },
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "24px"
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "28px"
+    },
+    "icon-sm": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "icon-lg": {
+      "$type": "dimension",
+      "$value": "20px"
     }
   },
   "radius": {

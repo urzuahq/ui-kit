@@ -4,7 +4,7 @@
   position: fixed;
   inset-inline: 0;
   bottom: calc(var(--uk-toast-offset, 0px) + var(--uk-space-16));
-  z-index: 1000;
+  z-index: var(--uk-z-toast);
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
