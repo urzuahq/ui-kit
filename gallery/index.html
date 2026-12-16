@@ -392,7 +392,10 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
             Glyph, word and an optional timer. Set <code>since</code> and the
             age ticks on one shared clock. Past <code>overdue-after</code>
             seconds, the age turns the needs colour: waiting time is the
-            escalating signal, not more motion.
+            escalating signal, not more motion. For freeform words outside the
+            14 states (queued, medium, waiting), use
+            <code>state="tag"</code> with a <code>label</code>: a neutral word
+            with no glyph and no tone.
           </p>
           <template class="g-demo">
             <div class="g-stack">
@@ -403,7 +406,7 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
               ></uk-state-label>
             </div>
           </template>
-          <h3>Overrides and overdue</h3>
+          <h3>Overrides, overdue and neutral tags</h3>
           <template class="g-demo">
             <div class="g-stack">
               <uk-state-label
@@ -415,6 +418,15 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                 since="-2460"
                 overdue-after="1800"
               ></uk-state-label>
+              <uk-state-label state="tag" label="queued"></uk-state-label>
+              <uk-state-label
+                state="tag"
+                label="waiting"
+                since="-300"
+              ></uk-state-label>
+              <span class="uk-state" data-tone="tag">
+                <span class="uk-state__label">medium</span>
+              </span>
               <span class="uk-state" data-tone="needs" data-overdue>
                 <span
                   class="uk-glyph"
@@ -498,7 +510,11 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
           <h2>Toast</h2>
           <p>
             Bottom centre, elevation 2, a polite live region. Errors use an
-            alert role. The timer pauses while you hover or focus it.
+            alert role. The timer pauses while you hover or focus it. A
+            <code>link</code> option adds an anchor. When it leaves, the toast
+            calls <code>onDismiss(reason)</code> and fires
+            <code>uk-toast-dismiss</code> with the reason: timeout, close,
+            action, link or api.
           </p>
           <template class="g-demo" data-plain>
             <div class="g-row">
@@ -523,6 +539,13 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
               >
                 Show plain toast
               </button>
+              <button
+                class="uk-btn"
+                type="button"
+                data-toast='{"title":"Opened","message":"PR #482 is ready for review","tone":"done","link":{"label":"View PR","href":"#pr-panel"}}'
+              >
+                Show toast with a link
+              </button>
             </div>
           </template>
           <h3>Static, in both themes</h3>
@@ -545,6 +568,19 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                   build-1
                 </div>
               </div>
+              <div class="uk-toast" data-tone="done" role="status">
+                <div class="uk-toast__message">
+                  <span class="uk-toast__tone">Opened</span> · PR #482 is ready
+                  for review
+                </div>
+                <div class="uk-toast__actions">
+                  <a
+                    class="uk-btn uk-btn--quiet uk-toast__link"
+                    href="#pr-panel"
+                    >View PR</a
+                  >
+                </div>
+              </div>
             </div>
           </template>
         </section>
@@ -558,6 +594,8 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
           <p>
             Native radios inside labels, so arrow keys and forms work without
             JS. <code>&lt;uk-segmented&gt;</code> adds a thumb that glides.
+            Pre-select with <code>checked</code> on a radio or
+            <code>value="needs"</code> on the element.
           </p>
           <template class="g-demo">
             <div class="g-stack">
@@ -603,6 +641,26 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
                   />Comfortable</label
                 >
               </div>
+              <uk-segmented aria-label="Filter, set by value" value="needs">
+                <label
+                  ><input
+                    type="radio"
+                    name="segv-{{uid}}"
+                    value="all"
+                  />All</label
+                >
+                <label
+                  ><input type="radio" name="segv-{{uid}}" value="needs" />Needs
+                  you</label
+                >
+                <label
+                  ><input
+                    type="radio"
+                    name="segv-{{uid}}"
+                    value="working"
+                  />Working</label
+                >
+              </uk-segmented>
             </div>
           </template>
         </section>

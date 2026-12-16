@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.10.0
+
+- `<uk-state-label state="tag" label="queued">` (or `.uk-state[data-tone="tag"]`
+  in server HTML) shows a freeform word such as queued, medium or waiting as
+  a neutral tag: no glyph, no tone, still with an optional timer.
+- Toasts take a `link` option (`{ label, href, target }`), rendered as an
+  anchor. A new tab gets `rel="noopener"`.
+- Toasts report when they leave: an `onDismiss(reason)` option and a
+  bubbling `uk-toast-dismiss` event, each with the reason (`timeout`,
+  `close`, `action`, `link` or `api`). `dismiss()` takes an optional reason.
+- `<uk-segmented value="needs">` pre-selects a radio from an attribute, and
+  follows later changes to it.
+- Forms (v1.6.0) and the disclosure (v1.7.0) already cover styled,
+  accessible inputs, selects, textareas and `<details>`.
+
 ## v1.9.0
 
 Tooling:

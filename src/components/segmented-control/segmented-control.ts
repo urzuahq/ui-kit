@@ -3,8 +3,11 @@ import { define, el } from '../../core/dom';
 /**
  * `<uk-segmented class="uk-segmented">` around labelled radios.
  * Adds the gliding thumb; selection, keyboard and form value stay native.
+ * `value="needs"` picks a radio declaratively, as `checked` on the radio does.
  */
 export class SegmentedControl extends HTMLElement {
+  static observedAttributes = ['value'];
+
   private thumb = el('span', {
     class: 'uk-segmented__thumb',
     'aria-hidden': 'true',
@@ -21,7 +24,14 @@ export class SegmentedControl extends HTMLElement {
       this.resize = new ResizeObserver(this.place);
       this.resize.observe(this);
     }
+    const initial = this.getAttribute('value');
+    if (initial !== null) this.value = initial;
     this.place();
+  }
+
+  attributeChangedCallback(): void {
+    const next = this.getAttribute('value');
+    if (next !== null && this.isConnected) this.value = next;
   }
 
   disconnectedCallback(): void {

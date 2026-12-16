@@ -52,4 +52,19 @@ describe('<uk-state-label>', () => {
       'Sleeping until 14:00'
     );
   });
+
+  it('shows a freeform word as a neutral tag', () => {
+    const label = mount(
+      '<uk-state-label state="tag" label="queued"></uk-state-label>'
+    );
+    expect(label.textContent).toBe('queued');
+    expect(label.dataset.tone).toBe('tag');
+    expect((label.querySelector('uk-status-glyph') as HTMLElement).hidden).toBe(
+      true
+    );
+    label.setAttribute('state', 'working');
+    expect((label.querySelector('uk-status-glyph') as HTMLElement).hidden).toBe(
+      false
+    );
+  });
 });

@@ -7,6 +7,7 @@ import { stateInfo } from '../../states';
 /**
  * `<uk-state-label state="needs-answer" since="-720" overdue-after="600">`
  * Renders "◔ Needs answer · 12m". `label` overrides the word, e.g. "Sleeping until 14:00".
+ * `state="tag" label="queued"` is the neutral form for freeform words: no glyph, no tone.
  */
 export class StateLabel extends HTMLElement {
   static observedAttributes = ['state', 'label', 'since', 'overdue-after'];
@@ -39,6 +40,15 @@ export class StateLabel extends HTMLElement {
   }
 
   private render(): void {
+    if (this.getAttribute('state') === 'tag') {
+      this.dataset.state = 'tag';
+      this.dataset.tone = 'tag';
+      this.glyph.hidden = true;
+      this.word.textContent = this.getAttribute('label') ?? '';
+      this.renderTimer(Date.now());
+      return;
+    }
+    this.glyph.hidden = false;
     const info = stateInfo(this.getAttribute('state'));
     this.dataset.state = info.id;
     this.dataset.tone = info.tone;

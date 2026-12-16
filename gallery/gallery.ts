@@ -283,6 +283,9 @@ function mountControls(): void {
             onSelect: () => toast({ message: 'Undone', duration: 1500 }),
           }
         : undefined,
+      onDismiss: reason => {
+        button.dataset.lastDismiss = reason;
+      },
     });
   });
   for (const el of document.querySelectorAll('[data-version]')) {

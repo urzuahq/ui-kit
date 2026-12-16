@@ -7,19 +7,36 @@ export interface ToastAction {
   onSelect: () => void;
 }
 
+export interface ToastLink {
+  label: string;
+  href: string;
+  /** For example "_blank"; a new tab also gets rel="noopener". */
+  target?: string;
+}
+
+export type ToastDismissReason =
+  'timeout' | 'close' | 'action' | 'link' | 'api';
+
+export interface ToastDismissDetail {
+  reason: ToastDismissReason;
+}
+
 export interface ToastOptions {
   message: string;
   /** A leading word that names the outcome, e.g. "Sent", "Failed". */
   title?: string;
   tone?: 'info' | 'done' | 'error' | 'needs';
   action?: ToastAction;
+  link?: ToastLink;
+  /** Called once when the toast leaves; the toast also fires `uk-toast-dismiss`. */
+  onDismiss?: (reason: ToastDismissReason) => void;
   /** Milliseconds before it leaves; 0 keeps it until dismissed. */
   duration?: number;
 }
 
 export interface ToastHandle {
   element: HTMLElement;
-  dismiss: () => void;
+  dismiss: (reason?: ToastDismissReason) => void;
 }
 
 const LEAVE_MS = 120;
@@ -39,7 +56,15 @@ export class ToastRegion extends HTMLElement {
   }
 
   show(options: ToastOptions): ToastHandle {
-    const { message, title, tone = 'info', action, duration = 4000 } = options;
+    const {
+      message,
+      title,
+      tone = 'info',
+      action,
+      link,
+      onDismiss,
+      duration = 4000,
+    } = options;
     const toast = el('div', {
       class: 'uk-toast',
       'data-tone': tone,
@@ -57,11 +82,18 @@ export class ToastRegion extends HTMLElement {
     let startedAt = 0;
     let gone = false;
 
-    const dismiss = (): void => {
+    const dismiss = (reason: ToastDismissReason = 'api'): void => {
       if (gone) return;
       gone = true;
       if (timer) clearTimeout(timer);
       toast.dataset.leaving = '';
+      onDismiss?.(reason);
+      toast.dispatchEvent(
+        new CustomEvent<ToastDismissDetail>('uk-toast-dismiss', {
+          bubbles: true,
+          detail: { reason },
+        })
+      );
       setTimeout(() => toast.remove(), LEAVE_MS);
     };
 
@@ -77,9 +109,22 @@ export class ToastRegion extends HTMLElement {
       }
       button.addEventListener('click', () => {
         action.onSelect();
-        dismiss();
+        dismiss('action');
       });
       actions.append(button);
+    }
+    if (link) {
+      const anchor = el(
+        'a',
+        { class: 'uk-btn uk-btn--quiet uk-toast__link', href: link.href },
+        link.label
+      );
+      if (link.target) {
+        anchor.target = link.target;
+        if (link.target === '_blank') anchor.rel = 'noopener';
+      }
+      anchor.addEventListener('click', () => dismiss('link'));
+      actions.append(anchor);
     }
     const close = el(
       'button',
@@ -90,7 +135,7 @@ export class ToastRegion extends HTMLElement {
       },
       '✕'
     );
-    close.addEventListener('click', dismiss);
+    close.addEventListener('click', () => dismiss('close'));
     actions.append(close);
     toast.append(actions);
 
@@ -100,7 +145,7 @@ export class ToastRegion extends HTMLElement {
       toast.append(progress);
       const start = (): void => {
         startedAt = Date.now();
-        timer = setTimeout(dismiss, remaining);
+        timer = setTimeout(() => dismiss('timeout'), remaining);
         progress.style.animationPlayState = 'running';
       };
       const pause = (): void => {

@@ -35,4 +35,16 @@ describe('<uk-segmented>', () => {
     ).toBe(true);
     expect(seg.value).toBe('needs');
   });
+
+  it('takes its starting value from the value attribute', () => {
+    render(`
+      <uk-segmented aria-label="Filter" value="needs">
+        <label><input type="radio" name="g" value="all">All</label>
+        <label><input type="radio" name="g" value="needs">Needs you</label>
+      </uk-segmented>`);
+    const seg = document.querySelector('uk-segmented') as SegmentedControl;
+    expect(seg.value).toBe('needs');
+    seg.setAttribute('value', 'all');
+    expect(seg.value).toBe('all');
+  });
 });

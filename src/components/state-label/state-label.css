@@ -30,6 +30,9 @@
 :is(.uk-state, uk-state-label):is([data-tone='muted'], [data-tone='idle']) {
   --_text: var(--uk-text-muted);
 }
+:is(.uk-state, uk-state-label)[data-tone='tag'] {
+  --_text: var(--uk-text-secondary);
+}
 
 .uk-state__timer {
   color: var(--uk-text-muted);

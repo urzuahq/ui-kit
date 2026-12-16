@@ -152,7 +152,10 @@ export type { TabDetail } from './components/tabs/tabs';
 export { Tabs } from './components/tabs/tabs';
 export type {
   ToastAction,
+  ToastDismissDetail,
+  ToastDismissReason,
   ToastHandle,
+  ToastLink,
   ToastOptions,
 } from './components/toast/toast';
 export { toast, ToastRegion } from './components/toast/toast';
