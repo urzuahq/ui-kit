@@ -55,14 +55,14 @@ contrast:
 size:
 	$(NODE) && pnpm size
 
-a11y:
+a11y: site
 	$(NODE) && pnpm test:a11y
 
-visual:
+visual: site
 	$(NODE) && pnpm test:visual
 
 # Baselines must come from the same image CI runs in, or fonts differ.
-visual-update:
+visual-update: site
 	docker run --rm --ipc=host --user "$$(id -u):$$(id -g)" -e HOME=/tmp \
 		-v "$$PWD":/work -w /work \
 		mcr.microsoft.com/playwright:v$$(node -p "require('@playwright/test/package.json').version")-noble \
