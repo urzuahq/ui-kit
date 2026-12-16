@@ -1,0 +1,159 @@
+/*
+ * NotificationFeed: newest first, a 2.5px rail on unread items, mod+1–9 hints
+ * while the modifier is held, and the delivery state of your replies.
+ */
+
+uk-notification-feed {
+  display: block;
+}
+
+.uk-feed {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-feed__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+  padding: var(--uk-space-8) var(--uk-space-12);
+  border-bottom: 1px solid var(--uk-border-subtle);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-note {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--uk-space-4) var(--uk-space-10);
+  padding: var(--uk-space-10) var(--uk-space-12) var(--uk-space-10)
+    var(--uk-space-16);
+  border-bottom: 1px solid var(--uk-border-subtle);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+  cursor: pointer;
+}
+
+.uk-note:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-note:focus-visible {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: -2px;
+}
+
+.uk-note > .uk-glyph,
+.uk-note > uk-status-glyph {
+  margin-top: 3px;
+}
+
+.uk-note[data-unread]::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto 6px 4px;
+  width: 2.5px;
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-accent-fill);
+}
+
+.uk-note[data-unread] .uk-note__title {
+  color: var(--uk-text-primary);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-note__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-2);
+  min-width: 0;
+}
+
+.uk-note__title,
+.uk-note__text,
+.uk-note__reply {
+  margin: 0;
+}
+
+.uk-note__text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-note__reply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-note__side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--uk-space-4);
+}
+
+.uk-note__time {
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-note__hint {
+  visibility: hidden;
+}
+
+[data-hints] .uk-note__hint {
+  visibility: visible;
+}
+
+/* Delivery: Queued → Delivered → Read, always in words. */
+.uk-delivery {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-4);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-medium);
+}
+
+.uk-delivery::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+
+.uk-delivery[data-delivery='delivered']::before {
+  background: currentColor;
+}
+
+.uk-delivery[data-delivery='read'] {
+  color: var(--uk-status-done-text);
+}
+
+.uk-delivery[data-delivery='read']::before {
+  background: currentColor;
+  box-shadow: 0 0 0 2px var(--uk-status-done-tint);
+}
+
+.uk-delivery[data-delivery='failed'] {
+  color: var(--uk-status-error-text);
+}
+
+@media (forced-colors: active) {
+  .uk-note[data-unread]::before {
+    background: Highlight;
+  }
+}

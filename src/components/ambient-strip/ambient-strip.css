@@ -1,0 +1,136 @@
+/*
+ * AmbientStrip: an edge or toolbar strip of small state glyphs with a count
+ * of what needs you. When everything is working it merges into one bar.
+ * Hovering or focusing it opens a peek after a short delay.
+ */
+
+.uk-ambient {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  height: 24px;
+  padding: 0 var(--uk-space-8);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-ambient:focus-visible {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: 2px;
+}
+
+.uk-ambient__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-4);
+}
+
+.uk-ambient .uk-glyph,
+.uk-ambient uk-status-glyph {
+  --uk-glyph-size: 10px;
+}
+
+.uk-ambient[data-size='12'] .uk-glyph {
+  --uk-glyph-size: 12px;
+}
+
+.uk-ambient__count {
+  display: inline-flex;
+  align-items: center;
+  height: 16px;
+  padding: 0 var(--uk-space-4);
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-status-needs-tint);
+  color: var(--uk-status-needs-text);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-ambient__summary {
+  white-space: nowrap;
+}
+
+.uk-ambient__bar {
+  width: 48px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-status-working-tint);
+}
+
+.uk-ambient__bar::after {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--uk-status-working-fill);
+  animation: uk-ambient-work 1.6s var(--uk-ease-in-out) infinite alternate;
+}
+
+@keyframes uk-ambient-work {
+  to {
+    transform: translateX(150%);
+  }
+}
+
+.uk-ambient__peek {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 10;
+  min-width: 260px;
+  margin: 0;
+  padding: var(--uk-space-6);
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  list-style: none;
+}
+
+.uk-ambient__peek[hidden] {
+  display: none;
+}
+
+.uk-ambient__peek li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-12);
+  min-height: 28px;
+  padding: 0 var(--uk-space-6);
+  color: var(--uk-text-primary);
+}
+
+/* Vertical edge variant. */
+.uk-ambient--edge {
+  flex-direction: column;
+  width: 24px;
+  height: auto;
+  padding: var(--uk-space-8) 0;
+}
+
+.uk-ambient--edge .uk-ambient__dots {
+  flex-direction: column;
+}
+
+.uk-ambient--edge .uk-ambient__summary {
+  writing-mode: vertical-rl;
+}
+
+.uk-ambient--edge .uk-ambient__peek {
+  top: 0;
+  left: calc(100% + 6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .uk-ambient__bar::after {
+    width: 100%;
+    animation: none;
+  }
+}

@@ -1,8 +1,16 @@
 import '../src/index';
 
 import type { DecisionDetail } from '../src/components/approval-card/approval-card';
+import {
+  type AttentionBadge,
+  flash,
+} from '../src/components/attention/attention';
 import { auditRow } from '../src/components/audit-trail/audit-trail';
 import type { BatchDetail } from '../src/components/batch-approval/batch-approval';
+import type {
+  CommandDetail,
+  CommandPalette,
+} from '../src/components/command-palette/command-palette';
 import { renderKeymap } from '../src/components/shortcut-sheet/shortcut-sheet';
 import { toast, type ToastOptions } from '../src/components/toast/toast';
 import {
@@ -360,8 +368,56 @@ function mountAudit(): void {
   });
 }
 
+function mountAttention(): void {
+  const badge = document.querySelector<AttentionBadge>('#g-attn');
+  document.addEventListener('click', event => {
+    const target = event.target as Element;
+    const step = target.closest<HTMLElement>('[data-attn]');
+    if (step && badge) {
+      badge.count = Math.max(0, badge.count + Number(step.dataset.attn));
+    }
+    const again = target.closest('[data-flash]');
+    const ring = again?.closest('[data-attention]');
+    if (ring) flash(ring);
+  });
+  for (const ring of document.querySelectorAll('[data-attention="needs"]')) {
+    flash(ring);
+  }
+}
+
+function mountPalette(): void {
+  const palette = document.querySelector<CommandPalette>('#g-palette');
+  const list = document.querySelector('#g-palette-list');
+  if (!palette || !list) return;
+  for (const section of document.querySelectorAll<HTMLElement>(
+    '.g-section[id]'
+  )) {
+    const title = section.querySelector('h2')?.textContent ?? section.id;
+    const item = document.createElement('li');
+    item.className = 'uk-palette__item';
+    item.dataset.id = section.id;
+    item.dataset.keywords = section.dataset.phase ?? '';
+    item.innerHTML = `<span class="uk-palette__title"></span><span class="uk-palette__meta"></span>`;
+    (item.firstElementChild as HTMLElement).textContent = title;
+    (item.lastElementChild as HTMLElement).textContent =
+      section.dataset.phase ?? '';
+    list.append(item);
+  }
+  palette.refresh();
+  document.addEventListener('uk-command', event => {
+    const { id } = (event as CustomEvent<CommandDetail>).detail;
+    if (event.target === palette) {
+      location.hash = id;
+    } else {
+      toast({ message: `Command: ${id}` });
+    }
+  });
+}
+
 mountDemos();
 mountAudit();
+mountAttention();
+mountPalette();
 mountKeymaps();
 mountInbox();
 mountStateTable();

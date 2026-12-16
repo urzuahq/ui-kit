@@ -2208,6 +2208,386 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
             </ul>
           </template>
         </section>
+
+        <section class="g-section" id="attention-badge" data-phase="Attention">
+          <h2>AttentionBadge</h2>
+          <p>
+            "← 2 need you" with the jump shortcut, for a footer or toolbar. With
+            <code>tab-title</code> it also keeps "(2)" at the front of the tab
+            title. It flashes once when the count goes up, never when it goes
+            down, and says "All clear" at zero. Use the buttons to change the
+            count; watch this tab's title.
+          </p>
+          <template class="g-demo" data-plain>
+            <div class="g-row">
+              <uk-attention-badge
+                id="g-attn"
+                count="2"
+                tab-title
+              ></uk-attention-badge>
+              <button class="uk-btn" type="button" data-attn="1">
+                One more
+              </button>
+              <button class="uk-btn" type="button" data-attn="-1">
+                One fewer
+              </button>
+            </div>
+          </template>
+          <h3>Counts</h3>
+          <template class="g-demo">
+            <div class="g-row">
+              <uk-attention-badge count="1"></uk-attention-badge>
+              <uk-attention-badge count="12"></uk-attention-badge>
+              <uk-attention-badge
+                count="3"
+                label="waiting"
+                combo="mod+1"
+              ></uk-attention-badge>
+              <uk-attention-badge count="0"></uk-attention-badge>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="attention-ring" data-phase="Attention">
+          <h2>AttentionRing</h2>
+          <p>
+            Put <code>data-attention</code> on the pane that is waiting: a 2px
+            ring with a soft glow, accent by default or amber with
+            <code>data-attention="needs"</code>. <code>flash(el)</code> plays a
+            single 0.6s flash when something arrives, and nothing under reduced
+            motion. The ring never replaces the state label inside the pane.
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <div class="uk-card g-pane-demo" data-attention>
+                <span class="uk-state" data-tone="working"
+                  ><span
+                    class="uk-glyph"
+                    data-state="working"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="uk-state__label">Working</span></span
+                >
+                <p>search-indexer · focused pane</p>
+              </div>
+              <div class="uk-card g-pane-demo" data-attention="needs">
+                <span class="uk-state" data-tone="needs"
+                  ><span
+                    class="uk-glyph"
+                    data-state="needs-answer"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="uk-state__label">Needs answer</span></span
+                >
+                <p>docs-site · waiting on you</p>
+                <button class="uk-btn" type="button" data-flash>
+                  Flash again
+                </button>
+              </div>
+              <div class="uk-card g-pane-demo">
+                <span class="uk-state" data-tone="done"
+                  ><span
+                    class="uk-glyph"
+                    data-state="done"
+                    aria-hidden="true"
+                  ></span
+                  ><span class="uk-state__label">Done</span></span
+                >
+                <p>api · no ring</p>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="command-palette" data-phase="Attention">
+          <h2>CommandPalette</h2>
+          <p>
+            640px wide with a 14px radius. It is also a filter:
+            <code>s:needs</code> for state (an id, section or tone),
+            <code>a:</code> for agent, <code>m:</code> for machine and
+            <code>#412</code> for a PR. Each filter shows as a chip with the
+            match count. The pointer hovers with a 4% fill; the keyboard
+            selection is the 12% accent.
+            <kbd class="uk-kbd" data-combo="mod+k"></kbd> opens the real one on
+            this page, and <kbd class="uk-kbd" data-combo="mod+/"></kbd> inside
+            it opens the shortcut sheet.
+          </p>
+          <template class="g-demo">
+            <uk-command-palette>
+              <dialog class="uk-palette uk-palette--inline" open>
+                <input
+                  class="uk-palette__input"
+                  placeholder="Search sessions and commands, or filter with s: a: m: #"
+                  aria-label="Search"
+                  value="s:needs"
+                />
+                <ul class="uk-palette__list">
+                  <li class="uk-palette__heading" data-group="sessions">
+                    Sessions
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="s1"
+                    data-group="sessions"
+                    data-state="needs-approval"
+                    data-agent="billing-worker"
+                    data-machine="devbox2"
+                    data-pr="412"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="needs-approval"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title"
+                      >billing-worker · Run a migration on staging</span
+                    ><span class="uk-palette__meta"
+                      >Needs approval · devbox2 · #412</span
+                    >
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="s2"
+                    data-group="sessions"
+                    data-state="needs-answer"
+                    data-agent="docs-site"
+                    data-machine="laptop"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="needs-answer"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title"
+                      >docs-site · Fix the links or remove the pages?</span
+                    ><span class="uk-palette__meta">Needs answer · laptop</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="s3"
+                    data-group="sessions"
+                    data-state="working"
+                    data-agent="search-indexer"
+                    data-machine="devbox2"
+                    data-pr="415"
+                  >
+                    <span
+                      class="uk-glyph"
+                      data-state="working"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-palette__title"
+                      >search-indexer · Rebuild in 5 batches</span
+                    ><span class="uk-palette__meta"
+                      >Working · devbox2 · #415</span
+                    >
+                  </li>
+                  <li class="uk-palette__heading" data-group="commands">
+                    Commands
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="theme"
+                    data-group="commands"
+                    data-keywords="dark light appearance"
+                  >
+                    <span class="uk-palette__title">Switch theme</span>
+                  </li>
+                  <li
+                    class="uk-palette__item"
+                    data-id="shortcuts"
+                    data-group="commands"
+                    data-keywords="keys help"
+                  >
+                    <span class="uk-palette__title">Keyboard shortcuts</span
+                    ><kbd class="uk-kbd" data-combo="mod+/"></kbd>
+                  </li>
+                </ul>
+                <p class="uk-palette__empty" hidden>No matches</p>
+                <footer class="uk-palette__foot">
+                  <span
+                    ><kbd class="uk-kbd">↑</kbd
+                    ><kbd class="uk-kbd">↓</kbd> move</span
+                  >
+                  <span><kbd class="uk-kbd">↵</kbd> open</span>
+                  <span
+                    ><code>s:</code> state <code>a:</code> agent
+                    <code>m:</code> machine <code>#</code> PR</span
+                  >
+                </footer>
+              </dialog>
+            </uk-command-palette>
+          </template>
+        </section>
+
+        <section
+          class="g-section"
+          id="notification-feed"
+          data-phase="Attention"
+        >
+          <h2>NotificationFeed</h2>
+          <p>
+            Newest first. Unread items have a 2.5px rail and a bold title. Hold
+            the modifier (⌘ or Ctrl) to see the
+            <kbd class="uk-kbd" data-combo="mod+1"></kbd>–9 hints, which open an
+            item when focus is in the feed. Your replies show their delivery in
+            words: Queued, Delivered, Read, or Not sent.
+          </p>
+          <template class="g-demo">
+            <uk-notification-feed class="uk-card g-feed">
+              <div class="uk-feed__head">
+                <span><span data-unread-count></span> unread</span>
+                <button
+                  class="uk-btn uk-btn--quiet"
+                  type="button"
+                  data-mark-all
+                >
+                  Mark all read
+                </button>
+              </div>
+              <ol class="uk-feed">
+                <li class="uk-note" data-id="n1" data-unread>
+                  <span
+                    class="uk-glyph"
+                    data-state="needs-approval"
+                    aria-hidden="true"
+                  ></span>
+                  <div class="uk-note__body">
+                    <p class="uk-note__title">billing-worker needs approval</p>
+                    <p class="uk-note__text">
+                      Run pnpm db:migrate --env staging
+                    </p>
+                  </div>
+                  <div class="uk-note__side">
+                    <time class="uk-note__time">1m</time
+                    ><kbd class="uk-kbd uk-note__hint"></kbd>
+                  </div>
+                </li>
+                <li class="uk-note" data-id="n2" data-unread>
+                  <span
+                    class="uk-glyph"
+                    data-state="needs-answer"
+                    aria-hidden="true"
+                  ></span>
+                  <div class="uk-note__body">
+                    <p class="uk-note__title">docs-site asked a question</p>
+                    <p class="uk-note__text">
+                      Fix the 3 broken links, or remove the pages?
+                    </p>
+                    <p class="uk-note__reply">
+                      You: "Fix them"
+                      <span class="uk-delivery" data-delivery="queued"></span>
+                    </p>
+                  </div>
+                  <div class="uk-note__side">
+                    <time class="uk-note__time">4m</time
+                    ><kbd class="uk-kbd uk-note__hint"></kbd>
+                  </div>
+                </li>
+                <li class="uk-note" data-id="n3">
+                  <span
+                    class="uk-glyph"
+                    data-state="ready"
+                    aria-hidden="true"
+                  ></span>
+                  <div class="uk-note__body">
+                    <p class="uk-note__title">
+                      search-indexer is ready for review
+                    </p>
+                    <p class="uk-note__reply">
+                      You: "Ship it after CI"
+                      <span
+                        class="uk-delivery"
+                        data-delivery="delivered"
+                      ></span>
+                    </p>
+                  </div>
+                  <div class="uk-note__side">
+                    <time class="uk-note__time">12m</time
+                    ><kbd class="uk-kbd uk-note__hint"></kbd>
+                  </div>
+                </li>
+                <li class="uk-note" data-id="n4">
+                  <span
+                    class="uk-glyph"
+                    data-state="failed"
+                    aria-hidden="true"
+                  ></span>
+                  <div class="uk-note__body">
+                    <p class="uk-note__title">api failed: tests</p>
+                    <p class="uk-note__reply">
+                      You: "Retry with --runInBand"
+                      <span class="uk-delivery" data-delivery="read"></span>
+                    </p>
+                  </div>
+                  <div class="uk-note__side">
+                    <time class="uk-note__time">31m</time
+                    ><kbd class="uk-kbd uk-note__hint"></kbd>
+                  </div>
+                </li>
+                <li class="uk-note" data-id="n5">
+                  <span
+                    class="uk-glyph"
+                    data-state="offline"
+                    aria-hidden="true"
+                  ></span>
+                  <div class="uk-note__body">
+                    <p class="uk-note__title">laptop went offline</p>
+                    <p class="uk-note__reply">
+                      You: "Pause the sync"
+                      <span class="uk-delivery" data-delivery="failed"></span>
+                    </p>
+                  </div>
+                  <div class="uk-note__side">
+                    <time class="uk-note__time">1h</time
+                    ><kbd class="uk-kbd uk-note__hint"></kbd>
+                  </div>
+                </li>
+              </ol>
+            </uk-notification-feed>
+          </template>
+        </section>
+
+        <section class="g-section" id="ambient-strip" data-phase="Attention">
+          <h2>AmbientStrip</h2>
+          <p>
+            A small strip for an edge or toolbar: one glyph per session, loudest
+            first, a count of what needs you, and the same in words. When
+            everything is working it becomes one bar. Hover or focus it and a
+            peek opens after 400ms; Esc closes it.
+          </p>
+          <template class="g-demo">
+            <div class="g-row g-row--top">
+              <uk-ambient-strip
+                sessions='[{"id":"a","title":"billing-worker","state":"needs-approval"},{"id":"b","title":"docs-site","state":"needs-answer"},{"id":"c","title":"search-indexer","state":"working"},{"id":"d","title":"api","state":"ready"},{"id":"e","title":"web","state":"working"},{"id":"f","title":"infra","state":"failed"}]'
+              ></uk-ambient-strip>
+              <uk-ambient-strip
+                sessions='[{"id":"a","title":"billing-worker","state":"working"},{"id":"b","title":"docs-site","state":"working"},{"id":"c","title":"search-indexer","state":"starting"},{"id":"d","title":"api","state":"working"}]'
+              ></uk-ambient-strip>
+              <uk-ambient-strip
+                compact
+                sessions='[{"id":"a","title":"billing-worker","state":"needs-approval"},{"id":"c","title":"search-indexer","state":"working"},{"id":"d","title":"api","state":"done"}]'
+              ></uk-ambient-strip>
+              <uk-ambient-strip
+                edge
+                compact
+                sessions='[{"id":"a","title":"billing-worker","state":"needs-answer"},{"id":"c","title":"search-indexer","state":"working"},{"id":"d","title":"api","state":"merged"},{"id":"e","title":"web","state":"idle"}]'
+              ></uk-ambient-strip>
+            </div>
+          </template>
+        </section>
+
+        <uk-command-palette global id="g-palette">
+          <dialog class="uk-palette" aria-label="Command palette">
+            <input
+              class="uk-palette__input"
+              placeholder="Jump to a section, or filter with s: a: m: #"
+              aria-label="Search"
+            />
+            <ul class="uk-palette__list" id="g-palette-list"></ul>
+            <p class="uk-palette__empty" hidden>No matches</p>
+          </dialog>
+        </uk-command-palette>
       </main>
     </div>
   </body>

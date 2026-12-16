@@ -21,3 +21,7 @@
 @import './components/usage-meter/usage-meter.css';
 @import './components/batch-approval/batch-approval.css';
 @import './components/audit-trail/audit-trail.css';
+@import './components/attention/attention.css';
+@import './components/command-palette/command-palette.css';
+@import './components/notification-feed/notification-feed.css';
+@import './components/ambient-strip/ambient-strip.css';

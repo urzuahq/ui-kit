@@ -1,0 +1,156 @@
+/*
+ * CommandPalette: 640px, radius 14. The pointer hovers with a 4% fill; the
+ * keyboard selection is the 12% accent, so the two never look the same.
+ */
+
+.uk-palette {
+  width: min(var(--uk-size-palette), calc(100% - 32px));
+  max-height: min(520px, calc(100% - 96px));
+  margin-top: 12vh;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-lg);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+}
+
+.uk-palette[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.uk-palette::backdrop {
+  background: var(--uk-bg-scrim);
+}
+
+/* Inline variant for docs and embedded use. */
+.uk-palette--inline {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  max-height: none;
+  margin: 0;
+}
+
+.uk-palette__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--uk-space-16);
+  border: 0;
+  border-bottom: 1px solid var(--uk-border-subtle);
+  background: transparent;
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-size: var(--uk-text-15);
+}
+
+.uk-palette__input::placeholder {
+  color: var(--uk-text-muted);
+}
+
+.uk-palette__input:focus {
+  outline: none;
+}
+
+.uk-palette__filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-6);
+  padding: var(--uk-space-8) var(--uk-space-16) 0;
+}
+
+.uk-palette__filters:empty {
+  display: none;
+}
+
+.uk-palette__count {
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-palette__list {
+  flex: 1;
+  margin: 0;
+  padding: var(--uk-space-6);
+  overflow: auto;
+  list-style: none;
+}
+
+.uk-palette__heading {
+  padding: var(--uk-space-8) var(--uk-space-10) var(--uk-space-4);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-palette__item {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-10);
+  min-height: 36px;
+  padding: 0 var(--uk-space-10);
+  border-radius: var(--uk-radius-sm);
+  font-size: var(--uk-text-13);
+  cursor: pointer;
+}
+
+.uk-palette__item[hidden],
+.uk-palette__heading[hidden],
+.uk-palette__empty[hidden] {
+  display: none;
+}
+
+.uk-palette__item:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-palette__item[aria-selected='true'] {
+  background: var(--uk-accent-tint);
+}
+
+.uk-palette__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-palette__meta {
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+  white-space: nowrap;
+}
+
+.uk-palette__empty {
+  margin: 0;
+  padding: var(--uk-space-16);
+  color: var(--uk-text-muted);
+  text-align: center;
+}
+
+.uk-palette__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uk-space-12);
+  padding: var(--uk-space-8) var(--uk-space-16);
+  border-top: 1px solid var(--uk-border-subtle);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-palette__foot code {
+  color: var(--uk-text-secondary);
+  font-family: var(--uk-font-mono);
+}
+
+@media (forced-colors: active) {
+  .uk-palette__item[aria-selected='true'] {
+    outline: 2px solid Highlight;
+  }
+}

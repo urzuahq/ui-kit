@@ -1,5 +1,29 @@
 # Changelog
 
+## v1.3.0
+
+Attention:
+
+- AttentionBadge: "← 2 need you" with the jump shortcut, or "All clear".
+  With `tab-title` it keeps "(N)" at the front of the tab title. It flashes
+  once when the count rises and fires `uk-latest-needs` on click.
+  `titleWithCount()` is exported for servers and other surfaces.
+- AttentionRing: `data-attention` (or `="needs"`) puts a 2px ring with a
+  soft glow on a waiting pane. `flash(el)` plays one 0.6s flash, and
+  nothing under reduced motion.
+- CommandPalette: 640px with a 14px radius. Hover is a 4% fill and the
+  keyboard selection is the 12% accent. It also filters, with `s:` for
+  state (id, section or tone), `a:` for agent, `m:` for machine and `#` for
+  PR, showing chips and a match count. mod+K and `uk-palette` open it,
+  mod+/ jumps to the shortcut sheet, and Enter fires `uk-command`.
+  `parseQuery` and `matchesQuery` are exported.
+- NotificationFeed: a 2.5px rail on unread items, mod+1–9 hints while the
+  modifier is held, mark all read, and `uk-unread` counts. Replies show
+  their delivery in words: Queued, Delivered, Read or Not sent.
+- AmbientStrip: state glyphs loudest first, a needs count and a summary in
+  words. It merges into one bar when every session is working, peeks after
+  400ms, and has an edge variant.
+
 ## v1.2.0
 
 Where we lead:

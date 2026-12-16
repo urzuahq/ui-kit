@@ -394,3 +394,27 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.g-row--top {
+  align-items: flex-start;
+}
+
+.g-pane-demo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 200px;
+  padding: 12px;
+}
+
+.g-pane-demo p {
+  margin: 0;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+}
+
+.g-feed {
+  max-width: 520px;
+  padding: 0;
+  overflow: hidden;
+}

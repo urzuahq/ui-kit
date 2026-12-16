@@ -1,8 +1,19 @@
+export type { AmbientSession } from './components/ambient-strip/ambient-strip';
+export {
+  allWorking,
+  AmbientStrip,
+  ambientSummary,
+} from './components/ambient-strip/ambient-strip';
 export type {
   Decision,
   DecisionDetail,
 } from './components/approval-card/approval-card';
 export { ApprovalCard } from './components/approval-card/approval-card';
+export {
+  AttentionBadge,
+  flash,
+  titleWithCount,
+} from './components/attention/attention';
 export type {
   AuditDecision,
   AuditEntry,
@@ -14,6 +25,18 @@ export {
 } from './components/audit-trail/audit-trail';
 export type { BatchDetail } from './components/batch-approval/batch-approval';
 export { BatchApproval } from './components/batch-approval/batch-approval';
+export type { CommandDetail } from './components/command-palette/command-palette';
+export { CommandPalette } from './components/command-palette/command-palette';
+export type {
+  FilterKey,
+  PaletteItemData,
+  PaletteQuery,
+} from './components/command-palette/query';
+export {
+  hasFilters,
+  matchesQuery,
+  parseQuery,
+} from './components/command-palette/query';
 export { CountHeader } from './components/count-header/count-header';
 export type {
   DiffComment,
@@ -31,6 +54,14 @@ export {
   splitRows,
 } from './components/diff-view/parse';
 export { HoldButton } from './components/hold-button/hold-button';
+export type {
+  Delivery,
+  NoteDetail,
+} from './components/notification-feed/notification-feed';
+export {
+  DELIVERY_LABEL,
+  NotificationFeed,
+} from './components/notification-feed/notification-feed';
 export type { PolicyRule } from './components/policy/pattern';
 export {
   commandPattern,
