@@ -5,7 +5,7 @@
  */
 export function syncIndeterminate(root: ParentNode = document): void {
   for (const input of root.querySelectorAll<HTMLInputElement>(
-    '.uk-check__input[data-indeterminate]'
+    '.uk-checkbox__input[data-indeterminate]'
   )) {
     input.indeterminate = true;
   }

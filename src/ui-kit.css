@@ -35,3 +35,11 @@
 @import './components/slider/slider.css';
 @import './components/search/search.css';
 @import './components/combobox/combobox.css';
+@import './components/tooltip/tooltip.css';
+@import './components/popover/popover.css';
+@import './components/menu/menu.css';
+@import './components/dialog/dialog.css';
+@import './components/tabs/tabs.css';
+@import './components/feedback/feedback.css';
+@import './components/table/table.css';
+@import './components/nav/nav.css';

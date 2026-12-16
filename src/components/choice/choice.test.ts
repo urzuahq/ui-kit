@@ -10,7 +10,7 @@ afterEach(() => {
 describe('indeterminate helpers', () => {
   it('mirrors data-indeterminate onto the property', () => {
     const root = render(
-      `<div><input type="checkbox" class="uk-check__input" data-indeterminate /><input type="checkbox" class="uk-check__input" /></div>`
+      `<div><input type="checkbox" class="uk-checkbox__input" data-indeterminate /><input type="checkbox" class="uk-checkbox__input" /></div>`
     );
     syncIndeterminate(root);
     const [a, b] = root.querySelectorAll('input');
@@ -19,7 +19,7 @@ describe('indeterminate helpers', () => {
   });
 
   it('sets and clears both together', () => {
-    const root = render(`<input type="checkbox" class="uk-check__input" />`);
+    const root = render(`<input type="checkbox" class="uk-checkbox__input" />`);
     const input = root as HTMLInputElement;
     setIndeterminate(input, true);
     expect(input.indeterminate).toBe(true);

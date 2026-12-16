@@ -1,6 +1,6 @@
 {
   "name": "@urzuahq/ui-kit",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "description": "Framework-free UI kit for agent inboxes and status pages: Clafoutis design tokens, CSS components and dependency-free custom elements.",
   "license": "UNLICENSED",
@@ -40,7 +40,7 @@
     "clean": "rm -rf dist _site"
   },
   "devDependencies": {
-    "@clafoutis/cli": "^1.4.0",
+    "@clafoutis/cli": "1.4.2",
     "@eslint/js": "^9.39.5",
     "@types/node": "^22.20.8",
     "esbuild": "^0.28.2",

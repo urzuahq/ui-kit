@@ -1,0 +1,46 @@
+/* Popover: a floating panel anchored to its trigger. */
+
+.uk-popover {
+  position: fixed;
+  z-index: var(--uk-z-popover);
+  inset: auto;
+  min-width: 200px;
+  max-width: min(360px, calc(100vw - 16px));
+  margin: 0;
+  padding: var(--uk-space-12);
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+  overflow: auto;
+}
+
+.uk-popover[hidden] {
+  display: none;
+}
+
+.uk-popover__title {
+  margin: 0 0 var(--uk-space-4);
+  font-size: var(--uk-text-13);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-popover__text {
+  margin: 0;
+  color: var(--uk-text-secondary);
+}
+
+.uk-popover__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--uk-space-8);
+  margin-top: var(--uk-space-12);
+}
+
+@media (forced-colors: active) {
+  .uk-popover {
+    border-color: CanvasText;
+  }
+}

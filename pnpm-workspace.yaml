@@ -1,2 +1,5 @@
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - '@clafoutis/cli@1.4.2'
+  - '@clafoutis/generators@1.2.1'

@@ -1,0 +1,96 @@
+/* Dialog: a modal around the native dialog element. No motion: it opens on a keystroke. */
+
+.uk-dialog {
+  --uk-dialog-width: 480px;
+  width: min(var(--uk-dialog-width), calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-lg);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+}
+
+.uk-dialog--sm {
+  --uk-dialog-width: 360px;
+}
+
+.uk-dialog--lg {
+  --uk-dialog-width: 720px;
+}
+
+.uk-dialog::backdrop {
+  background: var(--uk-bg-scrim);
+}
+
+.uk-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-12);
+  padding: var(--uk-space-12) var(--uk-space-16);
+  border-bottom: 1px solid var(--uk-border-subtle);
+}
+
+.uk-dialog__title {
+  margin: 0;
+  font-size: var(--uk-text-15);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-dialog__body {
+  display: grid;
+  gap: var(--uk-space-12);
+  padding: var(--uk-space-16);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+  line-height: var(--uk-leading-prose);
+}
+
+.uk-dialog__body p {
+  margin: 0;
+}
+
+.uk-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--uk-space-8);
+  padding: var(--uk-space-12) var(--uk-space-16);
+  border-top: 1px solid var(--uk-border-subtle);
+}
+
+.uk-dialog__confirm-label {
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-dialog__confirm-input {
+  min-height: var(--uk-size-control);
+  padding: 0 var(--uk-space-10);
+  border: 1px solid var(--uk-field-border);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-field-bg);
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-family: var(--uk-font-mono);
+}
+
+.uk-dialog__confirm-input:hover {
+  border-color: var(--uk-field-border-hover);
+}
+
+.uk-dialog--confirm {
+  border-color: var(--uk-status-error-fill);
+}
+
+.uk-dialog--confirm .uk-dialog__title {
+  color: var(--uk-status-error-text);
+}
+
+@media (forced-colors: active) {
+  .uk-dialog {
+    border-color: CanvasText;
+  }
+}

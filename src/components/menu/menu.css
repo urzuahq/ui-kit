@@ -1,0 +1,112 @@
+/* Menu: a menu button and its list of actions. Closed until JS opens it. */
+
+.uk-menu {
+  position: fixed;
+  z-index: var(--uk-z-dropdown);
+  min-width: 200px;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: min(420px, calc(100vh - 16px));
+  margin: 0;
+  padding: var(--uk-space-4);
+  overflow: auto;
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-menu[hidden] {
+  display: none;
+}
+
+.uk-menu__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  width: 100%;
+  min-height: var(--uk-size-control);
+  padding: 0 var(--uk-space-10) 0 28px;
+  border: 0;
+  border-radius: var(--uk-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.uk-menu__item:hover,
+.uk-menu__item:focus-visible {
+  background: var(--uk-bg-hover);
+}
+
+.uk-menu__item:focus-visible {
+  outline: var(--uk-line-focus) solid var(--uk-focus-ring);
+  outline-offset: -2px;
+}
+
+.uk-menu__item[aria-disabled='true'] {
+  opacity: var(--uk-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.uk-menu__item[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+.uk-menu__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.uk-menu__mark {
+  position: absolute;
+  inset-inline-start: var(--uk-space-8);
+  visibility: hidden;
+}
+
+.uk-menu__item[aria-checked='true'] > .uk-menu__mark {
+  visibility: visible;
+}
+
+.uk-menu__kbd {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.uk-menu__item--danger {
+  color: var(--uk-status-error-text);
+}
+
+.uk-menu__label {
+  padding: var(--uk-space-6) var(--uk-space-10) var(--uk-space-2);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-menu__sep {
+  height: 0;
+  margin: var(--uk-space-4) calc(var(--uk-space-4) * -1);
+  border: 0;
+  border-top: var(--uk-line-hairline) solid var(--uk-border-subtle);
+}
+
+@media (forced-colors: active) {
+  .uk-menu {
+    border-color: CanvasText;
+  }
+
+  .uk-menu__item:focus-visible {
+    outline-color: Highlight;
+  }
+
+  .uk-menu__item[aria-checked='true'] {
+    font-weight: var(--uk-weight-semibold);
+  }
+}

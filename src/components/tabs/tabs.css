@@ -1,0 +1,103 @@
+/* Tabs: the selected tab is marked by aria-selected, so server HTML needs no script. */
+
+.uk-tabset {
+  display: block;
+}
+
+.uk-tabset [role='tablist'] {
+  display: flex;
+  gap: var(--uk-space-4);
+  overflow-x: auto;
+}
+
+.uk-tabset [role='tab'] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  min-height: var(--uk-size-control);
+  padding: 0 var(--uk-space-12);
+  border: 0;
+  background: transparent;
+  color: var(--uk-text-secondary);
+  font: inherit;
+  font-size: var(--uk-text-13);
+  font-weight: var(--uk-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.uk-tabset [role='tab']:hover {
+  color: var(--uk-text-primary);
+}
+
+.uk-tabset [role='tab'][aria-selected='true'] {
+  color: var(--uk-text-primary);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-tabset [role='tab']:disabled {
+  opacity: var(--uk-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.uk-tabset [role='tab']:focus-visible {
+  outline: var(--uk-line-focus) solid var(--uk-focus-ring);
+  outline-offset: -2px;
+}
+
+.uk-tabset [role='tabpanel'] {
+  padding-top: var(--uk-space-12);
+}
+
+.uk-tabset [role='tabpanel'][hidden] {
+  display: none;
+}
+
+.uk-tabset__count {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 var(--uk-space-6);
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-bg-inset);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-11);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-tabset--underline [role='tablist'] {
+  border-bottom: 1px solid var(--uk-border-subtle);
+}
+
+.uk-tabset--underline [role='tab'] {
+  margin-bottom: -1px;
+  border-bottom: var(--uk-line-thick) solid transparent;
+}
+
+.uk-tabset--underline [role='tab'][aria-selected='true'] {
+  border-bottom-color: var(--uk-accent-base);
+}
+
+.uk-tabset--pill [role='tab'] {
+  border-radius: var(--uk-radius-full);
+}
+
+.uk-tabset--pill [role='tab']:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-tabset--pill [role='tab'][aria-selected='true'] {
+  background: var(--uk-bg-selected);
+  box-shadow: inset 0 0 0 1px var(--uk-border-default);
+}
+
+@media (forced-colors: active) {
+  .uk-tabset--underline [role='tab'][aria-selected='true'] {
+    border-bottom-color: Highlight;
+  }
+
+  .uk-tabset--pill [role='tab'][aria-selected='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

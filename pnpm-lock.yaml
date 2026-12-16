@@ -176,8 +176,8 @@ importers:
   .:
     devDependencies:
       '@clafoutis/cli':
-        specifier: ^1.4.0
-        version: 1.4.0
+        specifier: 1.4.2
+        version: 1.4.2
       '@eslint/js':
         specifier: ^9.39.5
         version: 9.39.5
@@ -249,13 +249,13 @@ packages:
     resolution: {integrity: sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==}
     engines: {node: '>= 20.12.0'}
 
-  '@clafoutis/cli@1.4.0':
-    resolution: {integrity: sha512-xfI4v2rGdKqzntKf4/D0VbxLtTXGJTO0KT90eRjXi5g1PUjHT1O/CTWKzwA9/sRYrta1NuM5XBubLFwlAH4p6Q==}
+  '@clafoutis/cli@1.4.2':
+    resolution: {integrity: sha512-myE0BvfdV2HTtmfjf1KCOvqgaEDJY6oqjyZogi+HGUI5W8B4eWpz8xxnVfDDSCOqP68H7ZjtksDY+QsZDizrrA==}
     engines: {node: '>=20.0.0'}
     hasBin: true
 
-  '@clafoutis/generators@1.2.0':
-    resolution: {integrity: sha512-486gdkE1iYakOGWUhn+aoOanZXMF/NniXi3HVobZNznehNnBb+pTrEyW9kktKbWRGGqarLqzXx5aWrn3ntpjVQ==}
+  '@clafoutis/generators@1.2.1':
+    resolution: {integrity: sha512-azhB7oEOcFFpl6aKatY1cP53n093EuEDXjRGNl9SQG9B9KKEx1dP8OEEzR0Xj6KDZvyl6oxXUqBlnba2e8/nlg==}
 
   '@clafoutis/shared@1.0.0':
     resolution: {integrity: sha512-wc+kJJI7/3hu+lvJxVgi9VQRkJGvPGeHa56Pqga2WfSR9G4w9OWhkNc45jIFSUBbZTLaljC5sRls9qpE+wyLCQ==}
@@ -2490,17 +2490,17 @@ snapshots:
       fast-wrap-ansi: 0.2.4
       sisteransi: 2.0.1
 
-  '@clafoutis/cli@1.4.0':
+  '@clafoutis/cli@1.4.2':
     dependencies:
       '@clack/prompts': 1.9.0
-      '@clafoutis/generators': 1.2.0
+      '@clafoutis/generators': 1.2.1
       '@clafoutis/shared': 1.0.0
       ajv: 8.20.0
       commander: 12.1.0
       style-dictionary: 5.8.0
       tsx: 4.23.16
 
-  '@clafoutis/generators@1.2.0':
+  '@clafoutis/generators@1.2.1':
     dependencies:
       '@clafoutis/shared': 1.0.0
       glob: 11.1.0

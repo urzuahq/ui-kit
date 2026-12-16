@@ -44,6 +44,8 @@ export {
   parseQuery,
 } from './components/command-palette/query';
 export { CountHeader } from './components/count-header/count-header';
+export type { DialogCloseDetail } from './components/dialog/dialog';
+export { UkDialog } from './components/dialog/dialog';
 export type {
   DiffComment,
   DiffSourceDetail,
@@ -59,6 +61,7 @@ export {
   parseUnifiedDiff,
   splitRows,
 } from './components/diff-view/parse';
+export { Banner } from './components/feedback/feedback';
 export { Field } from './components/field/field';
 export { HoldButton } from './components/hold-button/hold-button';
 export type { HubSession, HubSummary } from './components/hub-tile/hub-tile';
@@ -66,6 +69,8 @@ export { HubTile, summariseHub } from './components/hub-tile/hub-tile';
 export type { IconName } from './components/icon/names';
 export { ICON_NAMES } from './components/icon/names';
 export { UkTextarea } from './components/input/input';
+export type { MenuSelectDetail } from './components/menu/menu';
+export { Menu } from './components/menu/menu';
 export type {
   Delivery,
   NoteDetail,
@@ -81,6 +86,7 @@ export {
   matchesPattern,
   readPolicy,
 } from './components/policy/pattern';
+export { Popover } from './components/popover/popover';
 export type { PrRef, PrState } from './components/pr-badge/pr-badge';
 export {
   loudestPr,
@@ -118,12 +124,17 @@ export {
 export { UkSlider } from './components/slider/slider';
 export { StateLabel } from './components/state-label/state-label';
 export { StatusGlyph } from './components/status-glyph/status-glyph';
+export type { SelectionDetail } from './components/table/table';
+export { UkTable } from './components/table/table';
+export type { TabDetail } from './components/tabs/tabs';
+export { Tabs } from './components/tabs/tabs';
 export type {
   ToastAction,
   ToastHandle,
   ToastOptions,
 } from './components/toast/toast';
 export { toast, ToastRegion } from './components/toast/toast';
+export { Tooltip } from './components/tooltip/tooltip';
 export type { UndoHandle, UndoOptions } from './components/undo-bar/undo-bar';
 export { UndoBar } from './components/undo-bar/undo-bar';
 export type {

@@ -3451,66 +3451,70 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
                 <legend class="uk-choice-group__legend">
                   Allow these tools
                 </legend>
-                <label class="uk-check">
-                  <input class="uk-check__input" type="checkbox" checked />
-                  <span class="uk-check__text">
-                    <span class="uk-check__label">Read files</span>
-                    <span class="uk-check__desc"
+                <label class="uk-checkbox">
+                  <input class="uk-checkbox__input" type="checkbox" checked />
+                  <span class="uk-checkbox__text">
+                    <span class="uk-checkbox__label">Read files</span>
+                    <span class="uk-checkbox__desc"
                       >Always safe in the worktree.</span
                     >
                   </span>
                 </label>
-                <label class="uk-check">
-                  <input class="uk-check__input" type="checkbox" />
-                  <span class="uk-check__text">
-                    <span class="uk-check__label">Run shell commands</span>
-                    <span class="uk-check__desc"
+                <label class="uk-checkbox">
+                  <input class="uk-checkbox__input" type="checkbox" />
+                  <span class="uk-checkbox__text">
+                    <span class="uk-checkbox__label">Run shell commands</span>
+                    <span class="uk-checkbox__desc"
                       >Asks before anything outside the repo.</span
                     >
                   </span>
                 </label>
-                <label class="uk-check">
+                <label class="uk-checkbox">
                   <input
-                    class="uk-check__input"
+                    class="uk-checkbox__input"
                     type="checkbox"
                     data-indeterminate
                   />
-                  <span class="uk-check__text">
-                    <span class="uk-check__label">All network access</span>
-                    <span class="uk-check__desc"
+                  <span class="uk-checkbox__text">
+                    <span class="uk-checkbox__label">All network access</span>
+                    <span class="uk-checkbox__desc"
                       >Mixed: 2 of 4 hosts allowed.</span
                     >
                   </span>
                 </label>
-                <label class="uk-check">
-                  <input class="uk-check__input" type="checkbox" disabled />
-                  <span class="uk-check__text">
-                    <span class="uk-check__label">Push to main</span>
-                    <span class="uk-check__desc">Disabled by your policy.</span>
+                <label class="uk-checkbox">
+                  <input class="uk-checkbox__input" type="checkbox" disabled />
+                  <span class="uk-checkbox__text">
+                    <span class="uk-checkbox__label">Push to main</span>
+                    <span class="uk-checkbox__desc"
+                      >Disabled by your policy.</span
+                    >
                   </span>
                 </label>
-                <label class="uk-check">
+                <label class="uk-checkbox">
                   <input
-                    class="uk-check__input"
+                    class="uk-checkbox__input"
                     type="checkbox"
                     checked
                     disabled
                   />
-                  <span class="uk-check__text">
-                    <span class="uk-check__label">Log every action</span>
-                    <span class="uk-check__desc"
+                  <span class="uk-checkbox__text">
+                    <span class="uk-checkbox__label">Log every action</span>
+                    <span class="uk-checkbox__desc"
                       >Required, so it cannot be turned off.</span
                     >
                   </span>
                 </label>
-                <label class="uk-check">
+                <label class="uk-checkbox">
                   <input
-                    class="uk-check__input"
+                    class="uk-checkbox__input"
                     type="checkbox"
                     aria-invalid="true"
                   />
-                  <span class="uk-check__text">
-                    <span class="uk-check__label">I accept the budget cap</span>
+                  <span class="uk-checkbox__text">
+                    <span class="uk-checkbox__label"
+                      >I accept the budget cap</span
+                    >
                   </span>
                 </label>
                 <p class="uk-field__error">
@@ -4015,6 +4019,868 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
                   </ul>
                 </uk-combobox>
               </uk-field>
+            </div>
+          </template>
+        </section>
+        <section class="g-section" id="tooltip" data-phase="Building blocks">
+          <h2>Tooltip</h2>
+          <p>
+            A short hint for an icon button or a clipped label. It appears after
+            half a second of hover, or at once on keyboard focus, and goes away
+            on Esc, blur or leaving. It only ever holds text; anything you can
+            click belongs in a popover.
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <button
+                class="uk-btn"
+                data-tooltip="Pause billing-worker on devbox2"
+              >
+                <span
+                  class="uk-icon"
+                  data-icon="pause"
+                  aria-hidden="true"
+                ></span>
+                Pause
+              </button>
+              <button class="uk-btn" id="tt-merge-{{uid}}">
+                <span
+                  class="uk-icon"
+                  data-icon="pull-request"
+                  aria-hidden="true"
+                ></span>
+                Merge #482
+              </button>
+              <uk-tooltip for="tt-merge-{{uid}}" hidden>
+                Squash and merge once checks pass
+              </uk-tooltip>
+              <button
+                class="uk-btn uk-btn--quiet"
+                aria-label="Copy session id"
+                data-tooltip="Copy session id"
+              >
+                <span
+                  class="uk-icon"
+                  data-icon="copy"
+                  aria-hidden="true"
+                ></span>
+              </button>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="popover" data-phase="Building blocks">
+          <h2>Popover</h2>
+          <p>
+            A floating panel next to its trigger, for details that can hold
+            buttons and links. It uses the browser's popover support where there
+            is some: click outside or press Esc to close, and focus goes back to
+            the button.
+          </p>
+          <template class="g-demo">
+            <uk-popover>
+              <button class="uk-btn" popovertarget="pop-{{uid}}">
+                Session details
+                <span
+                  class="uk-icon"
+                  data-icon="chevron-down"
+                  aria-hidden="true"
+                ></span>
+              </button>
+              <div class="uk-popover" id="pop-{{uid}}" popover>
+                <h3 class="uk-popover__title">billing-worker</h3>
+                <p class="uk-popover__text">
+                  Running on devbox2 for 42 minutes. Branch
+                  <span class="uk-mono">fix/invoice-rounding</span>, PR #482.
+                </p>
+                <div class="uk-popover__foot">
+                  <button class="uk-btn uk-btn--quiet">Copy id</button>
+                  <button class="uk-btn uk-btn--primary">Open session</button>
+                </div>
+              </div>
+            </uk-popover>
+          </template>
+        </section>
+
+        <section class="g-section" id="menu" data-phase="Building blocks">
+          <h2>Menu</h2>
+          <p>
+            A menu button. Arrow keys, Home and End move; typing a letter jumps
+            to a matching item; Enter or Space picks; Esc closes and returns
+            focus. It holds plain actions, checkboxes, radios, a group label,
+            shortcuts, a disabled item and a destructive item that says what it
+            does. Choosing an item fires
+            <code>uk-select</code>.
+          </p>
+          <template class="g-demo">
+            <uk-menu>
+              <button
+                class="uk-btn"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-controls="menu-{{uid}}"
+              >
+                Session actions
+                <span
+                  class="uk-icon"
+                  data-icon="chevron-down"
+                  aria-hidden="true"
+                ></span>
+              </button>
+              <div
+                class="uk-menu"
+                role="menu"
+                id="menu-{{uid}}"
+                aria-label="Session actions"
+                hidden
+              >
+                <button
+                  class="uk-menu__item"
+                  role="menuitem"
+                  data-value="pause"
+                >
+                  <span class="uk-menu__text">Pause</span>
+                  <kbd class="uk-kbd uk-menu__kbd">P</kbd>
+                </button>
+                <button class="uk-menu__item" role="menuitem" data-value="send">
+                  <span class="uk-menu__text">Send to the back</span>
+                  <kbd class="uk-kbd uk-menu__kbd">Ctrl+⌘+U</kbd>
+                </button>
+                <button
+                  class="uk-menu__item"
+                  role="menuitem"
+                  data-value="rename"
+                  aria-disabled="true"
+                >
+                  <span class="uk-menu__text"
+                    >Rename (locked while running)</span
+                  >
+                </button>
+                <hr class="uk-menu__sep" role="separator" />
+                <div role="group" aria-labelledby="menu-view-{{uid}}">
+                  <div class="uk-menu__label" id="menu-view-{{uid}}">View</div>
+                  <button
+                    class="uk-menu__item"
+                    role="menuitemcheckbox"
+                    aria-checked="true"
+                    data-value="logs"
+                  >
+                    <span class="uk-menu__mark">
+                      <span
+                        class="uk-icon"
+                        data-icon="check"
+                        aria-hidden="true"
+                      ></span>
+                    </span>
+                    <span class="uk-menu__text">Show tool logs</span>
+                  </button>
+                  <button
+                    class="uk-menu__item"
+                    role="menuitemcheckbox"
+                    aria-checked="false"
+                    data-value="timestamps"
+                  >
+                    <span class="uk-menu__mark">
+                      <span
+                        class="uk-icon"
+                        data-icon="check"
+                        aria-hidden="true"
+                      ></span>
+                    </span>
+                    <span class="uk-menu__text">Show timestamps</span>
+                  </button>
+                </div>
+                <hr class="uk-menu__sep" role="separator" />
+                <div role="group" aria-labelledby="menu-density-{{uid}}">
+                  <div class="uk-menu__label" id="menu-density-{{uid}}">
+                    Density
+                  </div>
+                  <button
+                    class="uk-menu__item"
+                    role="menuitemradio"
+                    aria-checked="true"
+                    data-value="compact"
+                  >
+                    <span class="uk-menu__mark">
+                      <span
+                        class="uk-icon"
+                        data-icon="check"
+                        aria-hidden="true"
+                      ></span>
+                    </span>
+                    <span class="uk-menu__text">Compact</span>
+                  </button>
+                  <button
+                    class="uk-menu__item"
+                    role="menuitemradio"
+                    aria-checked="false"
+                    data-value="comfortable"
+                  >
+                    <span class="uk-menu__mark">
+                      <span
+                        class="uk-icon"
+                        data-icon="check"
+                        aria-hidden="true"
+                      ></span>
+                    </span>
+                    <span class="uk-menu__text">Comfortable</span>
+                  </button>
+                </div>
+                <hr class="uk-menu__sep" role="separator" />
+                <button
+                  class="uk-menu__item uk-menu__item--danger"
+                  role="menuitem"
+                  data-value="delete"
+                >
+                  <span class="uk-menu__text">Delete…</span>
+                </button>
+              </div>
+            </uk-menu>
+          </template>
+        </section>
+
+        <section class="g-section" id="dialog" data-phase="Building blocks">
+          <h2>Dialog</h2>
+          <p>
+            A modal on the browser's own dialog element, so focus stays inside,
+            Esc closes it and focus returns to the button that opened it. Sizes
+            are small, medium and large. The destructive kind can ask for a
+            typed phrase before the confirm button turns on. Closing fires
+            <code>uk-close</code> with the return value.
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <button class="uk-btn" data-dialog-open="dlg-{{uid}}">
+                Rename session
+              </button>
+              <button
+                class="uk-btn uk-btn--danger"
+                data-dialog-open="dlg-del-{{uid}}"
+              >
+                Delete billing-worker…
+              </button>
+            </div>
+            <uk-dialog id="dlg-{{uid}}" size="md">
+              <dialog class="uk-dialog" aria-labelledby="dlg-t-{{uid}}">
+                <div class="uk-dialog__head">
+                  <h3 class="uk-dialog__title" id="dlg-t-{{uid}}">
+                    Rename session
+                  </h3>
+                  <button
+                    class="uk-btn uk-btn--quiet"
+                    data-dialog-close
+                    value="cancel"
+                    aria-label="Close"
+                  >
+                    <span
+                      class="uk-icon"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+                <div class="uk-dialog__body">
+                  <p>
+                    The new name shows in the session list and in the PR
+                    description for #482.
+                  </p>
+                </div>
+                <div class="uk-dialog__foot">
+                  <button class="uk-btn" data-dialog-close value="cancel">
+                    Cancel
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--primary"
+                    data-dialog-close
+                    value="save"
+                  >
+                    Save
+                  </button>
+                </div>
+              </dialog>
+            </uk-dialog>
+            <uk-dialog
+              id="dlg-del-{{uid}}"
+              size="sm"
+              confirm-text="delete billing-worker"
+            >
+              <dialog
+                class="uk-dialog uk-dialog--confirm"
+                aria-labelledby="dlg-del-t-{{uid}}"
+              >
+                <div class="uk-dialog__head">
+                  <h3 class="uk-dialog__title" id="dlg-del-t-{{uid}}">
+                    Delete billing-worker
+                  </h3>
+                  <button
+                    class="uk-btn uk-btn--quiet"
+                    data-dialog-close
+                    value="cancel"
+                    aria-label="Close"
+                  >
+                    <span
+                      class="uk-icon"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+                <div class="uk-dialog__body">
+                  <p>
+                    This removes the agent, its 14 sessions and the worktree on
+                    devbox2. It cannot be undone.
+                  </p>
+                </div>
+                <div class="uk-dialog__foot">
+                  <button class="uk-btn" data-dialog-close value="cancel">
+                    Cancel
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--danger"
+                    data-dialog-close
+                    data-dialog-confirm
+                    value="confirm"
+                    disabled
+                  >
+                    Delete agent
+                  </button>
+                </div>
+              </dialog>
+            </uk-dialog>
+          </template>
+        </section>
+
+        <section class="g-section" id="tabs" data-phase="Building blocks">
+          <h2>Tabs</h2>
+          <p>
+            Two looks, underline and pill. The selected tab is set in the HTML,
+            so the right panel shows before any script runs. Arrow keys move and
+            open the tab; add <code>manual</code> to move first and open with
+            Enter. A count badge sits inside the tab label.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <uk-tabs class="uk-tabset uk-tabset--underline">
+                <div role="tablist" aria-label="Pull request #482">
+                  <button
+                    role="tab"
+                    id="tu1-{{uid}}"
+                    aria-controls="tup1-{{uid}}"
+                    aria-selected="true"
+                  >
+                    Changes <span class="uk-tabset__count">12</span>
+                  </button>
+                  <button
+                    role="tab"
+                    id="tu2-{{uid}}"
+                    aria-controls="tup2-{{uid}}"
+                    aria-selected="false"
+                  >
+                    Checks <span class="uk-tabset__count">3</span>
+                  </button>
+                  <button
+                    role="tab"
+                    id="tu3-{{uid}}"
+                    aria-controls="tup3-{{uid}}"
+                    aria-selected="false"
+                  >
+                    Activity
+                  </button>
+                </div>
+                <div role="tabpanel" id="tup1-{{uid}}">
+                  12 files changed in billing-worker.
+                </div>
+                <div role="tabpanel" id="tup2-{{uid}}" hidden>
+                  2 passed, 1 failed: lint.
+                </div>
+                <div role="tabpanel" id="tup3-{{uid}}" hidden>
+                  Opened 42 minutes ago.
+                </div>
+              </uk-tabs>
+              <uk-tabs class="uk-tabset uk-tabset--pill" manual>
+                <div role="tablist" aria-label="Machines (manual activation)">
+                  <button
+                    role="tab"
+                    id="tp1-{{uid}}"
+                    aria-controls="tpp1-{{uid}}"
+                    aria-selected="true"
+                  >
+                    devbox2
+                  </button>
+                  <button
+                    role="tab"
+                    id="tp2-{{uid}}"
+                    aria-controls="tpp2-{{uid}}"
+                    aria-selected="false"
+                  >
+                    devbox3 <span class="uk-tabset__count">2</span>
+                  </button>
+                  <button
+                    role="tab"
+                    id="tp3-{{uid}}"
+                    aria-controls="tpp3-{{uid}}"
+                    aria-selected="false"
+                    disabled
+                  >
+                    ci-runner (offline)
+                  </button>
+                </div>
+                <div role="tabpanel" id="tpp1-{{uid}}">4 agents running.</div>
+                <div role="tabpanel" id="tpp2-{{uid}}" hidden>
+                  2 agents waiting for you.
+                </div>
+                <div role="tabpanel" id="tpp3-{{uid}}" hidden>Offline.</div>
+              </uk-tabs>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="banner" data-phase="Building blocks">
+          <h2>Banner</h2>
+          <p>
+            A message across the top of a view. Each tone has an icon and its
+            own word, so it never relies on colour. Add
+            <code>dismissible</code> and the banner gets a close button, hides
+            itself and fires <code>uk-dismiss</code>.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="uk-banner" data-tone="info" role="status">
+                <span
+                  class="uk-icon"
+                  data-icon="info"
+                  aria-hidden="true"
+                ></span>
+                <strong class="uk-banner__tone">Info</strong>
+                <span class="uk-banner__text"
+                  >devbox2 will restart at 02:00 UTC.</span
+                >
+              </div>
+              <div class="uk-banner" data-tone="success" role="status">
+                <span
+                  class="uk-icon"
+                  data-icon="check"
+                  aria-hidden="true"
+                ></span>
+                <strong class="uk-banner__tone">Success</strong>
+                <span class="uk-banner__text">PR #482 merged into main.</span>
+              </div>
+              <uk-banner
+                class="uk-banner"
+                data-tone="warning"
+                role="status"
+                dismissible
+              >
+                <span
+                  class="uk-icon"
+                  data-icon="warning"
+                  aria-hidden="true"
+                ></span>
+                <strong class="uk-banner__tone">Warning</strong>
+                <span class="uk-banner__text">
+                  billing-worker has used 90% of today's token budget.
+                </span>
+                <button class="uk-btn uk-banner__action">Raise limit</button>
+              </uk-banner>
+              <div class="uk-banner" data-tone="error" role="alert">
+                <span class="uk-icon" data-icon="x" aria-hidden="true"></span>
+                <strong class="uk-banner__tone">Error</strong>
+                <span class="uk-banner__text">Lost connection to devbox3.</span>
+                <button class="uk-btn uk-banner__action">Retry</button>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="progress" data-phase="Building blocks">
+          <h2>Progress</h2>
+          <p>
+            A bar for known progress with its value written out, a sweeping bar
+            when the length is unknown, and a ring for a percentage in a small
+            space. The sweep is a working loop and stops under reduced motion.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="uk-progress-row">
+                <span class="uk-progress__label" id="pl1-{{uid}}"
+                  >Indexing repo</span
+                >
+                <span class="uk-progress__value">62%</span>
+                <progress
+                  class="uk-progress"
+                  value="62"
+                  max="100"
+                  aria-labelledby="pl1-{{uid}}"
+                >
+                  62%
+                </progress>
+              </div>
+              <div class="uk-progress-row">
+                <span class="uk-progress__label" id="pl2-{{uid}}"
+                  >Syncing worktree (small)</span
+                >
+                <span class="uk-progress__value">18%</span>
+                <progress
+                  class="uk-progress uk-progress--sm"
+                  value="18"
+                  max="100"
+                  aria-labelledby="pl2-{{uid}}"
+                >
+                  18%
+                </progress>
+              </div>
+              <div class="uk-progress-row">
+                <span class="uk-progress__label" id="pl3-{{uid}}"
+                  >Waiting for devbox2 (length unknown)</span
+                >
+                <span class="uk-progress__value">Working</span>
+                <progress class="uk-progress" aria-labelledby="pl3-{{uid}}">
+                  Working
+                </progress>
+              </div>
+              <div class="g-row">
+                <span
+                  class="uk-progress-ring"
+                  role="progressbar"
+                  aria-label="Context used"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="73"
+                  style="--uk-ring-value: 73"
+                >
+                  <svg viewBox="0 0 36 36" aria-hidden="true">
+                    <circle
+                      class="uk-progress-ring__track"
+                      cx="18"
+                      cy="18"
+                      r="15.9155"
+                    ></circle>
+                    <circle
+                      class="uk-progress-ring__bar"
+                      cx="18"
+                      cy="18"
+                      r="15.9155"
+                      pathLength="100"
+                    ></circle>
+                  </svg>
+                  <span class="uk-progress-ring__label">73%</span>
+                </span>
+                <span class="uk-progress__label">Context used</span>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section
+          class="g-section"
+          id="skeleton-empty"
+          data-phase="Building blocks"
+        >
+          <h2>Skeleton and empty state</h2>
+          <p>
+            Skeletons hold the shape of content that is still loading and
+            shimmer while they wait; under reduced motion they sit still. An
+            empty state says what is missing and offers one next step.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div role="status" aria-busy="true">
+                <span class="uk-sr-only">Loading sessions</span>
+                <div class="g-row">
+                  <span class="uk-skeleton uk-skeleton--circle"></span>
+                  <div style="flex: 1">
+                    <span class="uk-skeleton uk-skeleton--text"></span>
+                    <span class="uk-skeleton uk-skeleton--text"></span>
+                    <span class="uk-skeleton uk-skeleton--text"></span>
+                  </div>
+                </div>
+                <span class="uk-skeleton uk-skeleton--block"></span>
+              </div>
+              <div class="uk-empty">
+                <span
+                  class="uk-icon uk-empty__icon"
+                  data-icon="terminal"
+                  aria-hidden="true"
+                ></span>
+                <h3 class="uk-empty__title">No sessions on devbox2</h3>
+                <p class="uk-empty__text">
+                  Start an agent and its sessions will show up here as they run.
+                </p>
+                <button class="uk-btn uk-btn--primary uk-empty__action">
+                  Start billing-worker
+                </button>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="table" data-phase="Building blocks">
+          <h2>Table</h2>
+          <p>
+            A dense table with a sticky header. Click a column name to sort; the
+            header says which way and a hidden note tells screen readers.
+            Numbers line up on the right. Tick rows to select them; the header
+            box shows a dash for a partial pick and
+            <code>uk-selection</code> reports the ids.
+          </p>
+          <template class="g-demo">
+            <uk-table>
+              <div class="uk-table-scroll">
+                <table class="uk-table uk-table--zebra">
+                  <caption>
+                    Active sessions
+                  </caption>
+                  <thead>
+                    <tr>
+                      <th>
+                        <input
+                          type="checkbox"
+                          data-select-all
+                          aria-label="Select all sessions"
+                        />
+                      </th>
+                      <th
+                        data-sort="agent"
+                        data-sort-type="string"
+                        aria-sort="ascending"
+                      >
+                        <button type="button">
+                          Agent
+                          <span
+                            class="uk-icon"
+                            data-icon="chevron-down"
+                            aria-hidden="true"
+                          ></span>
+                        </button>
+                      </th>
+                      <th>Machine</th>
+                      <th
+                        data-sort="pr"
+                        data-sort-type="number"
+                        class="uk-table__num"
+                      >
+                        <button type="button">
+                          PR
+                          <span
+                            class="uk-icon"
+                            data-icon="chevron-down"
+                            aria-hidden="true"
+                          ></span>
+                        </button>
+                      </th>
+                      <th
+                        data-sort="cost"
+                        data-sort-type="number"
+                        class="uk-table__num"
+                      >
+                        <button type="button">
+                          Cost
+                          <span
+                            class="uk-icon"
+                            data-icon="chevron-down"
+                            aria-hidden="true"
+                          ></span>
+                        </button>
+                      </th>
+                      <th data-sort="started" data-sort-type="date">
+                        <button type="button">
+                          Started
+                          <span
+                            class="uk-icon"
+                            data-icon="chevron-down"
+                            aria-hidden="true"
+                          ></span>
+                        </button>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-id="s1">
+                      <td>
+                        <input
+                          type="checkbox"
+                          data-select
+                          aria-label="Select billing-worker"
+                        />
+                      </td>
+                      <td>billing-worker</td>
+                      <td>devbox2</td>
+                      <td class="uk-table__num" data-value="482">#482</td>
+                      <td class="uk-table__num" data-value="12.4">$12.40</td>
+                      <td data-value="2026-12-16T09:12">09:12</td>
+                    </tr>
+                    <tr data-id="s2" data-selected>
+                      <td>
+                        <input
+                          type="checkbox"
+                          data-select
+                          checked
+                          aria-label="Select deploy-agent"
+                        />
+                      </td>
+                      <td>deploy-agent</td>
+                      <td>devbox3</td>
+                      <td class="uk-table__num" data-value="479">#479</td>
+                      <td class="uk-table__num" data-value="3.05">$3.05</td>
+                      <td data-value="2026-12-16T08:40">08:40</td>
+                    </tr>
+                    <tr data-id="s4">
+                      <td>
+                        <input
+                          type="checkbox"
+                          data-select
+                          aria-label="Select docs-writer"
+                        />
+                      </td>
+                      <td>docs-writer</td>
+                      <td>devbox3</td>
+                      <td class="uk-table__num" data-value="88">#88</td>
+                      <td class="uk-table__num" data-value="0.9">$0.90</td>
+                      <td data-value="2026-12-14T11:30">Mon</td>
+                    </tr>
+                    <tr data-id="s3">
+                      <td>
+                        <input
+                          type="checkbox"
+                          data-select
+                          aria-label="Select review-bot"
+                        />
+                      </td>
+                      <td>review-bot</td>
+                      <td>devbox2</td>
+                      <td class="uk-table__num" data-value="491">#491</td>
+                      <td class="uk-table__num" data-value="104.8">$104.80</td>
+                      <td data-value="2026-12-15T22:03">Yesterday</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </uk-table>
+          </template>
+        </section>
+
+        <section class="g-section" id="nav" data-phase="Building blocks">
+          <h2>Breadcrumb, pagination, avatars, disclosure and divider</h2>
+          <p>
+            Small pieces of navigation and structure, all plain HTML. The
+            current page in a breadcrumb or pager carries
+            <code>aria-current</code>. The avatar stack names everyone in its
+            label and shows a +N chip for the rest. Disclosures sharing a
+            <code>name</code> behave as an accordion.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <nav class="uk-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="#">Machines</a></li>
+                  <li><a href="#">devbox2</a></li>
+                  <li><a href="#">billing-worker</a></li>
+                  <li><span aria-current="page">PR #482</span></li>
+                </ol>
+              </nav>
+              <nav class="uk-pagination" aria-label="Pagination">
+                <ul>
+                  <li>
+                    <span class="uk-pagination__link" aria-disabled="true">
+                      <span
+                        class="uk-icon"
+                        data-icon="chevron-left"
+                        aria-hidden="true"
+                      ></span>
+                      Previous
+                    </span>
+                  </li>
+                  <li>
+                    <a
+                      class="uk-pagination__link"
+                      href="#"
+                      aria-current="page"
+                      aria-label="Page 1, current page"
+                      >1</a
+                    >
+                  </li>
+                  <li>
+                    <a class="uk-pagination__link" href="#" aria-label="Page 2"
+                      >2</a
+                    >
+                  </li>
+                  <li>
+                    <a class="uk-pagination__link" href="#" aria-label="Page 3"
+                      >3</a
+                    >
+                  </li>
+                  <li class="uk-pagination__gap" aria-hidden="true">…</li>
+                  <li>
+                    <a class="uk-pagination__link" href="#" aria-label="Page 12"
+                      >12</a
+                    >
+                  </li>
+                  <li>
+                    <a class="uk-pagination__link" href="#" rel="next">
+                      Next
+                      <span
+                        class="uk-icon"
+                        data-icon="chevron-right"
+                        aria-hidden="true"
+                      ></span>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
+              <div class="g-row">
+                <div
+                  class="uk-avatar-stack"
+                  role="img"
+                  aria-label="5 agents: billing-worker, deploy-agent, review-bot, docs-writer, test-runner"
+                >
+                  <span class="uk-avatar-stack__face" data-identity="coral"
+                    >BW</span
+                  >
+                  <span class="uk-avatar-stack__face" data-identity="sky"
+                    >DA</span
+                  >
+                  <span class="uk-avatar-stack__face" data-identity="mint"
+                    >RB</span
+                  >
+                  <span
+                    class="uk-avatar-stack__face uk-avatar-stack__face--more"
+                    >+2</span
+                  >
+                </div>
+                <span class="uk-progress__label">5 agents on devbox2</span>
+              </div>
+              <div>
+                <details class="uk-disclosure" name="acc-{{uid}}" open>
+                  <summary>
+                    <span
+                      class="uk-icon uk-disclosure__chevron"
+                      data-icon="chevron-right"
+                      aria-hidden="true"
+                    ></span>
+                    Tool calls (24)
+                  </summary>
+                  <div class="uk-disclosure__body">
+                    Read, edit and shell calls from this session.
+                  </div>
+                </details>
+                <details class="uk-disclosure" name="acc-{{uid}}">
+                  <summary>
+                    <span
+                      class="uk-icon uk-disclosure__chevron"
+                      data-icon="chevron-right"
+                      aria-hidden="true"
+                    ></span>
+                    Files touched (7)
+                  </summary>
+                  <div class="uk-disclosure__body">
+                    src/invoice.ts and six more.
+                  </div>
+                </details>
+              </div>
+              <hr class="uk-divider" />
+              <div class="uk-divider uk-divider--label" role="separator">
+                Earlier today
+              </div>
             </div>
           </template>
         </section>

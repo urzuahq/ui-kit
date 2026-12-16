@@ -1,0 +1,118 @@
+/* Table: dense by default through --uk-size-row; selected rows also carry a checked box. */
+
+uk-table {
+  display: block;
+}
+
+.uk-table-scroll {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+}
+
+.uk-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+  text-align: start;
+}
+
+.uk-table caption {
+  padding: var(--uk-space-8) var(--uk-space-12);
+  color: var(--uk-text-secondary);
+  font-weight: var(--uk-weight-semibold);
+  text-align: start;
+  caption-side: top;
+}
+
+.uk-table th,
+.uk-table td {
+  height: var(--uk-size-row);
+  padding: 0 var(--uk-space-12);
+  border-bottom: 1px solid var(--uk-border-subtle);
+  text-align: start;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.uk-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--uk-z-sticky);
+  background: var(--uk-bg-surface);
+  border-bottom-color: var(--uk-border-default);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-table tbody tr:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-table--zebra tbody tr:nth-child(even) {
+  background: var(--uk-bg-inset);
+}
+
+.uk-table tbody tr[data-selected] {
+  background: var(--uk-bg-selected);
+  box-shadow: inset var(--uk-line-thick) 0 var(--uk-accent-base);
+}
+
+.uk-table__num {
+  text-align: end !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-table th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-4);
+  min-height: var(--uk-size-control-sm);
+  padding: 0 var(--uk-space-4);
+  margin-inline: calc(var(--uk-space-4) * -1);
+  border: 0;
+  border-radius: var(--uk-radius-xs);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.uk-table th > button:hover {
+  background: var(--uk-bg-hover);
+  color: var(--uk-text-primary);
+}
+
+.uk-table th[aria-sort] > button .uk-icon {
+  --uk-icon-size: var(--uk-size-icon-sm);
+  opacity: var(--uk-opacity-disabled);
+}
+
+.uk-table th[aria-sort='descending'] > button .uk-icon,
+.uk-table th[aria-sort='ascending'] > button .uk-icon {
+  opacity: 1;
+}
+
+.uk-table th[aria-sort='ascending'] > button .uk-icon {
+  transform: rotate(180deg);
+}
+
+.uk-table th[aria-sort='ascending'],
+.uk-table th[aria-sort='descending'] {
+  color: var(--uk-text-primary);
+}
+
+.uk-table input[type='checkbox'] {
+  accent-color: var(--uk-accent-fill);
+}
+
+@media (forced-colors: active) {
+  .uk-table tbody tr[data-selected] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

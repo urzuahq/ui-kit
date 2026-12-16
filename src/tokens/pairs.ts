@@ -80,4 +80,21 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
   { fg: 'text.secondary', on: ['bg.inset', 'field.bg'], min: 3, use: 'switch knob when off' },
   { fg: 'accent.base', on: ['bg.raised'], min: 3, use: 'combobox selected check' },
   { fg: 'text.primary', on: ['bg.hover', 'bg.raised'], min: 4.5, use: 'combobox active option' },
+...['working', 'done', 'error'].flatMap(t => [
+  { fg: 'text.primary', on: [`status.${t}.tint`, 'bg.canvas'], min: 4.5, use: 'banner text' },
+  { fg: 'text.primary', on: [`status.${t}.tint`, 'bg.surface'], min: 4.5, use: 'banner text' },
+]),
+{ fg: 'text.primary', on: ['status.needs.tint', 'bg.surface'], min: 4.5, use: 'banner text' },
+...['working', 'needs', 'done', 'error'].flatMap(t => [
+  { fg: `status.${t}.fill`, on: [`status.${t}.tint`, 'bg.canvas'], min: 3, use: 'banner icon' },
+  { fg: `status.${t}.fill`, on: [`status.${t}.tint`, 'bg.surface'], min: 3, use: 'banner icon' },
+]),
+{ fg: 'status.error.text', on: ['bg.hover', 'bg.raised'], min: 4.5, use: 'destructive menu item, hovered' },
+{ fg: 'text.primary', on: ['bg.hover', 'bg.raised'], min: 4.5, use: 'hovered menu item, tab, sort button' },
+{ fg: 'text.primary', on: ['bg.selected', 'bg.surface'], min: 4.5, use: 'pill tab, current page' },
+{ fg: 'text.primary', on: ['bg.inset', 'bg.surface'], min: 4.5, use: 'zebra row, overflow avatar' },
+{ fg: 'text.primary', on: ['bg.inset', 'bg.canvas'], min: 4.5, use: 'overflow avatar' },
+{ fg: 'text.secondary', on: ['bg.hover', 'bg.surface'], min: 4.5, use: 'hovered row, quiet button' },
+{ fg: 'accent.fill', on: ['bg.inset', 'bg.surface'], min: 3, use: 'progress bar and ring on their track' },
+{ fg: 'accent.fill', on: ['bg.inset', 'bg.canvas'], min: 3, use: 'progress bar and ring on their track' },
 ];

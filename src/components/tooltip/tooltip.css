@@ -1,0 +1,26 @@
+/* Tooltip: a short text hint. Never holds anything interactive. */
+
+.uk-tooltip {
+  position: fixed;
+  z-index: var(--uk-z-tooltip);
+  max-width: 240px;
+  padding: var(--uk-space-4) var(--uk-space-8);
+  border: 1px solid var(--uk-border-default);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-1);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-12);
+  line-height: var(--uk-leading-ui);
+  pointer-events: none;
+}
+
+.uk-tooltip[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .uk-tooltip {
+    border-color: CanvasText;
+  }
+}

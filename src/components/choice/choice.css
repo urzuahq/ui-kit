@@ -1,13 +1,13 @@
 /* Choice: checkbox, radio and switch, each a native input with a label and optional description. */
 
 /*
- * <label class="uk-check"><input class="uk-check__input" type="checkbox" />
- *   <span class="uk-check__text"><span class="uk-check__label">…</span>
- *   <span class="uk-check__desc">…</span></span></label>
+ * <label class="uk-checkbox"><input class="uk-checkbox__input" type="checkbox" />
+ *   <span class="uk-checkbox__text"><span class="uk-checkbox__label">…</span>
+ *   <span class="uk-checkbox__desc">…</span></span></label>
  * Radios use uk-radio, switches uk-switch with role="switch". Nothing here animates.
  */
 
-.uk-check,
+.uk-checkbox,
 .uk-radio,
 .uk-switch {
   display: flex;
@@ -19,14 +19,14 @@
   cursor: pointer;
 }
 
-.uk-check:has(:disabled),
+.uk-checkbox:has(:disabled),
 .uk-radio:has(:disabled),
 .uk-switch:has(:disabled) {
   opacity: var(--uk-opacity-disabled);
   cursor: not-allowed;
 }
 
-.uk-check__text,
+.uk-checkbox__text,
 .uk-radio__text,
 .uk-switch__text {
   display: flex;
@@ -36,20 +36,20 @@
   min-width: 0;
 }
 
-.uk-check__label,
+.uk-checkbox__label,
 .uk-radio__label,
 .uk-switch__label {
   font-weight: var(--uk-weight-medium);
 }
 
-.uk-check__desc,
+.uk-checkbox__desc,
 .uk-radio__desc,
 .uk-switch__desc {
   color: var(--uk-text-muted);
   font-size: var(--uk-text-12);
 }
 
-.uk-check__input,
+.uk-checkbox__input,
 .uk-radio__input,
 .uk-switch__input {
   appearance: none;
@@ -62,20 +62,20 @@
   cursor: inherit;
 }
 
-.uk-check__input:hover:not(:disabled),
+.uk-checkbox__input:hover:not(:disabled),
 .uk-radio__input:hover:not(:disabled),
 .uk-switch__input:hover:not(:disabled) {
   border-color: var(--uk-field-border-hover);
 }
 
-.uk-check__input:focus-visible,
+.uk-checkbox__input:focus-visible,
 .uk-radio__input:focus-visible,
 .uk-switch__input:focus-visible {
   outline: var(--uk-line-focus) solid var(--uk-focus-ring);
   outline-offset: 2px;
 }
 
-.uk-check__input[aria-invalid='true'],
+.uk-checkbox__input[aria-invalid='true'],
 .uk-radio__input[aria-invalid='true'] {
   border-color: var(--uk-status-error-text);
   box-shadow: inset 0 0 0 var(--uk-line-hairline) var(--uk-status-error-text);
@@ -83,28 +83,28 @@
 
 /* Checkbox */
 
-.uk-check__input {
+.uk-checkbox__input {
   --_mark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M5 12.5l4.5 4.5L19 7.5'/></svg>");
   width: 16px;
   height: 16px;
   border-radius: var(--uk-radius-xs);
 }
 
-.uk-check__input:checked,
-.uk-check__input:indeterminate,
-.uk-check__input[data-indeterminate] {
+.uk-checkbox__input:checked,
+.uk-checkbox__input:indeterminate,
+.uk-checkbox__input[data-indeterminate] {
   border-color: var(--uk-accent-fill);
   background: var(--uk-accent-fill);
 }
 
-.uk-check__input:indeterminate,
-.uk-check__input[data-indeterminate] {
+.uk-checkbox__input:indeterminate,
+.uk-checkbox__input[data-indeterminate] {
   --_mark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M6 12h12'/></svg>");
 }
 
-.uk-check__input:checked::after,
-.uk-check__input:indeterminate::after,
-.uk-check__input[data-indeterminate]::after {
+.uk-checkbox__input:checked::after,
+.uk-checkbox__input:indeterminate::after,
+.uk-checkbox__input[data-indeterminate]::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -209,7 +209,7 @@
 }
 
 @media (forced-colors: active) {
-  .uk-check__input,
+  .uk-checkbox__input,
   .uk-radio__input,
   .uk-switch__input {
     forced-color-adjust: none;
@@ -218,9 +218,9 @@
     color: HighlightText;
   }
 
-  .uk-check__input:checked,
-  .uk-check__input:indeterminate,
-  .uk-check__input[data-indeterminate],
+  .uk-checkbox__input:checked,
+  .uk-checkbox__input:indeterminate,
+  .uk-checkbox__input[data-indeterminate],
   .uk-radio__input:checked,
   .uk-switch__input:checked {
     border-color: Highlight;
@@ -235,14 +235,14 @@
     background: HighlightText;
   }
 
-  .uk-check:has(:disabled),
+  .uk-checkbox:has(:disabled),
   .uk-radio:has(:disabled),
   .uk-switch:has(:disabled) {
     opacity: 1;
     color: GrayText;
   }
 
-  .uk-check__input:disabled,
+  .uk-checkbox__input:disabled,
   .uk-radio__input:disabled,
   .uk-switch__input:disabled {
     border-color: GrayText;

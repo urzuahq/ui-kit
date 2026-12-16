@@ -1,5 +1,40 @@
 # Changelog
 
+## v1.7.0
+
+Building blocks:
+
+- `<uk-tooltip>` and `[data-tooltip]`: shows after 500ms of hover or at once
+  on focus, and hides on Esc, blur or leave. Text only.
+- `<uk-popover>` uses the native `popover` attribute, with a fallback, and
+  flips above its trigger when there's no room below.
+- `<uk-menu>` is a menu button with roving focus, typeahead, checkbox and
+  radio items, group labels, shortcuts, disabled items and a destructive
+  item. It fires `uk-select`.
+- `<uk-dialog>` wraps the native modal `<dialog>` in three sizes, opens from
+  `[data-dialog-open]` triggers and returns focus. The confirm kind can
+  require a typed phrase. It fires `uk-close`.
+- `<uk-tabs>` (classes `.uk-tabset`, `--underline`, `--pill`) gives roving
+  focus, automatic or `manual` activation and count badges. The selected tab
+  renders from server HTML.
+- Feedback: skeleton, empty state, banners in four tones (icon and tone
+  word, optional action and dismiss), progress bar and ring.
+- `<uk-table>`: sticky header, dense rows, numeric columns, sortable headers
+  with `aria-sort`, and row selection with a mixed header box. It fires
+  `uk-selection`.
+- Breadcrumb, pagination, avatar stack with a +N chip, disclosure and
+  accordion, and divider.
+- `openLayer` and `place` helpers for Esc layers and fixed positioning with
+  a flip.
+
+Fixes:
+
+- The checkbox from v1.6.0 is renamed from `.uk-check` to `.uk-checkbox`,
+  because `.uk-check` already styles PR checks.
+- Clafoutis 1.4.2: no false deprecation warning for the custom `css`
+  generator.
+- Contrast check: 1008 pairs.
+
 ## v1.6.0
 
 Forms:
