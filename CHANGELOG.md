@@ -1,5 +1,35 @@
 # Changelog
 
+## v1.8.0
+
+Agent surfaces:
+
+- `<uk-transcript>` shows user and agent turns, a folded "Thought for 12s",
+  tool calls that open to their input and output and say how they ended
+  (Running, Succeeded, Failed, Denied), and the files each turn touched. It
+  follows the tail at the bottom; scrolled up, "Jump to latest · N new"
+  counts new turns. `addTurns()` batches announcements. `j`/`k` move between
+  turns and `e` opens the focused tool call.
+- `<uk-log>`: monospace lines with times and level words, line numbers, a
+  Following/Paused toggle, wrap, a filter that marks matches, a level
+  filter, a `max-lines` cap and copy. `write()` takes text or line objects
+  and paints once per frame.
+- `<uk-composer>`: a growing reply box. Mod+Enter sends. It has attachments
+  as chips, a slash-command list, a character count, a `sending` state and
+  `hold` for hold-to-send. It fires `uk-send`.
+- `.uk-session-header`: agent, state, task, branch, machine, PR, elapsed
+  time and actions. It wraps on narrow widths.
+- `<uk-machine>` / `.uk-machine-card`: Online, Degraded or Offline with
+  "Last seen", CPU, memory and disk with level words, and running sessions.
+- `<uk-spend-meter>`: spend against budget, "Over budget by", and a
+  per-agent breakdown in the chart palette with a text legend.
+- `<uk-sparkline>`: an inline SVG trend with a spoken summary (last, min,
+  max, rising or falling).
+- `.uk-timeline`: session events with time, glyph, title and detail.
+- `<uk-file-tree>`: a tree with A/M/D/R status words, folder counts, full
+  keyboard support and `uk-select`.
+- Contrast check: 1080 pairs.
+
 ## v1.7.0
 
 Building blocks:

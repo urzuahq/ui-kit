@@ -97,4 +97,12 @@ export const CONTRAST_PAIRS: ContrastPair[] = [
 { fg: 'text.secondary', on: ['bg.hover', 'bg.surface'], min: 4.5, use: 'hovered row, quiet button' },
 { fg: 'accent.fill', on: ['bg.inset', 'bg.surface'], min: 3, use: 'progress bar and ring on their track' },
 { fg: 'accent.fill', on: ['bg.inset', 'bg.canvas'], min: 3, use: 'progress bar and ring on their track' },
+{ fg: 'status.working.text', on: ['status.working.tint', 'bg.surface'], min: 4.5, use: 'file tree modified status' },
+{ fg: 'diff.add.text', on: ['bg.inset', 'bg.surface'], min: 4.5, use: 'files-touched chip added count' },
+{ fg: 'diff.del.text', on: ['bg.inset', 'bg.surface'], min: 4.5, use: 'files-touched chip deleted count' },
+...tones.flatMap(t => ({ fg: `status.${t}.text`, on: ['bg.inset', 'bg.surface'], min: 4.5, use: `tool call ${t} status` })),
+{ fg: 'text.primary', on: ['status.needs.tint', 'bg.surface'], min: 4.5, use: 'log filter match highlight' },
+{ fg: 'text.secondary', on: ['accent.tint', 'bg.raised'], min: 4.5, use: 'user turn meta' },
+{ fg: 'text.muted', on: ['field.bg'], min: 4.5, use: 'composer hint and counter' },
+{ fg: 'status.error.text', on: ['status.error.tint', 'bg.surface'], min: 4.5, use: 'log error line level tag' },
 ];

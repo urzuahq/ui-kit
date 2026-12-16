@@ -43,3 +43,12 @@
 @import './components/feedback/feedback.css';
 @import './components/table/table.css';
 @import './components/nav/nav.css';
+@import './components/transcript/transcript.css';
+@import './components/log/log.css';
+@import './components/composer/composer.css';
+@import './components/session-header/session-header.css';
+@import './components/machine/machine.css';
+@import './components/spend/spend.css';
+@import './components/sparkline/sparkline.css';
+@import './components/timeline/timeline.css';
+@import './components/file-tree/file-tree.css';

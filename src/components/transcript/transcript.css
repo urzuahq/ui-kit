@@ -1,0 +1,309 @@
+/*
+ * Transcript: turns of a session, tool calls on <details>, files touched as
+ * chips. Every tool status names itself in words; the glyph and colour back it up.
+ */
+
+:where(uk-transcript) {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+.uk-transcript {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-12);
+  min-width: 0;
+  max-height: var(--uk-transcript-height, none);
+  padding: var(--uk-space-12);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--uk-bg-canvas);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-14);
+}
+
+.uk-transcript__jump {
+  position: absolute;
+  inset: auto 50% var(--uk-space-12) auto;
+  z-index: var(--uk-z-raised);
+  transform: translateX(50%);
+  border-color: transparent;
+  background: var(--uk-accent-fill);
+  color: var(--uk-text-on-fill);
+  box-shadow: var(--uk-shadow-2);
+}
+
+.uk-transcript__jump:hover {
+  background: var(--uk-accent-fill-hover);
+}
+
+/* Turns */
+
+.uk-turn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-6);
+  max-width: 72ch;
+  min-width: 0;
+  padding: var(--uk-space-10) var(--uk-space-12);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+}
+
+.uk-turn:focus-visible {
+  outline-offset: 0;
+}
+
+.uk-turn--user {
+  align-self: flex-end;
+  border-color: transparent;
+  background: var(--uk-accent-tint);
+}
+
+.uk-turn__head {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-turn__author {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--uk-text-secondary);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-turn__time {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-turn__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  min-width: 0;
+  line-height: var(--uk-leading-prose);
+  overflow-wrap: anywhere;
+}
+
+.uk-turn__body > p {
+  margin: 0;
+}
+
+.uk-turn__body code {
+  font-family: var(--uk-font-mono);
+  font-size: 0.92em;
+}
+
+.uk-turn__files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uk-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-turn__file {
+  max-width: 100%;
+  height: 22px;
+  font-family: var(--uk-font-mono);
+  font-weight: var(--uk-weight-regular);
+}
+
+.uk-turn__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.uk-turn__add {
+  color: var(--uk-diff-add-text);
+}
+
+.uk-turn__del {
+  color: var(--uk-diff-del-text);
+}
+
+/* Thinking: collapsed by default, quiet. */
+
+.uk-turn--thinking {
+  padding: var(--uk-space-4) var(--uk-space-12);
+  border-style: dashed;
+  background: transparent;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-turn--thinking > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  min-height: 24px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.uk-turn--thinking > summary::-webkit-details-marker {
+  display: none;
+}
+
+.uk-turn--thinking > summary::before {
+  content: '▸';
+  color: var(--uk-text-muted);
+}
+
+.uk-turn--thinking[open] > summary::before {
+  content: '▾';
+}
+
+.uk-turn--thinking > .uk-turn__body {
+  padding-block: var(--uk-space-4) var(--uk-space-6);
+  color: var(--uk-text-secondary);
+}
+
+/* Tool calls */
+
+.uk-tool {
+  --_tone: var(--uk-text-secondary);
+  min-width: 0;
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-inset);
+}
+
+.uk-tool[data-status='running'] {
+  --_tone: var(--uk-status-working-text);
+}
+.uk-tool[data-status='succeeded'] {
+  --_tone: var(--uk-status-done-text);
+}
+.uk-tool[data-status='failed'] {
+  --_tone: var(--uk-status-error-text);
+  border-color: var(--uk-status-error-fill);
+}
+.uk-tool[data-status='denied'] {
+  --_tone: var(--uk-status-needs-text);
+}
+
+.uk-tool__head {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  min-height: 30px;
+  padding: 0 var(--uk-space-10);
+  cursor: pointer;
+  list-style: none;
+  font-size: var(--uk-text-12);
+}
+
+.uk-tool__head::-webkit-details-marker {
+  display: none;
+}
+
+.uk-tool__head::before {
+  content: '▸';
+  color: var(--uk-text-muted);
+}
+
+.uk-tool[open] > .uk-tool__head::before {
+  content: '▾';
+}
+
+.uk-tool__head:focus-visible {
+  outline-offset: -2px;
+}
+
+.uk-tool__name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-4);
+  color: var(--uk-text-primary);
+  font-weight: var(--uk-weight-semibold);
+  white-space: nowrap;
+}
+
+.uk-tool__summary {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--uk-text-secondary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-tool__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uk-space-4);
+  color: var(--_tone);
+  font-weight: var(--uk-weight-medium);
+  white-space: nowrap;
+}
+
+.uk-tool__time {
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.uk-tool__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-4);
+  padding: var(--uk-space-8) var(--uk-space-10) var(--uk-space-10);
+  border-top: 1px solid var(--uk-border-subtle);
+}
+
+.uk-tool__label {
+  margin: 0;
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-tool__body > pre {
+  max-height: 220px;
+  margin: 0;
+  padding: var(--uk-space-8);
+  overflow: auto;
+  border-radius: var(--uk-radius-xs);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-primary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .uk-tool__head {
+    flex-wrap: wrap;
+    padding-block: var(--uk-space-4);
+  }
+  .uk-tool__summary {
+    flex-basis: 100%;
+    order: 5;
+  }
+}
+
+@media (forced-colors: active) {
+  .uk-turn,
+  .uk-tool {
+    border: 1px solid CanvasText;
+  }
+  .uk-transcript__jump {
+    border: 1px solid ButtonText;
+  }
+}

@@ -4884,6 +4884,1436 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
             </div>
           </template>
         </section>
+        <section class="g-section" id="transcript" data-phase="Agent surfaces">
+          <h2>Transcript</h2>
+          <p>
+            A session as turns. Tool calls fold open to show their input and
+            output, and each one spells out how it ended: running, succeeded,
+            failed or denied. Thinking stays folded as "Thought for 12s". At the
+            bottom it follows new turns; scrolled up, a "Jump to latest" button
+            counts what arrived. Press
+            <kbd class="uk-kbd">j</kbd> and <kbd class="uk-kbd">k</kbd> to move
+            between turns and <kbd class="uk-kbd">e</kbd> to open or close the
+            focused tool call. New turns are announced in batches, such as "3
+            new messages".
+          </p>
+          <template class="g-demo">
+            <uk-transcript style="--uk-transcript-height: 520px">
+              <div class="uk-transcript">
+                <article class="uk-turn uk-turn--user">
+                  <header class="uk-turn__head">
+                    <span class="uk-turn__author">You</span>
+                    <time class="uk-turn__time" datetime="2026-12-16T14:02:00"
+                      >14:02</time
+                    >
+                  </header>
+                  <div class="uk-turn__body">
+                    <p>
+                      The webhook retries are double-charging. Can you find out
+                      why?
+                    </p>
+                  </div>
+                </article>
+
+                <details class="uk-turn uk-turn--thinking">
+                  <summary>Thought for 12s</summary>
+                  <div class="uk-turn__body">
+                    <p>
+                      Retries share one idempotency key only when the queue
+                      replays the same message. Check whether the key is
+                      regenerated per attempt.
+                    </p>
+                  </div>
+                </details>
+
+                <article class="uk-turn uk-turn--agent">
+                  <header class="uk-turn__head">
+                    <span class="uk-turn__author">
+                      <span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-indigo)"
+                        aria-hidden="true"
+                        >A</span
+                      >
+                      Atlas
+                    </span>
+                    <time class="uk-turn__time" datetime="2026-12-16T14:02:20"
+                      >14:02</time
+                    >
+                  </header>
+                  <div class="uk-turn__body">
+                    <p>
+                      I'll start with where the charge is created, then run the
+                      webhook tests.
+                    </p>
+                    <details class="uk-tool" data-status="succeeded">
+                      <summary class="uk-tool__head">
+                        <span class="uk-tool__name"
+                          ><span
+                            class="uk-icon uk-icon--sm"
+                            data-icon="file"
+                            aria-hidden="true"
+                          ></span
+                          >Read</span
+                        >
+                        <code class="uk-tool__summary"
+                          >src/billing/webhooks/charge.ts</code
+                        >
+                        <span class="uk-tool__status"
+                          ><span
+                            class="uk-icon uk-icon--sm"
+                            data-icon="check"
+                            aria-hidden="true"
+                          ></span
+                          >Succeeded</span
+                        >
+                        <span class="uk-tool__time">0.2s</span>
+                      </summary>
+                      <div class="uk-tool__body">
+                        <p class="uk-tool__label">Input</p>
+                        <pre>{ "path": "src/billing/webhooks/charge.ts" }</pre>
+                        <p class="uk-tool__label">Output</p>
+                        <pre>
+export async function charge(event: WebhookEvent) {
+  const key = crypto.randomUUID();
+  return stripe.charges.create({ amount: event.amount }, { idempotencyKey: key });
+}</pre>
+                      </div>
+                    </details>
+                    <details class="uk-tool" data-status="failed" open>
+                      <summary class="uk-tool__head">
+                        <span class="uk-tool__name"
+                          ><span
+                            class="uk-icon uk-icon--sm"
+                            data-icon="terminal"
+                            aria-hidden="true"
+                          ></span
+                          >Bash</span
+                        >
+                        <code class="uk-tool__summary"
+                          >pnpm test webhooks --run</code
+                        >
+                        <span class="uk-tool__status"
+                          ><span
+                            class="uk-glyph"
+                            data-state="failed"
+                            aria-hidden="true"
+                          ></span
+                          >Failed</span
+                        >
+                        <span class="uk-tool__time">8.4s</span>
+                      </summary>
+                      <div class="uk-tool__body">
+                        <p class="uk-tool__label">Input</p>
+                        <pre>pnpm test webhooks --run</pre>
+                        <p class="uk-tool__label">Output</p>
+                        <pre>
+FAIL  charge.test.ts &gt; retries reuse the idempotency key
+AssertionError: expected 2 distinct keys to equal 1
+Exit code 1</pre>
+                      </div>
+                    </details>
+                    <details class="uk-tool" data-status="denied">
+                      <summary class="uk-tool__head">
+                        <span class="uk-tool__name"
+                          ><span
+                            class="uk-icon uk-icon--sm"
+                            data-icon="terminal"
+                            aria-hidden="true"
+                          ></span
+                          >Bash</span
+                        >
+                        <code class="uk-tool__summary"
+                          >git push --force origin fix/webhook-retries</code
+                        >
+                        <span class="uk-tool__status"
+                          ><span
+                            class="uk-icon uk-icon--sm"
+                            data-icon="lock"
+                            aria-hidden="true"
+                          ></span
+                          >Denied</span
+                        >
+                        <span class="uk-tool__time">0s</span>
+                      </summary>
+                      <div class="uk-tool__body">
+                        <p class="uk-tool__label">Input</p>
+                        <pre>git push --force origin fix/webhook-retries</pre>
+                        <p class="uk-tool__label">Output</p>
+                        <pre>
+Denied by policy: force pushes need a person to approve.</pre>
+                      </div>
+                    </details>
+                    <details class="uk-tool" data-status="running">
+                      <summary class="uk-tool__head">
+                        <span class="uk-tool__name"
+                          ><span
+                            class="uk-icon uk-icon--sm"
+                            data-icon="tool"
+                            aria-hidden="true"
+                          ></span
+                          >Edit</span
+                        >
+                        <code class="uk-tool__summary"
+                          >src/billing/webhooks/charge.ts</code
+                        >
+                        <span class="uk-tool__status"
+                          ><span
+                            class="uk-glyph"
+                            data-state="working"
+                            aria-hidden="true"
+                          ></span
+                          >Running</span
+                        >
+                        <span class="uk-tool__time">1.1s</span>
+                      </summary>
+                      <div class="uk-tool__body">
+                        <p class="uk-tool__label">Input</p>
+                        <pre>Replace randomUUID() with event.id</pre>
+                      </div>
+                    </details>
+                  </div>
+                  <ul class="uk-turn__files" aria-label="Files touched">
+                    <li class="uk-chip uk-turn__file">
+                      <span class="uk-turn__name"
+                        >src/billing/webhooks/charge.ts</span
+                      >
+                      <span class="uk-turn__add">+4</span
+                      ><span class="uk-turn__del">&minus;2</span>
+                    </li>
+                    <li class="uk-chip uk-turn__file">
+                      <span class="uk-turn__name">charge.test.ts</span>
+                      <span class="uk-turn__add">+18</span
+                      ><span class="uk-turn__del">&minus;0</span>
+                    </li>
+                  </ul>
+                </article>
+              </div>
+            </uk-transcript>
+          </template>
+        </section>
+
+        <section class="g-section" id="log" data-phase="Agent surfaces">
+          <h2>Log</h2>
+          <p>
+            Live output in mono, with line numbers, times and a level tag in
+            words: DEBUG, INFO, WARN, ERROR. Follow pauses by itself when you
+            scroll up and says "Paused". Filter by text to highlight matches, or
+            by level. Lines are added together once per frame and the oldest
+            drop past
+            <code>max-lines</code>. Lines are not announced; only Follow and
+            Paused changes are.
+          </p>
+          <template class="g-demo">
+            <uk-log max-lines="500" style="--uk-log-height: 260px">
+              <div class="uk-log__lines" aria-label="Build log">
+                <div class="uk-log__line" data-level="info">
+                  <span class="uk-log__no" aria-hidden="true">1</span
+                  ><time class="uk-log__time">14:02:11</time
+                  ><span class="uk-log__level">INFO</span
+                  ><span class="uk-log__text"
+                    >Starting session in /srv/work/billing</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="debug">
+                  <span class="uk-log__no" aria-hidden="true">2</span
+                  ><time class="uk-log__time">14:02:11</time
+                  ><span class="uk-log__level">DEBUG</span
+                  ><span class="uk-log__text"
+                    >loaded 214 files from the index</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="info">
+                  <span class="uk-log__no" aria-hidden="true">3</span
+                  ><time class="uk-log__time">14:02:14</time
+                  ><span class="uk-log__level">INFO</span
+                  ><span class="uk-log__text"
+                    >tool Bash: pnpm install --frozen-lockfile</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="warn">
+                  <span class="uk-log__no" aria-hidden="true">4</span
+                  ><time class="uk-log__time">14:02:19</time
+                  ><span class="uk-log__level">WARN</span
+                  ><span class="uk-log__text"
+                    >deprecated package left-pad@1.3.0 still in the tree</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="info">
+                  <span class="uk-log__no" aria-hidden="true">5</span
+                  ><time class="uk-log__time">14:02:23</time
+                  ><span class="uk-log__level">INFO</span
+                  ><span class="uk-log__text"
+                    >tool Bash: pnpm test webhooks --run</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="error">
+                  <span class="uk-log__no" aria-hidden="true">6</span
+                  ><time class="uk-log__time">14:02:31</time
+                  ><span class="uk-log__level">ERROR</span
+                  ><span class="uk-log__text"
+                    >charge.test.ts: expected 2 distinct keys to equal 1</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="debug">
+                  <span class="uk-log__no" aria-hidden="true">7</span
+                  ><time class="uk-log__time">14:02:31</time
+                  ><span class="uk-log__level">DEBUG</span
+                  ><span class="uk-log__text">exit code 1 after 8.4s</span>
+                </div>
+                <div class="uk-log__line" data-level="warn">
+                  <span class="uk-log__no" aria-hidden="true">8</span
+                  ><time class="uk-log__time">14:02:40</time
+                  ><span class="uk-log__level">WARN</span
+                  ><span class="uk-log__text"
+                    >policy denied: git push --force origin
+                    fix/webhook-retries</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="info">
+                  <span class="uk-log__no" aria-hidden="true">9</span
+                  ><time class="uk-log__time">14:02:44</time
+                  ><span class="uk-log__level">INFO</span
+                  ><span class="uk-log__text"
+                    >tool Edit: src/billing/webhooks/charge.ts (+4 -2)</span
+                  >
+                </div>
+                <div class="uk-log__line" data-level="info">
+                  <span class="uk-log__no" aria-hidden="true">10</span
+                  ><time class="uk-log__time">14:02:49</time
+                  ><span class="uk-log__level">INFO</span
+                  ><span class="uk-log__text"
+                    >tool Bash: pnpm test webhooks --run -- a very long line to
+                    show how wrapping works when the Wrap switch is on, and how
+                    it scrolls sideways when off</span
+                  >
+                </div>
+              </div>
+            </uk-log>
+          </template>
+        </section>
+
+        <section class="g-section" id="composer" data-phase="Agent surfaces">
+          <h2>Composer</h2>
+          <p>
+            The reply box. It grows with the text. Enter adds a line and
+            <kbd class="uk-kbd">Ctrl</kbd>+<kbd class="uk-kbd">Enter</kbd> (<kbd
+              class="uk-kbd"
+              >&#8984;</kbd
+            ><kbd class="uk-kbd">Enter</kbd> on Apple devices) sends. Typing
+            <code>/</code> lists commands you can pick with the arrow keys and
+            Enter. For a risky reply, add <code>hold</code> and Send becomes
+            hold-to-send. Attachments are chips you can remove, a counter shows
+            when there is a <code>maxlength</code>, and
+            <code>sending</code> shows a disabled "Sending…".
+          </p>
+          <template class="g-demo">
+            <div class="g-stack" style="width: min(100%, 520px)">
+              <uk-composer
+                maxlength="2000"
+                data-commands="/stop=Stop the session,/status=Show where it is,/compact=Shrink the context"
+              >
+                <textarea
+                  class="uk-composer__input"
+                  rows="1"
+                  aria-label="Reply to Atlas"
+                  placeholder="Reply to Atlas. Type / for commands."
+                ></textarea>
+              </uk-composer>
+
+              <uk-composer hold>
+                <textarea
+                  class="uk-composer__input"
+                  rows="1"
+                  aria-label="Risky reply"
+                >
+Yes, force push and overwrite the release branch.</textarea>
+              </uk-composer>
+
+              <uk-composer sending>
+                <textarea
+                  class="uk-composer__input"
+                  rows="1"
+                  aria-label="Reply being sent"
+                >
+Looks good, go ahead and merge.</textarea>
+              </uk-composer>
+
+              <uk-composer maxlength="400">
+                <ul class="uk-composer__attachments" aria-label="Attachments">
+                  <li class="uk-composer__file" data-size="2150">
+                    <span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="attach"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="uk-composer__name">trace.log</span>
+                    <span class="uk-composer__size">2.1 KB</span>
+                    <button
+                      class="uk-composer__remove"
+                      type="button"
+                      aria-label="Remove trace.log"
+                    >
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="x"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </li>
+                  <li class="uk-composer__file" data-size="3774873">
+                    <span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="attach"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="uk-composer__name">failing-run.mp4</span>
+                    <span class="uk-composer__size">3.6 MB</span>
+                    <button
+                      class="uk-composer__remove"
+                      type="button"
+                      aria-label="Remove failing-run.mp4"
+                    >
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="x"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </li>
+                </ul>
+                <textarea
+                  class="uk-composer__input"
+                  rows="2"
+                  aria-label="Reply with files"
+                >
+Here is the run that fails. The second key appears on the retry after the timeout, which I think is the cause.</textarea>
+              </uk-composer>
+
+              <div style="padding-top: 120px">
+                <uk-composer
+                  data-commands="/stop=Stop the session,/status=Show where it is,/compact=Shrink the context"
+                >
+                  <textarea
+                    class="uk-composer__input"
+                    rows="1"
+                    aria-label="Reply with the command list open"
+                  >
+/st</textarea>
+                </uk-composer>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section
+          class="g-section"
+          id="session-header"
+          data-phase="Agent surfaces"
+        >
+          <h2>SessionHeader</h2>
+          <p>
+            The top of a session page: the agent, its state in words, the task,
+            then branch, machine, pull request and how long it has run. Pause
+            and More sit to the right and Stop is the red one. In a narrow space
+            the meta row stacks and the actions take their own row. It uses
+            container queries, so it needs no script.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <header class="uk-session-header">
+                <div class="uk-session-header__grid">
+                  <div class="uk-session-header__main">
+                    <div class="uk-session-header__who">
+                      <span class="uk-agent"
+                        ><span
+                          class="uk-avatar"
+                          style="--uk-identity: var(--uk-identity-indigo)"
+                          aria-hidden="true"
+                          >A</span
+                        >Atlas</span
+                      >
+                      <uk-state-label
+                        state="working"
+                        since="-4320"
+                      ></uk-state-label>
+                    </div>
+                    <h3 class="uk-session-header__title">
+                      Move billing webhooks onto the new queue
+                    </h3>
+                  </div>
+                  <div class="uk-session-header__actions">
+                    <button class="uk-btn" type="button">
+                      <span
+                        class="uk-icon"
+                        data-icon="pause"
+                        aria-hidden="true"
+                      ></span
+                      >Pause
+                    </button>
+                    <button class="uk-btn uk-btn--danger" type="button">
+                      <span
+                        class="uk-icon"
+                        data-icon="stop"
+                        aria-hidden="true"
+                      ></span
+                      >Stop
+                    </button>
+                    <button
+                      class="uk-btn uk-btn--quiet"
+                      type="button"
+                      aria-label="More actions"
+                    >
+                      <span
+                        class="uk-icon"
+                        data-icon="more"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </div>
+                  <ul
+                    class="uk-session-header__meta"
+                    aria-label="Session details"
+                  >
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="branch"
+                        aria-hidden="true"
+                      ></span
+                      ><code>fix/webhook-retries</code>
+                    </li>
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="server"
+                        aria-hidden="true"
+                      ></span
+                      >build-02
+                    </li>
+                    <li>
+                      <uk-pr-badge number="412" state="pending"></uk-pr-badge>
+                    </li>
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="clock"
+                        aria-hidden="true"
+                      ></span
+                      ><span class="uk-session-header__elapsed"
+                        >Running 1h12m</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </header>
+
+              <header class="uk-session-header">
+                <div class="uk-session-header__grid">
+                  <div class="uk-session-header__main">
+                    <div class="uk-session-header__who">
+                      <span class="uk-agent"
+                        ><span
+                          class="uk-avatar"
+                          style="--uk-identity: var(--uk-identity-coral)"
+                          aria-hidden="true"
+                          >B</span
+                        >Birch</span
+                      >
+                      <uk-state-label
+                        state="needs-approval"
+                        since="-310"
+                        overdue-after="300"
+                      ></uk-state-label>
+                    </div>
+                    <h3 class="uk-session-header__title">
+                      Rotate the staging database credentials
+                    </h3>
+                  </div>
+                  <div class="uk-session-header__actions">
+                    <button class="uk-btn" type="button">
+                      <span
+                        class="uk-icon"
+                        data-icon="pause"
+                        aria-hidden="true"
+                      ></span
+                      >Pause
+                    </button>
+                    <button class="uk-btn uk-btn--danger" type="button">
+                      <span
+                        class="uk-icon"
+                        data-icon="stop"
+                        aria-hidden="true"
+                      ></span
+                      >Stop
+                    </button>
+                    <button
+                      class="uk-btn uk-btn--quiet"
+                      type="button"
+                      aria-label="More actions"
+                    >
+                      <span
+                        class="uk-icon"
+                        data-icon="more"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </div>
+                  <ul
+                    class="uk-session-header__meta"
+                    aria-label="Session details"
+                  >
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="branch"
+                        aria-hidden="true"
+                      ></span
+                      ><code>ops/rotate-creds</code>
+                    </li>
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="server"
+                        aria-hidden="true"
+                      ></span
+                      >mac-mini
+                    </li>
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="clock"
+                        aria-hidden="true"
+                      ></span
+                      ><span class="uk-session-header__elapsed"
+                        >Running 24m</span
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </header>
+
+              <header class="uk-session-header">
+                <div class="uk-session-header__grid">
+                  <div class="uk-session-header__main">
+                    <div class="uk-session-header__who">
+                      <span class="uk-agent"
+                        ><span
+                          class="uk-avatar"
+                          style="--uk-identity: var(--uk-identity-mint)"
+                          aria-hidden="true"
+                          >C</span
+                        >Cedar</span
+                      >
+                      <uk-state-label
+                        state="failed"
+                        since="-900"
+                      ></uk-state-label>
+                    </div>
+                    <h3 class="uk-session-header__title">
+                      Upgrade the test runner
+                    </h3>
+                  </div>
+                  <div class="uk-session-header__actions">
+                    <button class="uk-btn" type="button">
+                      <span
+                        class="uk-icon"
+                        data-icon="play"
+                        aria-hidden="true"
+                      ></span
+                      >Resume
+                    </button>
+                    <button
+                      class="uk-btn uk-btn--danger"
+                      type="button"
+                      disabled
+                    >
+                      <span
+                        class="uk-icon"
+                        data-icon="stop"
+                        aria-hidden="true"
+                      ></span
+                      >Stop
+                    </button>
+                    <button
+                      class="uk-btn uk-btn--quiet"
+                      type="button"
+                      aria-label="More actions"
+                    >
+                      <span
+                        class="uk-icon"
+                        data-icon="more"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </div>
+                  <ul
+                    class="uk-session-header__meta"
+                    aria-label="Session details"
+                  >
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="branch"
+                        aria-hidden="true"
+                      ></span
+                      ><code>chore/runner-upgrade</code>
+                    </li>
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="server"
+                        aria-hidden="true"
+                      ></span
+                      >build-02
+                    </li>
+                    <li>
+                      <uk-pr-badge number="418" state="failing"></uk-pr-badge>
+                    </li>
+                    <li>
+                      <span
+                        class="uk-icon uk-icon--sm"
+                        data-icon="clock"
+                        aria-hidden="true"
+                      ></span
+                      ><span class="uk-session-header__elapsed">Ran 3h05m</span>
+                    </li>
+                  </ul>
+                </div>
+              </header>
+
+              <div style="width: 340px">
+                <header class="uk-session-header">
+                  <div class="uk-session-header__grid">
+                    <div class="uk-session-header__main">
+                      <div class="uk-session-header__who">
+                        <span class="uk-agent"
+                          ><span
+                            class="uk-avatar"
+                            style="--uk-identity: var(--uk-identity-violet)"
+                            aria-hidden="true"
+                            >D</span
+                          >Dune</span
+                        >
+                        <uk-state-label
+                          state="ready"
+                          since="-120"
+                        ></uk-state-label>
+                      </div>
+                      <h3 class="uk-session-header__title">
+                        Add pagination to the audit export
+                      </h3>
+                    </div>
+                    <div class="uk-session-header__actions">
+                      <button class="uk-btn" type="button">
+                        <span
+                          class="uk-icon"
+                          data-icon="pause"
+                          aria-hidden="true"
+                        ></span
+                        >Pause
+                      </button>
+                      <button class="uk-btn uk-btn--danger" type="button">
+                        <span
+                          class="uk-icon"
+                          data-icon="stop"
+                          aria-hidden="true"
+                        ></span
+                        >Stop
+                      </button>
+                      <button
+                        class="uk-btn uk-btn--quiet"
+                        type="button"
+                        aria-label="More actions"
+                      >
+                        <span
+                          class="uk-icon"
+                          data-icon="more"
+                          aria-hidden="true"
+                        ></span>
+                      </button>
+                    </div>
+                    <ul
+                      class="uk-session-header__meta"
+                      aria-label="Session details"
+                    >
+                      <li>
+                        <span
+                          class="uk-icon uk-icon--sm"
+                          data-icon="branch"
+                          aria-hidden="true"
+                        ></span
+                        ><code>feat/audit-pagination</code>
+                      </li>
+                      <li>
+                        <span
+                          class="uk-icon uk-icon--sm"
+                          data-icon="server"
+                          aria-hidden="true"
+                        ></span
+                        >build-01
+                      </li>
+                      <li>
+                        <uk-pr-badge number="421" state="ready"></uk-pr-badge>
+                      </li>
+                      <li>
+                        <span
+                          class="uk-icon uk-icon--sm"
+                          data-icon="clock"
+                          aria-hidden="true"
+                        ></span
+                        ><span class="uk-session-header__elapsed">Ran 47m</span>
+                      </li>
+                    </ul>
+                  </div>
+                </header>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section
+          class="g-section"
+          id="machine-card"
+          data-phase="Agent surfaces"
+        >
+          <h2>MachineCard</h2>
+          <p>
+            A host the agents run on: its name, whether it is Online, Degraded
+            or Offline, and "Last seen 4m ago", which keeps counting. CPU,
+            memory and disk show a percent, and from 70% a word: "getting
+            close", then "near limit" from 90%, the same bands as the usage
+            meter. The last card is plain server HTML with no script. (The small
+            dotted machine label in the session list is a different component.)
+          </p>
+          <template class="g-demo">
+            <div class="uk-machine-list">
+              <uk-machine
+                name="build-01"
+                status="online"
+                since="-3"
+                cpu="34"
+                memory="52"
+                disk="41"
+                sessions="2"
+              ></uk-machine>
+              <uk-machine
+                name="build-02"
+                status="degraded"
+                since="-240"
+                cpu="93"
+                memory="78"
+                disk="64"
+                sessions="3"
+              ></uk-machine>
+              <uk-machine
+                name="mac-mini"
+                status="offline"
+                since="-7380"
+                cpu="12"
+                memory="30"
+                disk="88"
+                sessions="0"
+              ></uk-machine>
+              <article class="uk-machine-card" data-status="online">
+                <header class="uk-machine-card__head">
+                  <h3 class="uk-machine-card__name">devbox</h3>
+                  <span class="uk-machine-card__status"
+                    ><span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                    >Online</span
+                  >
+                </header>
+                <p class="uk-machine-card__seen">
+                  Last seen <span class="uk-machine-card__ago">just now</span>
+                </p>
+                <dl class="uk-machine-card__meters">
+                  <div class="uk-machine-card__meter" data-level="warn">
+                    <dt class="uk-machine-card__label">CPU</dt>
+                    <dd class="uk-machine-card__reading">
+                      <span
+                        class="uk-machine-card__bar"
+                        aria-hidden="true"
+                        style="--uk-usage: 72%"
+                      ></span
+                      ><span class="uk-machine-card__pct">72%</span
+                      ><span class="uk-machine-card__level">getting close</span>
+                    </dd>
+                  </div>
+                </dl>
+                <p class="uk-machine-card__sessions">
+                  <strong>1</strong> running session
+                </p>
+              </article>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="spend-meter" data-phase="Agent surfaces">
+          <h2>SpendMeter</h2>
+          <p>
+            Today's spend against a budget, written out: "$31.40 of $50 · 63%".
+            Near the budget it says "getting close" or "near limit". Past it, it
+            says "Over budget by $4.10". The stacked bar splits the spend by
+            agent, and the legend names every series with its amount, so the
+            colours are never the only key. Money is formatted with
+            <code>Intl.NumberFormat</code>. A sparkline can sit in the trend
+            slot.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack" style="width: min(100%, 460px)">
+              <uk-spend-meter
+                budget="50"
+                spent="31.4"
+                currency="USD"
+                locale="en-US"
+                breakdown='[{"name":"Atlas","amount":18.9},{"name":"Birch","amount":9.4},{"name":"Cedar","amount":3.1}]'
+              >
+                <div class="uk-spend__trend">
+                  <uk-sparkline
+                    values="12,18,15,22,27,24,31.4"
+                    label="Daily spend, last 7 days"
+                    area
+                    dot
+                    tone="working"
+                  ></uk-sparkline>
+                </div>
+              </uk-spend-meter>
+              <uk-spend-meter
+                budget="50"
+                spent="46.2"
+                currency="USD"
+                locale="en-US"
+                breakdown='[{"name":"Atlas","amount":26.1},{"name":"Birch","amount":12.7},{"name":"Cedar","amount":4.9},{"name":"Dune","amount":2.5}]'
+              ></uk-spend-meter>
+              <uk-spend-meter
+                budget="50"
+                spent="54.1"
+                currency="USD"
+                locale="en-US"
+                breakdown='[{"name":"Atlas","amount":31.6},{"name":"Birch","amount":14.2},{"name":"Cedar","amount":8.3}]'
+              ></uk-spend-meter>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="sparkline" data-phase="Agent surfaces">
+          <h2>Sparkline</h2>
+          <p>
+            A small line for a trend, with no axes. Its label says the numbers
+            in words, for example "Tool calls per minute: last 6, min 3, max 8,
+            rising", so a screen reader gets the same answer. Optional area,
+            last-point dot and min and max markers. The tone follows the status
+            colours and changes when
+            <code>values</code> changes.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="g-row">
+                <uk-sparkline
+                  values="3,5,4,8,6"
+                  label="Tool calls per minute"
+                  tone="working"
+                  dot
+                ></uk-sparkline>
+                <span>Tool calls per minute · last 6 · rising</span>
+              </div>
+              <div class="g-row">
+                <uk-sparkline
+                  values="9,8,8,5,3,2"
+                  label="Tests passing"
+                  tone="done"
+                  area
+                  dot
+                ></uk-sparkline>
+                <span>Failures per run · last 2 · falling</span>
+              </div>
+              <div class="g-row">
+                <uk-sparkline
+                  values="1,2,2,4,7,12,19"
+                  label="Errors per hour"
+                  tone="error"
+                  area
+                  dot
+                  extremes
+                ></uk-sparkline>
+                <span>Errors per hour · last 19 · rising</span>
+              </div>
+              <div class="g-row">
+                <uk-sparkline
+                  values="4,6,3,5,4,5,4"
+                  label="Approvals per hour"
+                  tone="needs"
+                  extremes
+                ></uk-sparkline>
+                <span>Approvals per hour · last 4 · flat</span>
+              </div>
+              <div class="g-row">
+                <uk-sparkline
+                  values="2,2,3,5,5,8"
+                  label="PRs landed"
+                  tone="merged"
+                  area
+                ></uk-sparkline>
+                <span>PRs landed this week · last 8 · rising</span>
+              </div>
+              <div class="g-row">
+                <uk-sparkline
+                  values="6,6,6,6,6"
+                  label="Idle sessions"
+                  tone="muted"
+                  dot
+                ></uk-sparkline>
+                <span>Idle sessions · last 6 · flat</span>
+              </div>
+              <div class="g-row">
+                <uk-sparkline
+                  values="3,5,4,8,6,2,9,4,7,5,8,3"
+                  label="Tokens per minute"
+                  area
+                  dot
+                  extremes
+                  style="
+                    --uk-sparkline-width: 240px;
+                    --uk-sparkline-height: 40px;
+                  "
+                ></uk-sparkline>
+                <span>Larger, neutral tone, with min and max</span>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="timeline" data-phase="Agent surfaces">
+          <h2>Timeline</h2>
+          <p>
+            The events of a session down a rail: the time, a glyph, a title and
+            a short detail, with optional meta such as a command or a file. When
+            an event carries a tone it also carries a word for it ("Needs
+            approval", "Failed"), so colour is never the only signal. The
+            compact variant fits one event to a line.
+          </p>
+          <template class="g-demo">
+            <div class="g-stack" style="width: min(100%, 560px)">
+              <ol class="uk-timeline" aria-label="Session events">
+                <li class="uk-timeline__item" data-tone="muted">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:02:00"
+                    >14:02</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="starting"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <p class="uk-timeline__title">
+                      <span class="uk-timeline__label">Started</span>Session
+                      started on build-02
+                    </p>
+                    <p class="uk-timeline__detail">
+                      Branch fix/webhook-retries from main.
+                    </p>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="working">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:03:10"
+                    >14:03</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="working"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <p class="uk-timeline__title">
+                      <span class="uk-timeline__label">Working</span>Read the
+                      charge handler
+                    </p>
+                    <ul class="uk-timeline__meta">
+                      <li><code>src/billing/webhooks/charge.ts</code></li>
+                      <li>3 tool calls</li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="error">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:05:40"
+                    >14:05</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="failed"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <p class="uk-timeline__title">
+                      <span class="uk-timeline__label">Failed</span>Tests failed
+                    </p>
+                    <p class="uk-timeline__detail">
+                      Two distinct idempotency keys on one retry.
+                    </p>
+                    <ul class="uk-timeline__meta">
+                      <li><code>pnpm test webhooks --run</code></li>
+                      <li>Exit code 1 · 8.4s</li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="needs">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:08:02"
+                    >14:08</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="needs-approval"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <p class="uk-timeline__title">
+                      <span class="uk-timeline__label">Needs approval</span
+                      >Asked to force push
+                    </p>
+                    <ul class="uk-timeline__meta">
+                      <li>
+                        <code>git push --force origin fix/webhook-retries</code>
+                      </li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="done">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:21:30"
+                    >14:21</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <p class="uk-timeline__title">
+                      <span class="uk-timeline__label">Ready for review</span
+                      >Pull request opened
+                    </p>
+                    <ul class="uk-timeline__meta">
+                      <li>
+                        <uk-pr-badge number="412" state="ready"></uk-pr-badge>
+                      </li>
+                      <li>+22 &minus;6 in 2 files</li>
+                    </ul>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="merged">
+                  <time class="uk-timeline__time" datetime="2026-12-16T15:02:00"
+                    >15:02</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="merged"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <p class="uk-timeline__title">
+                      <span class="uk-timeline__label">Merged</span>Merged into
+                      main
+                    </p>
+                  </div>
+                </li>
+              </ol>
+
+              <ol
+                class="uk-timeline uk-timeline--compact"
+                aria-label="Session events, compact"
+              >
+                <li class="uk-timeline__item" data-tone="working">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:03:10"
+                    >14:03</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="working"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <span class="uk-timeline__title"
+                      ><span class="uk-timeline__label">Working</span>Read the
+                      charge handler</span
+                    >
+                    <span class="uk-timeline__detail">3 tool calls</span>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="error">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:05:40"
+                    >14:05</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="failed"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <span class="uk-timeline__title"
+                      ><span class="uk-timeline__label">Failed</span>Tests
+                      failed</span
+                    >
+                    <span class="uk-timeline__detail">8.4s</span>
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="needs">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:08:02"
+                    >14:08</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="needs-approval"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <span class="uk-timeline__title"
+                      ><span class="uk-timeline__label">Needs approval</span
+                      >Asked to force push</span
+                    >
+                  </div>
+                </li>
+                <li class="uk-timeline__item" data-tone="done">
+                  <time class="uk-timeline__time" datetime="2026-12-16T14:21:30"
+                    >14:21</time
+                  >
+                  <span class="uk-timeline__mark"
+                    ><span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                  ></span>
+                  <div class="uk-timeline__body">
+                    <span class="uk-timeline__title"
+                      ><span class="uk-timeline__label">Ready for review</span
+                      >Pull request opened</span
+                    >
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="file-tree" data-phase="Agent surfaces">
+          <h2>FileTree</h2>
+          <p>
+            The files a session changed. Each file shows a letter and, on hover
+            and to screen readers, its word: A added, M modified, D deleted, R
+            renamed. Folders show how many changes they hold. Collapsed folders
+            are hidden in the markup, so the list reads correctly with no
+            script. With script, use the arrow keys, Home and End to move, Right
+            and Left to open and close folders, Enter to select a file, and type
+            a name to jump to it.
+          </p>
+          <template class="g-demo">
+            <uk-file-tree style="width: min(100%, 420px)">
+              <ul class="uk-tree" role="tree" aria-label="Changed files">
+                <li role="treeitem" aria-expanded="true" data-path="src">
+                  <span class="uk-tree__row"
+                    ><span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="folder"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-tree__name">src</span></span
+                  >
+                  <ul role="group">
+                    <li
+                      role="treeitem"
+                      aria-expanded="true"
+                      data-path="src/billing"
+                    >
+                      <span class="uk-tree__row"
+                        ><span
+                          class="uk-icon uk-icon--sm"
+                          data-icon="folder"
+                          aria-hidden="true"
+                        ></span
+                        ><span class="uk-tree__name">billing</span></span
+                      >
+                      <ul role="group">
+                        <li
+                          role="treeitem"
+                          data-path="src/billing/charge.ts"
+                          data-status="M"
+                        >
+                          <span class="uk-tree__row"
+                            ><span
+                              class="uk-icon uk-icon--sm"
+                              data-icon="file"
+                              aria-hidden="true"
+                            ></span
+                            ><span class="uk-tree__name">charge.ts</span
+                            ><span
+                              class="uk-tree__status"
+                              data-status="M"
+                              title="Modified"
+                              ><span aria-hidden="true">M</span
+                              ><span class="uk-sr-only">Modified</span></span
+                            ></span
+                          >
+                        </li>
+                        <li
+                          role="treeitem"
+                          data-path="src/billing/retry-key.ts"
+                          data-status="A"
+                        >
+                          <span class="uk-tree__row"
+                            ><span
+                              class="uk-icon uk-icon--sm"
+                              data-icon="file"
+                              aria-hidden="true"
+                            ></span
+                            ><span class="uk-tree__name">retry-key.ts</span
+                            ><span
+                              class="uk-tree__status"
+                              data-status="A"
+                              title="Added"
+                              ><span aria-hidden="true">A</span
+                              ><span class="uk-sr-only">Added</span></span
+                            ></span
+                          >
+                        </li>
+                        <li
+                          role="treeitem"
+                          data-path="src/billing/legacy-hook.ts"
+                          data-status="D"
+                        >
+                          <span class="uk-tree__row"
+                            ><span
+                              class="uk-icon uk-icon--sm"
+                              data-icon="file"
+                              aria-hidden="true"
+                            ></span
+                            ><span class="uk-tree__name">legacy-hook.ts</span
+                            ><span
+                              class="uk-tree__status"
+                              data-status="D"
+                              title="Deleted"
+                              ><span aria-hidden="true">D</span
+                              ><span class="uk-sr-only">Deleted</span></span
+                            ></span
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                    <li
+                      role="treeitem"
+                      aria-expanded="false"
+                      data-path="src/queue"
+                    >
+                      <span class="uk-tree__row"
+                        ><span
+                          class="uk-icon uk-icon--sm"
+                          data-icon="folder"
+                          aria-hidden="true"
+                        ></span
+                        ><span class="uk-tree__name">queue</span></span
+                      >
+                      <ul role="group" hidden>
+                        <li
+                          role="treeitem"
+                          data-path="src/queue/worker.ts"
+                          data-status="R"
+                        >
+                          <span class="uk-tree__row"
+                            ><span
+                              class="uk-icon uk-icon--sm"
+                              data-icon="file"
+                              aria-hidden="true"
+                            ></span
+                            ><span class="uk-tree__name">worker.ts</span
+                            ><span
+                              class="uk-tree__status"
+                              data-status="R"
+                              title="Renamed"
+                              ><span aria-hidden="true">R</span
+                              ><span class="uk-sr-only">Renamed</span></span
+                            ></span
+                          >
+                        </li>
+                        <li
+                          role="treeitem"
+                          data-path="src/queue/index.ts"
+                          data-status="M"
+                        >
+                          <span class="uk-tree__row"
+                            ><span
+                              class="uk-icon uk-icon--sm"
+                              data-icon="file"
+                              aria-hidden="true"
+                            ></span
+                            ><span class="uk-tree__name">index.ts</span
+                            ><span
+                              class="uk-tree__status"
+                              data-status="M"
+                              title="Modified"
+                              ><span aria-hidden="true">M</span
+                              ><span class="uk-sr-only">Modified</span></span
+                            ></span
+                          >
+                        </li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+                <li role="treeitem" data-path="charge.test.ts" data-status="A">
+                  <span class="uk-tree__row"
+                    ><span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="file"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-tree__name">charge.test.ts</span
+                    ><span class="uk-tree__status" data-status="A" title="Added"
+                      ><span aria-hidden="true">A</span
+                      ><span class="uk-sr-only">Added</span></span
+                    ></span
+                  >
+                </li>
+                <li role="treeitem" data-path="README.md" data-status="M">
+                  <span class="uk-tree__row"
+                    ><span
+                      class="uk-icon uk-icon--sm"
+                      data-icon="file"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-tree__name">README.md</span
+                    ><span
+                      class="uk-tree__status"
+                      data-status="M"
+                      title="Modified"
+                      ><span aria-hidden="true">M</span
+                      ><span class="uk-sr-only">Modified</span></span
+                    ></span
+                  >
+                </li>
+              </ul>
+            </uk-file-tree>
+          </template>
+        </section>
       </main>
     </div>
   </body>

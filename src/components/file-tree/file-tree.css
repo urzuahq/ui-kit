@@ -1,0 +1,142 @@
+/*
+ * FileTree: changed files as a tree. The status letter (A, M, D, R) always
+ * comes with its word, shown on hover and read aloud; colour only backs it up.
+ */
+
+:where(uk-file-tree) {
+  display: block;
+  min-width: 0;
+}
+
+.uk-tree,
+.uk-tree [role='group'] {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-tree [role='group'] {
+  margin-inline-start: var(--uk-space-12);
+  padding-inline-start: var(--uk-space-4);
+  border-inline-start: 1px solid var(--uk-border-subtle);
+}
+
+.uk-tree [role='group'][hidden] {
+  display: none;
+}
+
+.uk-tree [role='treeitem'] {
+  position: relative;
+  outline: none;
+}
+
+.uk-tree__row {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-6);
+  min-height: var(--uk-size-row-compact);
+  padding: 0 var(--uk-space-8);
+  border-radius: var(--uk-radius-sm);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+  cursor: pointer;
+}
+
+.uk-tree__row:hover {
+  background: var(--uk-bg-hover);
+}
+
+.uk-tree [role='treeitem']:focus-visible > .uk-tree__row {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: -2px;
+}
+
+.uk-tree [role='treeitem'][aria-selected='true'] > .uk-tree__row {
+  background: var(--uk-bg-selected);
+}
+
+.uk-tree [aria-expanded] > .uk-tree__row::before {
+  content: '▸';
+  flex: none;
+  width: 1ch;
+  color: var(--uk-text-muted);
+}
+
+.uk-tree [aria-expanded='true'] > .uk-tree__row::before {
+  content: '▾';
+}
+
+.uk-tree [role='treeitem']:not([aria-expanded]) > .uk-tree__row {
+  padding-inline-start: calc(var(--uk-space-8) + 1ch + var(--uk-space-6));
+}
+
+.uk-tree__row .uk-icon {
+  color: var(--uk-text-muted);
+}
+
+.uk-tree__name {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-tree__count {
+  margin-inline-start: auto;
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.uk-tree__status {
+  --_fg: var(--uk-text-secondary);
+  --_bg: var(--uk-bg-inset);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-inline-start: auto;
+  border-radius: var(--uk-radius-xs);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-tree__status[data-status='A'] {
+  --_fg: var(--uk-diff-add-text);
+  --_bg: var(--uk-diff-add-bg);
+}
+.uk-tree__status[data-status='M'] {
+  --_fg: var(--uk-status-working-text);
+  --_bg: var(--uk-status-working-tint);
+}
+.uk-tree__status[data-status='D'] {
+  --_fg: var(--uk-diff-del-text);
+  --_bg: var(--uk-diff-del-bg);
+}
+.uk-tree__status[data-status='R'] {
+  --_fg: var(--uk-status-merged-text);
+  --_bg: var(--uk-status-merged-tint);
+}
+
+[data-status='D'] > .uk-tree__row .uk-tree__name {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+@media (forced-colors: active) {
+  .uk-tree__status {
+    border: 1px solid CanvasText;
+  }
+  .uk-tree [role='treeitem'][aria-selected='true'] > .uk-tree__row {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

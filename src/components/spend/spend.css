@@ -1,0 +1,190 @@
+/*
+ * Spend: "$31.40 of $50 · 63%" with a budget bar, a per-agent stacked bar and
+ * a legend. Over budget and near-limit are written out; the bar colour only
+ * backs them up. Series colours are the categorical chart palette.
+ */
+
+:where(.uk-spend, uk-spend-meter) {
+  --_level: var(--uk-text-secondary);
+  --_bar: var(--uk-status-working-fill);
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  min-width: 0;
+  padding: var(--uk-space-12);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-12);
+}
+
+:is(.uk-spend, uk-spend-meter)[data-level='warn'] {
+  --_level: var(--uk-status-needs-text);
+  --_bar: var(--uk-status-needs-fill);
+}
+
+:is(.uk-spend, uk-spend-meter)[data-level='high'],
+:is(.uk-spend, uk-spend-meter)[data-level='over'] {
+  --_level: var(--uk-status-error-text);
+  --_bar: var(--uk-status-error-fill);
+}
+
+.uk-spend__figures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--uk-space-4);
+  margin: 0;
+  color: var(--uk-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-spend__label {
+  margin-inline-end: var(--uk-space-6);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-spend__amount {
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-20);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-tight);
+}
+
+.uk-spend__pct {
+  color: var(--_level);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-spend__status {
+  margin: 0;
+  color: var(--_level);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-spend__bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-border-subtle);
+}
+
+.uk-spend__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--uk-spend, 0%);
+  border-radius: inherit;
+  background: var(--_bar);
+}
+
+.uk-spend__stack {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--uk-radius-xs);
+}
+
+.uk-spend__seg {
+  --_c: var(--uk-chart-cat-1);
+  flex: var(--uk-share, 1) 1 0;
+  min-width: 2px;
+  background: var(--_c);
+}
+
+.uk-spend__legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--uk-space-4) var(--uk-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.uk-spend__item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr);
+  grid-template-areas:
+    'sw name'
+    '. share';
+  column-gap: var(--uk-space-6);
+  align-items: center;
+}
+
+.uk-spend__swatch {
+  --_c: var(--uk-chart-cat-1);
+  grid-area: sw;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--_c);
+}
+
+.uk-spend__name {
+  grid-area: name;
+  overflow: hidden;
+  color: var(--uk-text-primary);
+  font-weight: var(--uk-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-spend__share {
+  grid-area: share;
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-spend__trend:empty {
+  display: none;
+}
+
+.uk-spend__trend {
+  color: var(--uk-text-secondary);
+}
+
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='1'] {
+  --_c: var(--uk-chart-cat-1);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='2'] {
+  --_c: var(--uk-chart-cat-2);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='3'] {
+  --_c: var(--uk-chart-cat-3);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='4'] {
+  --_c: var(--uk-chart-cat-4);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='5'] {
+  --_c: var(--uk-chart-cat-5);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='6'] {
+  --_c: var(--uk-chart-cat-6);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='7'] {
+  --_c: var(--uk-chart-cat-7);
+}
+:is(.uk-spend__seg, .uk-spend__swatch)[data-series='8'] {
+  --_c: var(--uk-chart-cat-8);
+}
+
+@media (forced-colors: active) {
+  .uk-spend__fill,
+  .uk-spend__seg,
+  .uk-spend__swatch {
+    forced-color-adjust: none;
+  }
+  .uk-spend__fill {
+    background: Highlight;
+  }
+  .uk-spend__bar,
+  .uk-spend__stack {
+    outline: 1px solid CanvasText;
+  }
+}

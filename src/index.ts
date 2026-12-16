@@ -43,6 +43,8 @@ export {
   matchesQuery,
   parseQuery,
 } from './components/command-palette/query';
+export type { Attachment, SendDetail } from './components/composer/composer';
+export { Composer, formatSize } from './components/composer/composer';
 export { CountHeader } from './components/count-header/count-header';
 export type { DialogCloseDetail } from './components/dialog/dialog';
 export { UkDialog } from './components/dialog/dialog';
@@ -63,12 +65,23 @@ export {
 } from './components/diff-view/parse';
 export { Banner } from './components/feedback/feedback';
 export { Field } from './components/field/field';
+export type { SelectDetail } from './components/file-tree/file-tree';
+export { FileTree } from './components/file-tree/file-tree';
 export { HoldButton } from './components/hold-button/hold-button';
 export type { HubSession, HubSummary } from './components/hub-tile/hub-tile';
 export { HubTile, summariseHub } from './components/hub-tile/hub-tile';
 export type { IconName } from './components/icon/names';
 export { ICON_NAMES } from './components/icon/names';
 export { UkTextarea } from './components/input/input';
+export type { LogInput, LogLevel, LogLine } from './components/log/log';
+export { Log } from './components/log/log';
+export type { MachineStatus } from './components/machine/machine';
+export {
+  lastSeenText,
+  Machine,
+  MACHINE_STATUS,
+  machineLevel,
+} from './components/machine/machine';
 export type { MenuSelectDetail } from './components/menu/menu';
 export { Menu } from './components/menu/menu';
 export type {
@@ -122,6 +135,15 @@ export {
   ShortcutSheet,
 } from './components/shortcut-sheet/shortcut-sheet';
 export { UkSlider } from './components/slider/slider';
+export type { Trend } from './components/sparkline/sparkline';
+export {
+  parseValues,
+  Sparkline,
+  summary,
+  trendOf,
+} from './components/sparkline/sparkline';
+export type { SpendShare } from './components/spend/spend';
+export { money, SpendMeter } from './components/spend/spend';
 export { StateLabel } from './components/state-label/state-label';
 export { StatusGlyph } from './components/status-glyph/status-glyph';
 export type { SelectionDetail } from './components/table/table';
@@ -135,6 +157,7 @@ export type {
 } from './components/toast/toast';
 export { toast, ToastRegion } from './components/toast/toast';
 export { Tooltip } from './components/tooltip/tooltip';
+export { Transcript } from './components/transcript/transcript';
 export type { UndoHandle, UndoOptions } from './components/undo-bar/undo-bar';
 export { UndoBar } from './components/undo-bar/undo-bar';
 export type {

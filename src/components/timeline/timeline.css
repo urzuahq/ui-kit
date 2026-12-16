@@ -1,0 +1,158 @@
+/*
+ * Timeline: a session's events down a rail. Each item can carry a tone, and
+ * the tone is always spelled in a `.uk-timeline__label`, never colour alone.
+ */
+
+.uk-timeline {
+  --_rail: var(--uk-border-default);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+}
+
+.uk-timeline__item {
+  --_tone: var(--uk-text-secondary);
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px 16px minmax(0, 1fr);
+  column-gap: var(--uk-space-8);
+  padding-bottom: var(--uk-space-16);
+}
+
+.uk-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.uk-timeline__item[data-tone='working'] {
+  --_tone: var(--uk-status-working-text);
+}
+.uk-timeline__item[data-tone='needs'] {
+  --_tone: var(--uk-status-needs-text);
+}
+.uk-timeline__item[data-tone='done'] {
+  --_tone: var(--uk-status-done-text);
+}
+.uk-timeline__item[data-tone='error'] {
+  --_tone: var(--uk-status-error-text);
+}
+.uk-timeline__item[data-tone='merged'] {
+  --_tone: var(--uk-status-merged-text);
+}
+.uk-timeline__item[data-tone='muted'] {
+  --_tone: var(--uk-text-muted);
+}
+
+.uk-timeline__item::before {
+  content: '';
+  position: absolute;
+  inset: 18px auto 0 calc(56px + var(--uk-space-8) + 7px);
+  width: 2px;
+  background: var(--_rail);
+}
+
+.uk-timeline__item:last-child::before {
+  display: none;
+}
+
+.uk-timeline__time {
+  padding-top: 1px;
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.uk-timeline__mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 18px;
+  color: var(--_tone);
+  background: var(--uk-bg-canvas);
+}
+
+.uk-timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-2);
+  min-width: 0;
+}
+
+.uk-timeline__title {
+  margin: 0;
+  font-weight: var(--uk-weight-medium);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.uk-timeline__label {
+  margin-inline-end: var(--uk-space-6);
+  color: var(--_tone);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-timeline__detail {
+  margin: 0;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  line-height: var(--uk-leading-prose);
+  overflow-wrap: anywhere;
+}
+
+.uk-timeline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uk-space-4) var(--uk-space-8);
+  margin: var(--uk-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-timeline__meta code {
+  font-family: var(--uk-font-mono);
+}
+
+/* Compact: one line per event. */
+
+.uk-timeline--compact .uk-timeline__item {
+  grid-template-columns: 44px 14px minmax(0, 1fr);
+  padding-bottom: var(--uk-space-6);
+  font-size: var(--uk-text-12);
+}
+
+.uk-timeline--compact .uk-timeline__item::before {
+  inset: 16px auto 0 calc(44px + var(--uk-space-8) + 6px);
+}
+
+.uk-timeline--compact .uk-timeline__mark {
+  width: 14px;
+  height: 16px;
+}
+
+.uk-timeline--compact .uk-timeline__body {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--uk-space-8);
+}
+
+.uk-timeline--compact .uk-timeline__detail,
+.uk-timeline--compact .uk-timeline__meta {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .uk-timeline__item::before {
+    background: CanvasText;
+  }
+}

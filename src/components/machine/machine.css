@@ -1,0 +1,174 @@
+/*
+ * MachineCard: a host the agents run on. Status is a glyph plus a word; each
+ * meter shows its percent and, from 70%, a level word ("getting close",
+ * "near limit"), the same bands as the usage meter. The session list's
+ * `.uk-machine` dot label is a different, smaller thing.
+ */
+
+.uk-machine-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--uk-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.uk-machine-card, uk-machine) {
+  --_status: var(--uk-status-done-text);
+  container: uk-machine / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  min-width: 0;
+  padding: var(--uk-space-12);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-12);
+}
+
+:is(.uk-machine-card, uk-machine)[data-status='degraded'] {
+  --_status: var(--uk-status-needs-text);
+  border-color: var(--uk-status-needs-ring);
+}
+
+:is(.uk-machine-card, uk-machine)[data-status='offline'] {
+  --_status: var(--uk-text-muted);
+}
+
+:is(.uk-machine-card, uk-machine)[data-status='offline']
+  :is(.uk-machine-card__meters, .uk-machine-card__sessions) {
+  opacity: var(--uk-opacity-muted);
+}
+
+.uk-machine-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+  min-width: 0;
+}
+
+.uk-machine-card__name {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-13);
+  font-weight: var(--uk-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-machine-card__status {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--uk-space-6);
+  color: var(--_status);
+  font-weight: var(--uk-weight-medium);
+  white-space: nowrap;
+}
+
+.uk-machine-card__seen {
+  margin: 0;
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-machine-card__meters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-6);
+  margin: 0;
+}
+
+.uk-machine-card__meter {
+  --_level: var(--uk-text-secondary);
+  --_bar: var(--uk-status-idle-fill);
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--uk-space-8);
+}
+
+.uk-machine-card__meter[data-level='warn'] {
+  --_level: var(--uk-status-needs-text);
+  --_bar: var(--uk-status-needs-fill);
+}
+
+.uk-machine-card__meter[data-level='high'] {
+  --_level: var(--uk-status-error-text);
+  --_bar: var(--uk-status-error-fill);
+}
+
+.uk-machine-card__label {
+  color: var(--uk-text-muted);
+}
+
+.uk-machine-card__reading {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  min-width: 0;
+  margin: 0;
+}
+
+.uk-machine-card__bar {
+  position: relative;
+  flex: 1 1 40px;
+  height: 6px;
+  min-width: 24px;
+  overflow: hidden;
+  border-radius: var(--uk-radius-full);
+  background: var(--uk-border-subtle);
+}
+
+.uk-machine-card__bar::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--uk-usage, 0%);
+  border-radius: inherit;
+  background: var(--_bar);
+}
+
+.uk-machine-card__pct {
+  min-width: 3ch;
+  color: var(--_level);
+  font-weight: var(--uk-weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.uk-machine-card__level {
+  color: var(--_level);
+  white-space: nowrap;
+}
+
+.uk-machine-card__sessions {
+  margin: 0;
+  color: var(--uk-text-secondary);
+}
+
+.uk-machine-card__sessions strong {
+  color: var(--uk-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+@container uk-machine (max-width: 200px) {
+  .uk-machine-card__level {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .uk-machine-card__bar::after {
+    background: CanvasText;
+  }
+  :is(.uk-machine-card, uk-machine) {
+    border: 1px solid CanvasText;
+  }
+}
