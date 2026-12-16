@@ -204,9 +204,33 @@ async function mountTokens(): Promise<void> {
 
 function mountControls(): void {
   const root = document.documentElement;
+  // Side by side follows the OS for the page around the panes; Dark and Light set it.
+  const setView = (view: string): void => {
+    root.dataset.view = view;
+    root.dataset.theme = view === 'both' ? 'auto' : view;
+    try {
+      localStorage.setItem('g-view', view);
+    } catch {
+      // Storage can be blocked; the choice then lasts for this page only.
+    }
+  };
+  let saved: string | null = null;
+  try {
+    saved = localStorage.getItem('g-view');
+  } catch {
+    saved = null;
+  }
+  const initial = ['both', 'dark', 'light'].includes(saved ?? '')
+    ? (saved as string)
+    : 'both';
+  setView(initial);
+  const radio = document.querySelector<HTMLInputElement>(
+    `input[name="g-view"][value="${initial}"]`
+  );
+  if (radio) radio.checked = true;
   document.addEventListener('change', event => {
     const input = event.target as HTMLInputElement;
-    if (input.name === 'g-view') root.dataset.view = input.value;
+    if (input.name === 'g-view') setView(input.value);
     if (input.name === 'g-vision') {
       if (input.value === 'cvd') root.dataset.vision = 'cvd';
       else delete root.dataset.vision;
