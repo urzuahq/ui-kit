@@ -124,6 +124,31 @@ colours map to system colours on their own.
 - **One state model.** There are 14 states in a fixed precedence. See
   `src/states.ts` or `tokens.json`.
 
+## Tooling
+
+- **Size budget.** `pnpm size` (after `pnpm build`) measures `dist/ui-kit.js`,
+  `dist/ui-kit.css` and `build/css/tokens.css`, raw and gzip, against
+  `size-budget.json`. It exits 1 when a file is over. `make ci` runs it. Raise
+  a budget in the same change that grows the bundle, and say why.
+- **Accessibility.** `pnpm test:a11y` runs axe (WCAG 2.1 A and AA) over the
+  built gallery's `main` in light and dark, with more contrast and with
+  colour-blind hues. Run `pnpm site` first, and `pnpm exec playwright install
+chromium` once. Any violation fails; a disabled rule needs a reason in
+  `tests/a11y/gallery.spec.ts`.
+- **Screenshot diffs.** `pnpm test:visual` compares every gallery section, in
+  both page themes at 1280px, with the baselines in
+  `tests/visual/__screenshots__/`. Baselines only match when rendered in the
+  Playwright image CI uses, so regenerate them with `make visual-update`
+  (it runs the image for the installed Playwright version through Docker),
+  review the changed PNGs, and commit them with the change. A local
+  `pnpm test:visual` outside that image can differ in fonts alone.
+- **Rust example.** [`examples/rust-status-page`](examples/rust-status-page)
+  is an axum app that renders a status page from server-built HTML. CI builds
+  it with `cargo build --locked`.
+
+CI runs the browser checks in a `browser` job and the Rust build in a
+`rust-example` job, both in parallel with `check`.
+
 ## Develop
 
 ```bash

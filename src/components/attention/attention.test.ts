@@ -23,8 +23,9 @@ describe('<uk-attention-badge>', () => {
     const button = badge.querySelector('button') as HTMLButtonElement;
     expect(button.textContent).toMatch(/2 need you/);
     expect(button.querySelector('kbd')?.textContent).toBeTruthy();
-    expect(button.getAttribute('aria-label')).toBe(
-      '2 need you. Jump to the latest'
+    expect(button.hasAttribute('aria-label')).toBe(false);
+    expect(button.querySelector('.uk-sr-only')?.textContent).toBe(
+      '. Jump to the latest'
     );
   });
 

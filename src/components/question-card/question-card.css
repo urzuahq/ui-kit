@@ -148,7 +148,7 @@
 
 /* Once answered, the picked option stays and the rest fade to 40%. */
 :is(.uk-qcard, .uk-peek)[data-answered] .uk-option:not([aria-pressed='true']) {
-  opacity: 0.4;
+  color: var(--uk-text-muted);
 }
 
 .uk-qcard__foot {
@@ -161,7 +161,6 @@
 
 .uk-qcard[data-sent] {
   gap: var(--uk-space-6);
-  opacity: 0.7;
 }
 
 .uk-qcard[data-sent] > :not(.uk-qcard__head, .uk-qcard__sent) {

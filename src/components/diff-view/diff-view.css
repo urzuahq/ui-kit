@@ -112,7 +112,7 @@
 .uk-diff__num {
   width: 44px;
   padding: 0 var(--uk-space-6);
-  color: var(--uk-text-dim);
+  color: var(--uk-text-muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
   vertical-align: top;

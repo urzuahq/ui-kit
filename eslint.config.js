@@ -25,7 +25,17 @@ export default tseslint.config(
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   eslintConfigPrettier,
-  { ignores: ['dist/**', 'build/**', '_site/**', 'node_modules/**'] },
+  {
+    ignores: [
+      'dist/**',
+      'build/**',
+      '_site/**',
+      'node_modules/**',
+      'test-results/**',
+      'playwright-report/**',
+      'examples/**/target/**',
+    ],
+  },
   {
     files: ['**/*.ts'],
     ...shared,

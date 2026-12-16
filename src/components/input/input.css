@@ -133,8 +133,11 @@
 
 .uk-input-group:has(.uk-input:disabled) {
   background: var(--uk-bg-inset);
-  opacity: var(--uk-opacity-disabled);
   cursor: not-allowed;
+}
+
+.uk-input-group:has(.uk-input:disabled) > :not(.uk-input-group__addon) {
+  opacity: var(--uk-opacity-disabled);
 }
 
 .uk-input-group:has(.uk-input[readonly]) {

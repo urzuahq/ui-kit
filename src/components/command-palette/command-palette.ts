@@ -132,6 +132,7 @@ export class CommandPalette extends HTMLElement {
     for (const heading of this.querySelectorAll<HTMLElement>(
       '.uk-palette__heading[data-group]'
     )) {
+      heading.setAttribute('role', 'presentation');
       heading.hidden = !this.items.some(
         i => !i.hidden && i.dataset.group === heading.dataset.group
       );

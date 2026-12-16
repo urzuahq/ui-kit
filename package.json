@@ -1,6 +1,6 @@
 {
   "name": "@urzuahq/ui-kit",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "private": true,
   "description": "Framework-free UI kit for agent inboxes and status pages: Clafoutis design tokens, CSS components and dependency-free custom elements.",
   "license": "UNLICENSED",
@@ -37,11 +37,17 @@
     "format:write": "prettier --write .",
     "type-check": "tsc --noEmit",
     "test": "vitest run",
+    "size": "tsx scripts/size.ts",
+    "test:a11y": "playwright test tests/a11y",
+    "test:visual": "playwright test tests/visual",
+    "test:visual:update": "playwright test tests/visual --update-snapshots",
     "clean": "rm -rf dist _site"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@clafoutis/cli": "1.4.2",
     "@eslint/js": "^9.39.5",
+    "@playwright/test": "1.66.0",
     "@types/node": "^22.20.8",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",

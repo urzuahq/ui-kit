@@ -1,0 +1,5 @@
+{
+  "dist/ui-kit.js": { "raw": 231600, "gzip": 53500 },
+  "dist/ui-kit.css": { "raw": 200000, "gzip": 28000 },
+  "build/css/tokens.css": { "raw": 16700, "gzip": 3450 }
+}

@@ -33,11 +33,7 @@ export class QuestionCard extends HTMLElement {
     this.classList.add('uk-qcard');
     if (!this.hasAttribute('tabindex')) this.tabIndex = 0;
     if (!this.getAttribute('role')) this.setAttribute('role', 'group');
-    whenParsed(() => {
-      prepareOptions(this);
-      const list = this.querySelector('.uk-options');
-      list?.setAttribute('aria-multiselectable', String(this.multiple));
-    });
+    whenParsed(() => prepareOptions(this));
     if (!this.contains(this.sent)) this.append(this.sent);
     this.undo = this.querySelector('uk-undo-bar');
     if (!this.undo) {

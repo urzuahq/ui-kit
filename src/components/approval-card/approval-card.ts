@@ -64,14 +64,25 @@ export class ApprovalCard extends HTMLElement {
     if (!this.getAttribute('role')) this.setAttribute('role', 'group');
     if (!this.contains(this.submitted)) this.append(this.submitted);
     if (!this.hasAttribute('data-decided')) {
-      this.dataset.locked = '';
-      this.lockTimer = setTimeout(() => delete this.dataset.locked, LOCK_MS);
+      this.setLocked(true);
+      this.lockTimer = setTimeout(() => this.setLocked(false), LOCK_MS);
     }
     this.preparePolicy();
     this.addEventListener('click', this.onClick);
     this.addEventListener('keydown', this.onKeyDown);
     this.addEventListener('uk-hold', this.onHold);
     this.addEventListener('input', this.onPolicyInput);
+  }
+
+  private setLocked(on: boolean): void {
+    if (on) this.dataset.locked = '';
+    else delete this.dataset.locked;
+    for (const button of this.querySelectorAll<HTMLElement>(
+      '.uk-approval__actions button'
+    )) {
+      if (on) button.setAttribute('aria-disabled', 'true');
+      else button.removeAttribute('aria-disabled');
+    }
   }
 
   disconnectedCallback(): void {

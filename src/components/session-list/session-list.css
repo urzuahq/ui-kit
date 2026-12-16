@@ -199,6 +199,16 @@
     [data-state='offline']
   ):not([aria-selected='true'])
   > :not(.uk-peek) {
+  color: var(--uk-text-muted);
+}
+
+.uk-session:is(
+    [data-state='done'],
+    [data-state='stopped'],
+    [data-state='idle'],
+    [data-state='offline']
+  ):not([aria-selected='true'])
+  > .uk-session__glyph {
   opacity: 0.6;
 }
 

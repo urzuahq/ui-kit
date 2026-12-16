@@ -63,8 +63,11 @@ describe('<uk-hub-tile>', () => {
     );
     expect(tile.querySelectorAll('.uk-hub__pip').length).toBe(4);
     expect(tile.querySelectorAll('.uk-hub__pip--empty').length).toBe(4);
-    expect(tile.querySelector('button')?.getAttribute('aria-label')).toBe(
-      '2 need you. Oldest: search-indexer, Needs approval. Open it.'
+    expect(tile.querySelector('button')?.hasAttribute('aria-label')).toBe(
+      false
+    );
+    expect(tile.querySelector('button')?.textContent).toContain(
+      'search-indexer · Needs approval'
     );
   });
 

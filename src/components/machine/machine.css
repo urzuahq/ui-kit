@@ -40,6 +40,15 @@
 
 :is(.uk-machine-card, uk-machine)[data-status='offline']
   :is(.uk-machine-card__meters, .uk-machine-card__sessions) {
+  color: var(--uk-text-muted);
+}
+
+:is(.uk-machine-card, uk-machine)[data-status='offline']
+  .uk-machine-card__meter {
+  --_level: var(--uk-text-muted);
+}
+
+:is(.uk-machine-card, uk-machine)[data-status='offline'] .uk-machine-card__bar {
   opacity: var(--uk-opacity-muted);
 }
 

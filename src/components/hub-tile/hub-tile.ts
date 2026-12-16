@@ -136,15 +136,6 @@ export class HubTile extends HTMLElement {
       ),
       el('span', { class: 'uk-hub__pips' }, ...pips)
     );
-    const lead = s.lead
-      ? ` Oldest: ${s.lead.title}, ${stateInfo(s.lead.state).label}.`
-      : '';
-    this.button.setAttribute(
-      'aria-label',
-      s.waiting
-        ? `${s.waiting} ${s.label.toLowerCase()}.${lead} Open it.`
-        : `${s.label}. ${count} sessions.${lead}`
-    );
   }
 
   private onClick = (): void => {

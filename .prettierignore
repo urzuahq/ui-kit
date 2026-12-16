@@ -3,3 +3,5 @@ build
 _site
 pnpm-lock.yaml
 tokens
+test-results/
+playwright-report/

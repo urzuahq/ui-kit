@@ -22,6 +22,7 @@
     "generators/**/*.ts",
     "scripts/**/*.ts",
     "gallery/**/*.ts",
+    "tests/**/*.ts",
     "*.config.ts"
   ],
   "exclude": ["node_modules", "dist", "_site"]

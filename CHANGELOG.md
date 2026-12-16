@@ -1,5 +1,34 @@
 # Changelog
 
+## v1.9.0
+
+Tooling:
+
+- `pnpm size` checks `dist/ui-kit.js`, `dist/ui-kit.css` and
+  `build/css/tokens.css` (raw and gzip) against `size-budget.json` and runs in
+  `make ci`.
+- `pnpm test:a11y` runs axe (WCAG 2.1 A and AA) over the built gallery in
+  light, dark, more-contrast and colour-blind modes. `pnpm test:visual` diffs
+  every gallery section in both page themes against committed baselines;
+  `make visual-update` regenerates them in the pinned Playwright image. CI runs
+  both in a new `browser` job, in parallel with `check`.
+- `examples/rust-status-page` is an axum app that serves a status page built
+  from server HTML (sessions, approval, machines, spend, log), with a
+  `rust-example` CI job.
+- Accessibility fixes the new check found: light-theme muted, accent, done,
+  needs and merged text and dark-theme merged text are slightly stronger so
+  text on tinted backgrounds reaches 4.5:1; settled session rows, decided
+  approvals, answered and sent question cards and offline machines now step
+  back with the muted text colour instead of opacity; the locked approval
+  actions carry `aria-disabled` while locked; the attention badge and hub tile
+  take their names from their visible text; the question card no longer sets
+  `aria-multiselectable` on a plain list; command palette group headings are
+  presentational; the disabled input group keeps its prefix legible; line
+  numbers in diffs use the muted text colour.
+- Known gap: the session list is a listbox holding headers, toggles and
+  row buttons, so the `nested-interactive` and `aria-required-children`
+  checks are off for now. It needs a grid or tree model.
+
 ## v1.8.0
 
 Agent surfaces:

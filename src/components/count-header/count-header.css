@@ -45,7 +45,7 @@
 }
 
 .uk-counts__sep {
-  color: var(--uk-text-dim);
+  color: var(--uk-text-muted);
 }
 
 .uk-counts__sep:last-child {

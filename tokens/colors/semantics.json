@@ -58,7 +58,7 @@
     },
     "muted": {
       "$type": "color",
-      "$value": "#6b6a66"
+      "$value": "#615f5b"
     },
     "dim": {
       "$type": "color",
@@ -84,7 +84,7 @@
     },
     "text": {
       "$type": "color",
-      "$value": "#2563eb"
+      "$value": "#1f5ad6"
     },
     "tint": {
       "$type": "color",
@@ -109,7 +109,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#2563eb"
+        "$value": "#1f5ad6"
       },
       "tint": {
         "$type": "color",
@@ -123,7 +123,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#8a5a00"
+        "$value": "#7d5200"
       },
       "tint": {
         "$type": "color",
@@ -141,7 +141,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#2c7a39"
+        "$value": "#26702f"
       },
       "tint": {
         "$type": "color",
@@ -169,7 +169,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#6b6a66"
+        "$value": "#615f5b"
       }
     },
     "muted": {
@@ -179,7 +179,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#6b6a66"
+        "$value": "#615f5b"
       }
     },
     "merged": {
@@ -189,7 +189,7 @@
       },
       "text": {
         "$type": "color",
-        "$value": "#7c4dcc"
+        "$value": "#7343c4"
       },
       "tint": {
         "$type": "color",

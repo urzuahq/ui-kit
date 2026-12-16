@@ -98,8 +98,10 @@
   display: none;
 }
 
-.uk-approval[data-decided] .uk-approval__head {
-  opacity: 0.6;
+.uk-approval[data-decided]
+  .uk-approval__head
+  :is(.uk-approval__kind, .uk-agent) {
+  color: var(--uk-text-muted);
 }
 
 .uk-approval__foot {

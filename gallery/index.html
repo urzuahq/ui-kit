@@ -967,14 +967,15 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
             Compact rows are 28px: glyph, title, the live summary or the literal
             question (in the needs colour), meta chips, then the state word and
             age. The summary fades out instead of ending in an ellipsis. Unread
-            is shown by weight and a dot, never by colour. Settled rows step
-            back to 60%. Comfortable rows add a mono
+            is shown by weight and a dot, never by colour. Settled rows turn
+            muted. Comfortable rows add a mono
             <code>branch · path</code> line.
           </p>
           <template class="g-demo">
-            <div class="uk-session-list">
+            <div class="uk-session-list" role="listbox" aria-label="Sessions">
               <article
                 class="uk-session"
+                role="option"
                 data-each-state
                 data-state="{{id}}"
                 aria-selected="false"
@@ -1004,9 +1005,15 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
           </template>
           <h3>Selected, unread, question, comfortable</h3>
           <template class="g-demo">
-            <div class="uk-session-list" data-density="comfortable">
+            <div
+              class="uk-session-list"
+              data-density="comfortable"
+              role="listbox"
+              aria-label="Sessions"
+            >
               <article
                 class="uk-session"
+                role="option"
                 data-state="needs-answer"
                 data-unread
                 aria-selected="true"
@@ -1037,6 +1044,7 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
               </article>
               <article
                 class="uk-session"
+                role="option"
                 data-state="working"
                 aria-selected="false"
               >
@@ -1198,9 +1206,10 @@ export default { presets: [ukPreset], content: ["./src/**/*.html"] };
             one panel triages a whole column.
           </p>
           <template class="g-demo">
-            <div class="uk-session-list">
+            <div class="uk-session-list" role="listbox" aria-label="Sessions">
               <article
                 class="uk-session"
+                role="option"
                 data-state="needs-answer"
                 aria-selected="true"
                 data-peek
@@ -1281,8 +1290,8 @@ Staging first</textarea>
           <p>
             Shows "1 of 4" with the keys that move between cards, two bubbles of
             thread context, the question at 15/600, then numbered options.
-            Picking turns the option green and fades the rest to 40%. The answer
-            waits out a 2s undo window, then the card collapses.
+            Picking turns the option green and mutes the rest. The answer waits
+            out a 2s undo window, then the card collapses.
           </p>
           <template class="g-demo">
             <uk-question-card>
@@ -1517,9 +1526,13 @@ Staging first</textarea>
                   >
                 </p>
                 <div class="uk-approval__actions">
-                  <button class="uk-btn" type="button">
+                  <button class="uk-btn" type="button" aria-disabled="true">
                     Deny <kbd class="uk-kbd">N</kbd></button
-                  ><button class="uk-btn uk-btn--primary" type="button">
+                  ><button
+                    class="uk-btn uk-btn--primary"
+                    type="button"
+                    aria-disabled="true"
+                  >
                     Approve plan <kbd class="uk-kbd">↵</kbd>
                   </button>
                 </div>

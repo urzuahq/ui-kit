@@ -74,18 +74,16 @@ export class AttentionBadge extends HTMLElement {
     this.button.dataset.count = String(n);
     if (n === 0) {
       this.button.replaceChildren('All clear');
-      this.button.setAttribute('aria-label', 'Nothing needs you');
+      this.button.setAttribute('aria-label', 'All clear. Nothing needs you');
     } else {
       this.button.replaceChildren(
         el('span', { 'aria-hidden': 'true' }, '←'),
         el('span', { class: 'uk-attn__count' }, String(n)),
         ` ${label}`,
-        el('kbd', { class: 'uk-kbd' }, comboLabel(combo))
+        el('span', { class: 'uk-sr-only' }, '. Jump to the latest'),
+        el('kbd', { class: 'uk-kbd', 'aria-hidden': 'true' }, comboLabel(combo))
       );
-      this.button.setAttribute(
-        'aria-label',
-        `${n} ${label}. Jump to the latest`
-      );
+      this.button.removeAttribute('aria-label');
     }
     if (this.hasAttribute('tab-title'))
       document.title = titleWithCount(document.title, n);
