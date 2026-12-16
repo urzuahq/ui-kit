@@ -1154,6 +1154,84 @@ await charges.create({ amount, key });</code></pre>
           </template>
         </section>
 
+        <section class="g-section" id="counter-badge" data-phase="Inbox">
+          <h2>Counter badge, tab title and risk mapping</h2>
+          <p>
+            A small count for tabs, nav items and section heads, a helper that
+            puts the count in the browser tab, and how two-level risk sources
+            map onto the three risk levels.
+          </p>
+          <h3>Risk from two-level and score sources</h3>
+          <p>
+            <code>risk="risky|safe"</code>, booleans and 0 to 1 scores map
+            through <code>riskLevel()</code>. A two-level source uses only high
+            and low.
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <uk-state-label risk="risky"></uk-state-label>
+              <uk-state-label risk="safe"></uk-state-label>
+              <uk-state-label state="risk-high"></uk-state-label>
+              <uk-state-label state="risk-low"></uk-state-label>
+              <uk-state-label risk="0.5"></uk-state-label>
+            </div>
+          </template>
+
+          <h3>Counter badge</h3>
+          <p>
+            A small numeric pill. <code>data-tone</code> tints it; the number is
+            always shown. Above <code>max</code> it reads 99+ and the accessible
+            name keeps the true count.
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <span class="uk-counter">3</span>
+              <span class="uk-counter" data-tone="needs">3</span>
+              <span class="uk-counter" data-tone="error">3</span>
+              <span class="uk-counter" data-tone="working">3</span>
+              <span class="uk-counter" data-tone="done">3</span>
+              <span class="uk-counter" data-tone="merged">3</span>
+              <uk-counter-badge
+                count="3"
+                label="need you"
+                tone="needs"
+              ></uk-counter-badge>
+              <uk-counter-badge
+                count="240"
+                label="unread"
+                tone="error"
+              ></uk-counter-badge>
+              <uk-counter-badge count="0" show-zero></uk-counter-badge>
+              <uk-counter-badge count="0" tone="needs"></uk-counter-badge>
+              <span class="g-mode__meta">Last one hides at zero</span>
+            </div>
+          </template>
+
+          <h3>Tab title</h3>
+          <p>
+            <code>&lt;uk-tab-title count="3"&gt;</code> prefixes the page title
+            as "(3) Title" and restores it when removed.
+          </p>
+          <template class="g-demo" data-plain>
+            <div class="g-row">
+              <button class="uk-btn" type="button" data-tab-title="inc">
+                More
+              </button>
+              <button class="uk-btn" type="button" data-tab-title="dec">
+                Fewer
+              </button>
+              <button class="uk-btn" type="button" data-tab-title="clear">
+                Restore
+              </button>
+              <uk-counter-badge
+                id="tt-{{uid}}-n"
+                count="0"
+                show-zero
+                label="in the tab title"
+              ></uk-counter-badge>
+            </div>
+          </template>
+        </section>
         <section class="g-section" id="session-row" data-phase="Inbox">
           <h2>SessionRow, every state</h2>
           <p>
@@ -3033,6 +3111,131 @@ pnpm ledger:backfill --env production \
           </template>
         </section>
 
+        <section class="g-section" id="pr-review" data-phase="Review and merge">
+          <h2>PR approval, tabs and review keys</h2>
+          <p>
+            A pull request waiting on your approval reads differently from one
+            with changes requested. PR panel tabs follow the ARIA tabs pattern,
+            and check rows and review items move with J/K and open with Enter.
+          </p>
+          <h3>Needs your approval</h3>
+          <template class="g-demo">
+            <div class="g-row" style="align-items: flex-start">
+              <uk-pr-panel data-pr="approval">
+                <header class="uk-prpanel__head">
+                  <h3 class="uk-prpanel__title">
+                    <uk-pr-badge number="431" state="approval"></uk-pr-badge>Add
+                    audit export
+                  </h3>
+                  <p class="uk-prpanel__branch">feat/audit-export → main</p>
+                  <div class="uk-prpanel__actions">
+                    <button
+                      class="uk-btn uk-btn--primary"
+                      type="button"
+                      data-action="merge"
+                    >
+                      Merge
+                    </button>
+                  </div>
+                </header>
+              </uk-pr-panel>
+              <uk-pr-panel data-pr="changes">
+                <header class="uk-prpanel__head">
+                  <h3 class="uk-prpanel__title">
+                    <uk-pr-badge number="432" state="changes"></uk-pr-badge>Trim
+                    retry policy
+                  </h3>
+                  <p class="uk-prpanel__branch">fix/retry → main</p>
+                  <div class="uk-prpanel__actions">
+                    <button class="uk-btn" type="button" data-action="fix">
+                      Fix
+                    </button>
+                  </div>
+                </header>
+              </uk-pr-panel>
+            </div>
+          </template>
+
+          <h3>Tabs and navigable checks</h3>
+          <p>
+            Left/Right/Home/End switch tabs. In Checks, J/K or Up/Down move
+            between rows and Enter fires <code>uk-check</code>.
+          </p>
+          <template class="g-demo">
+            <uk-pr-panel data-pr="failing">
+              <div class="uk-tabs" role="tablist" aria-label="Pull request">
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected="false"
+                  aria-controls="pc-a-{{uid}}"
+                >
+                  Changes
+                </button>
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected="true"
+                  aria-controls="pc-b-{{uid}}"
+                >
+                  Checks
+                </button>
+              </div>
+              <div role="tabpanel" id="pc-a-{{uid}}" hidden>
+                <p class="uk-check__detail">3 files changed.</p>
+              </div>
+              <div role="tabpanel" id="pc-b-{{uid}}">
+                <ul class="uk-checks">
+                  <li
+                    class="uk-check"
+                    data-id="lint"
+                    data-state="failed"
+                    data-blocking
+                  >
+                    <span class="uk-check__name">lint</span>
+                  </li>
+                  <li
+                    class="uk-check"
+                    data-id="unit"
+                    data-state="done"
+                    data-blocking
+                  >
+                    <span class="uk-check__name">unit tests</span>
+                  </li>
+                </ul>
+              </div>
+            </uk-pr-panel>
+          </template>
+
+          <h3>uk-review items and uk-pr rows</h3>
+          <p>
+            J/K or arrows move through the queue; Enter opens.
+            <code>&lt;uk-pr&gt;</code> is the badge under its class name.
+          </p>
+          <template class="g-demo">
+            <uk-review-queue>
+              <header class="uk-review-queue__head">
+                <strong>Review</strong>
+              </header>
+              <uk-review data-id="r1" data-agent="a">
+                <div class="uk-review__head">
+                  <uk-pr number="431" state="approval"></uk-pr> Add audit export
+                </div>
+                <button class="uk-btn" type="button" data-action="open">
+                  Open
+                </button>
+              </uk-review>
+              <uk-review data-id="r2" data-agent="b">
+                <div class="uk-review__head">
+                  <uk-pr number="432" state="changes"></uk-pr> Trim retry policy
+                </div>
+                <button class="uk-btn" type="button" data-action="open">
+                  Open
+                </button>
+              </uk-review>
+            </uk-review-queue>
+          </template>
+        </section>
         <section class="g-section" id="diff-view" data-phase="Review and merge">
           <h2>DiffView</h2>
           <p>
@@ -3347,6 +3550,190 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
           </template>
         </section>
 
+        <section class="g-section" id="hold-confirm" data-phase="Where we lead">
+          <h2>Arm, then hold</h2>
+          <p>
+            Two-step and hold-to-confirm together, holds inside the session
+            peek, a peek that sends on pick, and session rows sized for touch.
+          </p>
+          <template class="g-demo">
+            <h3>Arm, then hold</h3>
+            <p>
+              The first press arms the button and swaps its label; only a full
+              hold after that fires <code>uk-hold</code> and
+              <code>uk-confirm</code>. Esc, blur or 4 seconds disarms.
+            </p>
+            <uk-hold-button duration="800"
+              ><button
+                class="uk-btn uk-btn--primary"
+                type="button"
+                data-confirm="Now hold to allow"
+              >
+                <span class="uk-btn__label">Allow</span>
+              </button></uk-hold-button
+            >
+          </template>
+
+          <template class="g-demo">
+            <h3>Hold to send in a peek</h3>
+            <p>
+              Send sits in <code>&lt;uk-hold-button&gt;</code>, so a tap or
+              Enter sends nothing. Press <kbd class="uk-kbd">Space</kbd> on the
+              row to open the peek.
+            </p>
+            <uk-session-list id="hold-send-{{uid}}">
+              <article
+                class="uk-session"
+                data-id="hold-{{uid}}"
+                data-state="needs-answer"
+                data-since="-120"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph>
+                <span class="uk-session__title">release-notes</span>
+                <span class="uk-session__summary" data-question
+                  >Publish the notes now?</span
+                >
+                <uk-state-label class="uk-session__state"></uk-state-label>
+                <div class="uk-peek" hidden>
+                  <p class="uk-peek__question">Publish the notes now?</p>
+                  <textarea
+                    class="uk-reply"
+                    rows="2"
+                    placeholder="Reply…"
+                  ></textarea>
+                  <div class="uk-peek__actions">
+                    <uk-hold-button
+                      ><button
+                        class="uk-btn uk-btn--primary"
+                        type="button"
+                        data-action="send"
+                      >
+                        Hold to send
+                      </button></uk-hold-button
+                    >
+                  </div>
+                </div>
+              </article>
+            </uk-session-list>
+          </template>
+
+          <template class="g-demo">
+            <h3>Peek without a textarea, send on pick</h3>
+            <p>
+              <code>data-send-on-pick</code> on the peek sends as soon as an
+              option is tapped, still through the undo window. Without it, a
+              Send button is added.
+            </p>
+            <uk-session-list id="pick-send-{{uid}}">
+              <article
+                class="uk-session"
+                data-id="pick-{{uid}}"
+                data-state="needs-answer"
+                data-since="-90"
+              >
+                <uk-status-glyph
+                  class="uk-session__glyph"
+                  decorative
+                ></uk-status-glyph>
+                <span class="uk-session__title">schema-sync</span>
+                <span class="uk-session__summary" data-question
+                  >Which branch?</span
+                >
+                <uk-state-label class="uk-session__state"></uk-state-label>
+                <div class="uk-peek" data-send-on-pick hidden>
+                  <p class="uk-peek__question">Which branch?</p>
+                  <ol class="uk-options">
+                    <li>
+                      <button class="uk-option" type="button">
+                        <span class="uk-option__num"></span
+                        ><span class="uk-option__body"
+                          ><span class="uk-option__label">main</span></span
+                        >
+                      </button>
+                    </li>
+                    <li>
+                      <button class="uk-option" type="button">
+                        <span class="uk-option__num"></span
+                        ><span class="uk-option__body"
+                          ><span class="uk-option__label">release</span></span
+                        >
+                      </button>
+                    </li>
+                  </ol>
+                </div>
+              </article>
+            </uk-session-list>
+          </template>
+
+          <template class="g-demo">
+            <h3>Session list on a phone</h3>
+            <p>
+              Inside <code>.uk-phone</code> rows, the row menu, "… N more" and
+              the peek controls are at least 44px.
+            </p>
+            <div class="uk-phone">
+              <h2 class="uk-phone__head">
+                Needs you <span class="uk-chip" data-tone="needs">1</span>
+              </h2>
+              <uk-session-list id="phone-list-{{uid}}">
+                <article
+                  class="uk-session"
+                  data-id="phone-{{uid}}"
+                  data-state="needs-answer"
+                  data-since="-60"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph>
+                  <span class="uk-session__title">schema-sync</span>
+                  <span class="uk-session__summary" data-question
+                    >Which branch?</span
+                  >
+                  <uk-state-label class="uk-session__state"></uk-state-label>
+                  <div class="uk-peek" data-send-on-pick hidden>
+                    <p class="uk-peek__question">Which branch?</p>
+                    <ol class="uk-options">
+                      <li>
+                        <button class="uk-option" type="button">
+                          <span class="uk-option__num"></span
+                          ><span class="uk-option__body"
+                            ><span class="uk-option__label">main</span></span
+                          >
+                        </button>
+                      </li>
+                      <li>
+                        <button class="uk-option" type="button">
+                          <span class="uk-option__num"></span
+                          ><span class="uk-option__body"
+                            ><span class="uk-option__label">release</span></span
+                          >
+                        </button>
+                      </li>
+                    </ol>
+                  </div>
+                </article>
+                <article
+                  class="uk-session"
+                  data-id="phone-w-{{uid}}"
+                  data-state="working"
+                  data-since="-30"
+                >
+                  <uk-status-glyph
+                    class="uk-session__glyph"
+                    decorative
+                  ></uk-status-glyph>
+                  <span class="uk-session__title">lint-sweep</span>
+                  <span class="uk-session__summary">Fixing imports</span>
+                  <uk-state-label class="uk-session__state"></uk-state-label>
+                </article>
+              </uk-session-list>
+            </div>
+          </template>
+        </section>
         <section class="g-section" id="usage-meter" data-phase="Where we lead">
           <h2>UsageMeter</h2>
           <p>
@@ -3528,6 +3915,328 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
           </template>
         </section>
 
+        <section
+          class="g-section"
+          id="approval-kinds"
+          data-phase="Where we lead"
+        >
+          <h2>Any approval kind</h2>
+          <p>
+            Batch approvals with a fixed list, a pending state until the server
+            confirms, and a failure you can retry. Per-item cost. Always allow
+            and the audit trail for PR merges, deploys and status changes, not
+            only commands.
+          </p>
+          <!-- Batch approval: fixed list, pending, failed -->
+          <h3>Fixed list</h3>
+          <p>
+            No checkboxes: every listed request is included, and the count still
+            follows the list. Holding shows "Submitting…" until the server
+            confirms.
+          </p>
+          <template class="g-demo">
+            <uk-batch-approval pattern="deploy *" fixed>
+              <p class="uk-batch__summary">
+                <span class="uk-chip" data-tone="needs">Needs approval</span>
+                Approve all <strong data-count>2</strong> like this:
+                <code class="uk-batch__pattern">deploy *</code>
+              </p>
+              <ul class="uk-batch__items">
+                <li class="uk-batch__item" data-id="api">
+                  <code>deploy api --env staging</code
+                  ><uk-item-cost amount="0.42" estimate></uk-item-cost>
+                </li>
+                <li class="uk-batch__item" data-id="web">
+                  <code>deploy web --env staging</code
+                  ><uk-item-cost amount="0.18" estimate></uk-item-cost>
+                </li>
+              </ul>
+              <div class="uk-batch__actions">
+                <button class="uk-btn" type="button" data-dismiss>
+                  Review one by one
+                </button>
+                <uk-hold-button
+                  ><button class="uk-btn uk-btn--primary" type="button">
+                    Hold to allow <span data-count>2</span>
+                  </button></uk-hold-button
+                >
+              </div>
+            </uk-batch-approval>
+          </template>
+
+          <h3>Pending</h3>
+          <p>
+            After the hold: a text label, disabled controls and aria-busy until
+            the server answers.
+          </p>
+          <template class="g-demo">
+            <div class="uk-batch" data-state="pending" aria-busy="true">
+              <p class="uk-batch__summary">
+                Approve all <strong>2</strong> like this:
+                <code class="uk-batch__pattern">deploy *</code>
+              </p>
+              <ul class="uk-batch__items">
+                <li class="uk-batch__item" data-id="api">
+                  <code>deploy api --env staging</code>
+                </li>
+                <li class="uk-batch__item" data-id="web">
+                  <code>deploy web --env staging</code>
+                </li>
+              </ul>
+              <div class="uk-batch__actions">
+                <button class="uk-btn" type="button" data-dismiss disabled>
+                  Review one by one
+                </button>
+                <button class="uk-btn uk-btn--primary" type="button" disabled>
+                  Hold to allow 2
+                </button>
+              </div>
+              <p class="uk-batch__submitted" role="status">
+                Submitting… Allowing 2 matching deploy *
+              </p>
+            </div>
+          </template>
+
+          <h3>Failed</h3>
+          <p>
+            The server refused. The error is named in text and the hold can be
+            tried again.
+          </p>
+          <template class="g-demo">
+            <div class="uk-batch" data-state="failed">
+              <p class="uk-batch__summary">
+                Approve all <strong>2</strong> like this:
+                <code class="uk-batch__pattern">deploy *</code>
+              </p>
+              <ul class="uk-batch__items">
+                <li class="uk-batch__item" data-id="api">
+                  <code>deploy api --env staging</code>
+                </li>
+                <li class="uk-batch__item" data-id="web">
+                  <code>deploy web --env staging</code>
+                </li>
+              </ul>
+              <div class="uk-batch__actions">
+                <button class="uk-btn" type="button" data-dismiss>
+                  Review one by one
+                </button>
+                <button class="uk-btn uk-btn--primary" type="button">
+                  Hold to allow 2
+                </button>
+              </div>
+              <p class="uk-batch__submitted" role="alert">
+                Failed · Server unreachable. Hold to try again.
+              </p>
+            </div>
+          </template>
+
+          <!-- Item cost -->
+          <h3>Item cost</h3>
+          <p>
+            An estimate in money, a plain amount, a token count, and an unknown
+            cost. Screen readers get the full label.
+          </p>
+          <template class="g-demo">
+            <p style="display: flex; flex-wrap: wrap; gap: var(--uk-space-16)">
+              <uk-item-cost amount="0.42" estimate></uk-item-cost>
+              <uk-item-cost amount="3" currency="EUR"></uk-item-cost>
+              <uk-item-cost amount="0.003" estimate></uk-item-cost>
+              <uk-item-cost
+                amount="12400"
+                unit="tokens"
+                estimate
+              ></uk-item-cost>
+              <uk-item-cost></uk-item-cost>
+            </p>
+          </template>
+
+          <h3>Item cost in an approval card</h3>
+          <p>The cost sits in the card head, next to the kind and agent.</p>
+          <template class="g-demo">
+            <uk-approval-card
+              data-kind="permission"
+              data-subject-kind="deploy"
+              data-subject="api production"
+            >
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind">Deploy</span>
+                <uk-item-cost amount="1.20" estimate></uk-item-cost>
+              </header>
+              <p class="uk-approval__what">Deploy api to production</p>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button" data-decision="deny">
+                  Deny <kbd class="uk-kbd">N</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-decision="allow-once"
+                >
+                  Allow once <kbd class="uk-kbd">↵</kbd>
+                </button>
+              </div>
+            </uk-approval-card>
+          </template>
+
+          <!-- Approval card: other kinds -->
+          <h3>Always allow a PR merge</h3>
+          <p>
+            No command block. The rule is suggested from the target and scoped
+            to the kind; the decision line names the kind.
+          </p>
+          <template class="g-demo">
+            <uk-approval-card
+              data-kind="permission"
+              data-subject-kind="merge"
+              data-subject="acme/api#142"
+            >
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind" data-subject-kind-label></span>
+                <span class="uk-agent"
+                  ><span
+                    class="uk-avatar"
+                    style="--uk-identity: var(--uk-identity-violet)"
+                    >B</span
+                  >billing-worker</span
+                >
+              </header>
+              <p class="uk-approval__what">
+                Merge <strong>acme/api#142</strong> into main
+                <span class="uk-approval__why">after checks passed.</span>
+              </p>
+              <fieldset
+                class="uk-policy"
+                hidden
+                data-samples='["acme/api#139","acme/api#150","acme/web#12"]'
+              >
+                <legend class="uk-policy__title">
+                  Always allow PR merge matching
+                </legend>
+                <p class="uk-policy__rule">
+                  <input
+                    class="uk-policy__pattern"
+                    name="pattern"
+                    aria-label="Pattern"
+                  />
+                  <label
+                    >scope
+                    <select name="scope">
+                      <option value="agent">this agent</option>
+                      <option value="project">this project</option>
+                    </select>
+                  </label>
+                </p>
+                <p class="uk-policy__matches"></p>
+              </fieldset>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button" data-decision="deny">
+                  Deny <kbd class="uk-kbd">N</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-decision="allow-once"
+                >
+                  Allow once <kbd class="uk-kbd">↵</kbd>
+                </button>
+                <button
+                  class="uk-btn"
+                  type="button"
+                  data-decision="always-allow"
+                >
+                  Always allow <kbd class="uk-kbd" data-combo="mod+enter"></kbd>
+                </button>
+              </div>
+            </uk-approval-card>
+          </template>
+
+          <h3>Record status change</h3>
+          <p>Any kind word works; unknown kinds are shown as written.</p>
+          <template class="g-demo">
+            <uk-approval-card
+              data-kind="permission"
+              data-subject-kind="record-status"
+              data-subject="invoice/INV-2041"
+            >
+              <header class="uk-approval__head">
+                <span class="uk-approval__kind" data-subject-kind-label></span>
+              </header>
+              <p class="uk-approval__what">
+                Mark <strong>invoice/INV-2041</strong> as paid
+              </p>
+              <div class="uk-approval__actions">
+                <button class="uk-btn" type="button" data-decision="deny">
+                  Deny <kbd class="uk-kbd">N</kbd>
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-decision="allow-once"
+                >
+                  Allow once <kbd class="uk-kbd">↵</kbd>
+                </button>
+              </div>
+            </uk-approval-card>
+          </template>
+
+          <!-- Audit rows with a kind (append to a ul.uk-audit) -->
+          <h3>Audit rows by kind</h3>
+          <p>
+            A kind label sits before the target. Command entries without a kind
+            look as before.
+          </p>
+          <template class="g-demo">
+            <ul class="uk-audit" aria-label="Approval history by kind">
+              <li
+                class="uk-audit__row"
+                data-decision="allow-once"
+                data-kind="merge"
+              >
+                <time class="uk-audit__time">14:11</time
+                ><span class="uk-audit__who">you</span
+                ><span class="uk-chip" data-tone="done">Allowed once</span
+                ><span class="uk-audit__kind">PR merge</span
+                ><span class="uk-audit__what" title="acme/api#142"
+                  >acme/api#142</span
+                ><span class="uk-audit__via">via key · billing-worker</span>
+              </li>
+              <li
+                class="uk-audit__row"
+                data-decision="always-allow"
+                data-kind="deploy"
+              >
+                <time class="uk-audit__time">14:09</time
+                ><span class="uk-audit__who">rule</span
+                ><span class="uk-chip" data-tone="merged">Always allowed</span
+                ><span class="uk-audit__kind">Deploy</span
+                ><span class="uk-audit__what" title="api staging"
+                  >api staging</span
+                ><span class="uk-audit__via">by rule <code>api *</code></span>
+              </li>
+              <li
+                class="uk-audit__row"
+                data-decision="deny"
+                data-kind="record-status"
+              >
+                <time class="uk-audit__time">14:05</time
+                ><span class="uk-audit__who">you</span
+                ><span class="uk-chip" data-tone="muted">Denied</span
+                ><span class="uk-audit__kind">record status</span
+                ><span class="uk-audit__what" title="invoice/INV-2041"
+                  >invoice/INV-2041</span
+                ><span class="uk-audit__via">via click</span>
+              </li>
+              <li class="uk-audit__row" data-decision="allow-once">
+                <time class="uk-audit__time">14:02</time
+                ><span class="uk-audit__who">you</span
+                ><span class="uk-chip" data-tone="done">Allowed once</span
+                ><span class="uk-audit__what" title="pnpm db:migrate"
+                  >pnpm db:migrate</span
+                ><span class="uk-audit__via">via key</span>
+              </li>
+            </ul>
+          </template>
+        </section>
         <section class="g-section" id="attention-badge" data-phase="Attention">
           <h2>AttentionBadge</h2>
           <p>

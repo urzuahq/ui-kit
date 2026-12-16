@@ -1,0 +1,24 @@
+/* ItemCost: what one approval will cost, beside the item it belongs to. */
+
+.uk-cost {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--uk-space-2);
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.uk-cost__marker {
+  color: var(--uk-text-muted);
+}
+
+.uk-cost[data-unknown] {
+  color: var(--uk-text-muted);
+}
+
+.uk-batch__item .uk-cost,
+.uk-approval__head .uk-cost {
+  margin-inline-start: auto;
+}

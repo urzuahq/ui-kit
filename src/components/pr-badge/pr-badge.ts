@@ -1,7 +1,14 @@
 import { define, el } from '../../core/dom';
 
 export type PrState =
-  'failing' | 'changes' | 'pending' | 'ready' | 'draft' | 'merged' | 'closed';
+  | 'failing'
+  | 'changes'
+  | 'approval'
+  | 'pending'
+  | 'ready'
+  | 'draft'
+  | 'merged'
+  | 'closed';
 
 export interface PrRef {
   number: number;
@@ -13,6 +20,7 @@ export interface PrRef {
 export const PR_ORDER: readonly PrState[] = [
   'failing',
   'changes',
+  'approval',
   'pending',
   'ready',
   'draft',
@@ -23,6 +31,7 @@ export const PR_ORDER: readonly PrState[] = [
 export const PR_LABEL: Record<PrState, string> = {
   failing: 'checks failing',
   changes: 'changes requested',
+  approval: 'needs your approval',
   pending: 'checks running',
   ready: 'ready to merge',
   draft: 'draft',
@@ -33,6 +42,7 @@ export const PR_LABEL: Record<PrState, string> = {
 const SHORT: Record<PrState, string> = {
   failing: 'failing',
   changes: 'changes',
+  approval: 'needs approval',
   pending: 'pending',
   ready: 'ready',
   draft: 'draft',
@@ -51,7 +61,9 @@ export function loudestPr(prs: readonly PrRef[]): PrRef | null {
 /**
  * `<uk-pr-badge number="412" state="failing" href="…">` or, for several,
  * `prs='[{"number":412,"state":"failing"},{"number":413,"state":"ready"}]'`
- * which renders "3 PRs · 1 failing" tinted by the loudest.
+ * which renders "3 PRs · 1 failing" tinted by the loudest. `state="approval"`
+ * reads "needs approval": the PR waits on the viewer, unlike `changes`, which
+ * waits on the author.
  */
 export class PrBadge extends HTMLElement {
   static observedAttributes = ['number', 'state', 'prs', 'href'];
@@ -111,4 +123,11 @@ export class PrBadge extends HTMLElement {
   }
 }
 
+/**
+ * `<uk-pr number="412" state="failing">`: the same badge under the name of its
+ * `.uk-pr` class, for PR lists and review queues.
+ */
+export class Pr extends PrBadge {}
+
 define('uk-pr-badge', PrBadge);
+define('uk-pr', Pr);

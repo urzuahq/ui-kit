@@ -29,6 +29,7 @@ export type { ConfirmDetail } from './components/button/button';
 export {
   arm,
   copyText,
+  disarm,
   markCopied,
   markCopyFailed,
 } from './components/button/button';
@@ -53,6 +54,10 @@ export {
 export type { Attachment, SendDetail } from './components/composer/composer';
 export { Composer, formatSize } from './components/composer/composer';
 export { CountHeader } from './components/count-header/count-header';
+export {
+  CounterBadge,
+  formatCount,
+} from './components/counter-badge/counter-badge';
 export type { DialogCloseDetail } from './components/dialog/dialog';
 export { UkDialog } from './components/dialog/dialog';
 export type {
@@ -80,6 +85,7 @@ export { HubTile, summariseHub } from './components/hub-tile/hub-tile';
 export type { IconName } from './components/icon/names';
 export { ICON_NAMES } from './components/icon/names';
 export { UkTextarea } from './components/input/input';
+export { formatCost, ItemCost } from './components/item-cost/item-cost';
 export type { LogInput, LogLevel, LogLine } from './components/log/log';
 export { Log } from './components/log/log';
 export type { MachineStatus } from './components/machine/machine';
@@ -103,17 +109,24 @@ export type { PolicyRule } from './components/policy/pattern';
 export {
   commandPattern,
   describeMatches,
+  kindLabel,
   matchesPattern,
   readPolicy,
+  subjectPattern,
 } from './components/policy/pattern';
 export { Popover } from './components/popover/popover';
 export type { PrRef, PrState } from './components/pr-badge/pr-badge';
 export {
   loudestPr,
+  Pr,
   PR_LABEL,
   PR_ORDER,
   PrBadge,
 } from './components/pr-badge/pr-badge';
+export type {
+  PrCheckDetail,
+  PrTabDetail,
+} from './components/pr-panel/pr-panel';
 export { PrPanel } from './components/pr-panel/pr-panel';
 export type { AnswerDetail } from './components/question-card/question-card';
 export { QuestionCard } from './components/question-card/question-card';
@@ -121,7 +134,7 @@ export type {
   ReviewAction,
   ReviewDetail,
 } from './components/review-card/review-card';
-export { ReviewQueue } from './components/review-card/review-card';
+export { Review, ReviewQueue } from './components/review-card/review-card';
 export type { SearchDetail } from './components/search/search';
 export { UkSearch } from './components/search/search';
 export { SegmentedControl } from './components/segmented-control/segmented-control';
@@ -152,8 +165,20 @@ export {
 export type { SpendShare } from './components/spend/spend';
 export { money, SpendMeter } from './components/spend/spend';
 export type { RiskLevel } from './components/state-label/state-label';
-export { RISK, StateLabel } from './components/state-label/state-label';
+export {
+  RISK,
+  riskLevel,
+  StateLabel,
+} from './components/state-label/state-label';
 export { StatusGlyph } from './components/status-glyph/status-glyph';
+export type {
+  TabTitle,
+  TabTitleOptions,
+} from './components/tab-title/tab-title';
+export {
+  createTabTitle,
+  TabTitleElement,
+} from './components/tab-title/tab-title';
 export type { SelectionDetail } from './components/table/table';
 export { UkTable } from './components/table/table';
 export type { TabDetail } from './components/tabs/tabs';

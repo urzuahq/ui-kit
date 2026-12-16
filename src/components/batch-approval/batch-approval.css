@@ -96,3 +96,24 @@
 .uk-batch[data-decided] > :not(.uk-batch__submitted) {
   display: none;
 }
+
+.uk-batch[data-state='pending'] .uk-batch__submitted {
+  color: var(--uk-text-secondary);
+}
+
+.uk-batch[data-state='pending'] .uk-batch__actions {
+  opacity: 0.6;
+}
+
+.uk-batch[data-state='failed'] {
+  border-color: var(--uk-status-error-fill);
+}
+
+.uk-batch[data-state='failed'] .uk-batch__submitted {
+  color: var(--uk-status-error-text);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-batch[fixed] .uk-batch__item {
+  color: var(--uk-text-primary);
+}

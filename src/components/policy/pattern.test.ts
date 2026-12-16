@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   commandPattern,
   describeMatches,
+  kindLabel,
   matchesPattern,
   readPolicy,
+  subjectPattern,
 } from './pattern';
 
 describe('commandPattern', () => {
@@ -61,5 +63,29 @@ describe('readPolicy', () => {
       scope: 'project',
       expires: '24h',
     });
+  });
+});
+
+describe('subjectPattern and kindLabel', () => {
+  it('wildcards the trailing id of a target', () => {
+    expect(subjectPattern('acme/api#142')).toBe('acme/api#*');
+    expect(subjectPattern('acme/api/prod')).toBe('acme/api/*');
+    expect(subjectPattern('production')).toBe('production');
+    expect(subjectPattern('deploy api production')).toBe('deploy api *');
+  });
+
+  it('names kinds', () => {
+    expect(kindLabel('merge')).toBe('PR merge');
+    expect(kindLabel('record-status')).toBe('record status');
+    expect(kindLabel('')).toBe('Command');
+  });
+
+  it('words the preview for another kind', () => {
+    expect(describeMatches('acme/*', ['acme/a', 'x/b'], 'request')).toBe(
+      'Also matches 1 of 2 recent requests: acme/a'
+    );
+    expect(describeMatches('*', [], 'request')).toBe(
+      'Matches every request this agent makes.'
+    );
   });
 });

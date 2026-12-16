@@ -9,6 +9,8 @@ export interface ReviewDetail {
   card: HTMLElement;
 }
 
+const CARD = '.uk-review, uk-review';
+
 const KEYS: [string, ReviewAction][] = [
   ['w', 'walk'],
   ['f', 'fix'],
@@ -16,7 +18,7 @@ const KEYS: [string, ReviewAction][] = [
 ];
 
 /**
- * `<uk-review-queue>` around `.uk-review` cards: one queue of finished work
+ * `<uk-review-queue>` around `<uk-review>` (or `.uk-review`) cards: one queue of finished work
  * across agents. J/K move, W walks through, F applies fixes, Enter opens the PR.
  * Fires `uk-review` with `{ action, id, card }`.
  */
@@ -49,7 +51,7 @@ export class ReviewQueue extends HTMLElement {
   }
 
   cards(): HTMLElement[] {
-    return [...this.querySelectorAll<HTMLElement>('.uk-review')];
+    return [...this.querySelectorAll<HTMLElement>(CARD)];
   }
 
   private updateCount(): void {
@@ -92,7 +94,7 @@ export class ReviewQueue extends HTMLElement {
   }
 
   private onFocusIn = (event: FocusEvent): void => {
-    const card = (event.target as Element).closest<HTMLElement>('.uk-review');
+    const card = (event.target as Element).closest<HTMLElement>(CARD);
     if (card && card !== this.current) this.setCurrent(card, false);
   };
 
@@ -100,7 +102,7 @@ export class ReviewQueue extends HTMLElement {
     const button = (event.target as Element).closest<HTMLElement>(
       '[data-action]'
     );
-    const card = button?.closest<HTMLElement>('.uk-review');
+    const card = button?.closest<HTMLElement>(CARD);
     if (button && card) this.act(card, button.dataset.action as ReviewAction);
   };
 
@@ -128,4 +130,14 @@ export class ReviewQueue extends HTMLElement {
   };
 }
 
+/** `<uk-review data-id data-agent>`: one card; the queue makes it navigable. */
+export class Review extends HTMLElement {
+  connectedCallback(): void {
+    this.classList.add('uk-review');
+    if (!this.hasAttribute('role')) this.setAttribute('role', 'article');
+    if (!this.hasAttribute('tabindex')) this.tabIndex = -1;
+  }
+}
+
 define('uk-review-queue', ReviewQueue);
+define('uk-review', Review);

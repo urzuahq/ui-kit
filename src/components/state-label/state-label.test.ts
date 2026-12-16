@@ -1,8 +1,7 @@
-import './state-label';
-
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { render } from '../../test-utils';
+import { riskLevel } from './state-label';
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -80,5 +79,50 @@ describe('<uk-state-label>', () => {
     expect(label.querySelectorAll('.uk-risk')).toHaveLength(1);
     label.setAttribute('state', 'ready');
     expect(label.querySelector('.uk-risk')).toBeNull();
+  });
+});
+
+describe('riskLevel', () => {
+  it('maps booleans and words', () => {
+    expect(riskLevel(true)).toBe('high');
+    expect(riskLevel(false)).toBe('low');
+    expect(riskLevel('Risky')).toBe('high');
+    expect(riskLevel('safe')).toBe('low');
+    expect(riskLevel(' medium ')).toBe('medium');
+    expect(riskLevel('???')).toBeNull();
+    expect(riskLevel(null)).toBeNull();
+  });
+
+  it('maps scores with thresholds', () => {
+    expect(riskLevel(0.9)).toBe('high');
+    expect(riskLevel(0.67)).toBe('high');
+    expect(riskLevel(0.5)).toBe('medium');
+    expect(riskLevel(0.1)).toBe('low');
+    expect(riskLevel('0.8')).toBe('high');
+    expect(riskLevel(5)).toBe('high');
+    expect(riskLevel(NaN)).toBeNull();
+  });
+
+  it('never returns medium for two levels', () => {
+    expect(riskLevel(0.5, { levels: 2 })).toBe('high');
+    expect(riskLevel(0.49, { levels: 2 })).toBe('low');
+    expect(riskLevel('medium', { levels: 2 })).toBeNull();
+  });
+});
+
+describe('risk attribute', () => {
+  it('maps a two-level word onto the bars', () => {
+    const label = mount('<uk-state-label risk="risky"></uk-state-label>');
+    expect(label.textContent).toContain('High risk');
+    expect(label.querySelectorAll('.uk-risk i')).toHaveLength(3);
+    const safe = mount('<uk-state-label risk="safe"></uk-state-label>');
+    expect(safe.textContent).toContain('Low risk');
+  });
+
+  it('lets state win', () => {
+    const label = mount(
+      '<uk-state-label state="risk-low" risk="high"></uk-state-label>'
+    );
+    expect(label.textContent).toContain('Low risk');
   });
 });

@@ -42,4 +42,32 @@ describe('<uk-review-queue>', () => {
     expect(seen).toEqual(['walk:b', 'open:b']);
     expect(queue.textContent).toContain('1 to review');
   });
+
+  it('takes <uk-review> items and arrow keys', () => {
+    const queue = render(`
+      <uk-review-queue>
+        <uk-review data-id="a"><button data-action="open">Open</button></uk-review>
+        <uk-review data-id="b"><button data-action="open">Open</button></uk-review>
+      </uk-review-queue>`) as ReviewQueue;
+    const [a, b] = queue.cards();
+    expect(queue.cards()).toHaveLength(2);
+    expect([a?.tabIndex, b?.tabIndex]).toEqual([0, -1]);
+    const seen: string[] = [];
+    queue.addEventListener('uk-review', e =>
+      seen.push((e as CustomEvent<ReviewDetail>).detail.id)
+    );
+    press(queue, { key: 'ArrowDown' });
+    press(queue, { key: 'Enter' });
+    expect(b?.getAttribute('aria-current')).toBe('true');
+    expect(b?.getAttribute('role')).toBe('article');
+    expect(seen).toEqual(['b']);
+  });
+
+  it('ignores keys while typing', () => {
+    const queue = mount();
+    const input = document.createElement('input');
+    queue.querySelector('.uk-review')?.append(input);
+    press(input, { key: 'j', code: 'KeyJ' });
+    expect(queue.cards()[0]?.getAttribute('aria-current')).toBe('true');
+  });
 });

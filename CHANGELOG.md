@@ -1,5 +1,54 @@
 # Changelog
 
+## v1.13.0
+
+- PR panel:
+  - `data-pr="approval"` is a "Needs your approval" state, separate from
+    `changes` (changes requested). Both show a text line in the panel, and
+    `<uk-pr-badge state="approval">` reads "needs approval".
+  - Tabs follow the ARIA tabs pattern: generated ids, `aria-controls`, a
+    roving tabindex, Left/Right/Home/End, and a `uk-tab` event.
+  - Check rows move with J/K or Up/Down and fire `uk-check` on Enter or click.
+- Review queue: `<uk-review>` items and a `<uk-pr>` element join the existing
+  J/K/Enter queue. `.uk-review` markup still works.
+- Batch approval:
+  - `fixed` lists have no checkboxes.
+  - After the hold, the bar shows "Submitting…" until `confirm()` or
+    `fail(message)` is called on the `uk-batch` detail or the element. After
+    a failure the hold can be retried.
+  - `optimistic` keeps the old behaviour, which confirms at once.
+- Any approval kind:
+  - `data-subject-kind` (merge, deploy, status, …) and `data-subject` let
+    "Always allow" work without a command. The rule comes from the target
+    (`acme/api#142` gives `acme/api#*`) and is scoped to the kind, and the
+    decision line names the kind.
+  - `auditRow()` takes `kind` and `subject`.
+  - `kindLabel()` and `subjectPattern()` are exported.
+- `<uk-item-cost amount="0.42" estimate>`: a per-item cost ("≈$0.42",
+  "12.4K tokens", "<$0.01", "No estimate") with a screen-reader label.
+- Counter badge: `.uk-counter` and `<uk-counter-badge count max label tone>`
+  show "99+" above `max` and hide zero unless asked. The accessible name
+  keeps the true count.
+- Tab title: `createTabTitle()` and `<uk-tab-title count>` put "(3) " in front
+  of the page title without stacking, even over a count another writer set,
+  and restore it.
+- Risk: `riskLevel()` maps booleans, two-level words (risky/safe, high/low)
+  and 0–1 scores onto the three levels. `<uk-state-label risk="safe">`
+  accepts them directly. A two-level source uses only `risk-high` and
+  `risk-low`.
+- Hold button and two-step: a `<uk-hold-button>` around a `data-confirm`
+  button arms on the first press, and only a hold while armed fires `uk-hold`
+  then `uk-confirm`. A click can't confirm it. `disarm()` is exported.
+- Session peek:
+  - Send or an option inside `<uk-hold-button>` acts only on a full hold.
+  - A peek without a reply box gets a Send button.
+  - `data-send-on-pick` sends as soon as an option is tapped, still through
+    the undo window.
+- Phone: under `.uk-phone`, session rows, the row menu, the "… N more"
+  toggle and peek controls get 44px touch targets.
+- Fix: a hidden status glyph showed as an empty circle beside risk labels.
+  Hidden glyphs are now removed from the layout.
+
 ## v1.12.0
 
 - Copy: when the browser refuses the clipboard (an unfocused page or a

@@ -111,6 +111,11 @@ export function arm(button: HTMLElement, label: string): void {
   restore.set(button, disarm);
 }
 
+/** Leaves the armed state without confirming; no-op when the button isn't armed. */
+export function disarm(button: HTMLElement): void {
+  if (button.dataset.state === 'armed') restore.get(button)?.();
+}
+
 function textToCopy(button: HTMLElement): string | null {
   const from = button.dataset.copyFrom;
   if (from) {
@@ -127,7 +132,12 @@ function textToCopy(button: HTMLElement): string | null {
 function onClick(event: MouseEvent): void {
   const target = event.target as Element | null;
   const confirmButton = target?.closest<HTMLElement>('[data-confirm]');
-  if (confirmButton && !confirmButton.matches(':disabled')) {
+  // A hold button arms and confirms itself; a click must never confirm it.
+  if (
+    confirmButton &&
+    !confirmButton.closest('uk-hold-button') &&
+    !confirmButton.matches(':disabled')
+  ) {
     if (confirmButton.dataset.state === 'armed') {
       restore.get(confirmButton)?.();
       confirmButton.dispatchEvent(

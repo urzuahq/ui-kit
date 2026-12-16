@@ -221,3 +221,56 @@ describe('<uk-approval-card> in a live list', () => {
     expect(card.hasAttribute('data-decided')).toBe(false);
   });
 });
+
+describe('<uk-approval-card> for other approval kinds', () => {
+  const mergeCard = (): ApprovalCard => {
+    render(`
+      <uk-approval-card data-subject-kind="merge" data-subject="acme/api#142">
+        <span class="uk-approval__kind" data-subject-kind-label></span>
+        <fieldset class="uk-policy" hidden data-samples='["acme/api#7","acme/web#9"]'>
+          <input name="pattern"><p class="uk-policy__matches"></p>
+        </fieldset>
+        <div class="uk-approval__actions">
+          <button data-decision="allow-once">Allow once</button>
+          <button data-decision="always-allow">Always allow</button>
+        </div>
+      </uk-approval-card>`);
+    return document.querySelector('uk-approval-card') as ApprovalCard;
+  };
+
+  it('labels the kind and derives the rule from the subject', () => {
+    const card = mergeCard();
+    expect(card.querySelector('[data-subject-kind-label]')?.textContent).toBe(
+      'PR merge'
+    );
+    vi.advanceTimersByTime(500);
+    let detail: DecisionDetail | undefined;
+    card.addEventListener(
+      'uk-decision',
+      e => (detail = (e as CustomEvent<DecisionDetail>).detail)
+    );
+    expect(card.decide('always-allow')).toBe(false);
+    expect(card.querySelector<HTMLInputElement>('[name=pattern]')?.value).toBe(
+      'acme/api#*'
+    );
+    expect(card.querySelector('.uk-policy__matches')?.textContent).toBe(
+      'Also matches 1 of 2 recent requests: acme/api#7'
+    );
+    expect(card.decide('always-allow')).toBe(true);
+    expect(detail?.kind).toBe('merge');
+    expect(detail?.subject).toBe('acme/api#142');
+    expect(detail?.policy?.kind).toBe('merge');
+    expect(card.querySelector('.uk-approval__submitted')?.textContent).toBe(
+      'Submitted · PR merge · Always allowed by you, 14:02 · rule acme/api#*'
+    );
+  });
+
+  it('names the kind when allowed once', () => {
+    const card = mergeCard();
+    vi.advanceTimersByTime(500);
+    card.decide('allow-once');
+    expect(card.querySelector('.uk-approval__submitted')?.textContent).toBe(
+      'Submitted · PR merge · Allowed once by you, 14:02'
+    );
+  });
+});

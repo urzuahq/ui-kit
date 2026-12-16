@@ -16,7 +16,12 @@
   max-width: none;
 }
 
-.uk-prpanel:is([data-pr='failing'], [data-pr='pending'], [data-pr='changes']) {
+.uk-prpanel:is(
+  [data-pr='failing'],
+  [data-pr='pending'],
+  [data-pr='changes'],
+  [data-pr='approval']
+) {
   --_tint: var(--uk-status-needs-tint);
 }
 .uk-prpanel[data-pr='ready'] {
@@ -66,6 +71,14 @@
   font-size: var(--uk-text-12);
 }
 
+.uk-prpanel__review {
+  margin: 0;
+  color: var(--uk-status-needs-text);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-prpanel__review[hidden],
 .uk-prpanel__blocked[hidden] {
   display: none;
 }
@@ -135,6 +148,13 @@
   align-items: center;
   min-height: var(--uk-size-row-compact);
   font-size: var(--uk-text-13);
+}
+
+.uk-check:focus-visible,
+.uk-check[aria-current='true']:focus-within {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: -2px;
+  border-radius: var(--uk-radius-xs);
 }
 
 .uk-check__name {

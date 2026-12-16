@@ -37,6 +37,17 @@
   white-space: nowrap;
 }
 
+.uk-audit__kind {
+  color: var(--uk-text-secondary);
+  white-space: nowrap;
+}
+
+.uk-audit__row[data-kind] {
+  grid-template-columns:
+    44px minmax(0, max-content) max-content max-content minmax(0, 1fr)
+    max-content;
+}
+
 .uk-audit__what {
   overflow: hidden;
   color: var(--uk-text-primary);
@@ -62,6 +73,10 @@
     grid-template-columns: 44px minmax(0, 1fr) max-content;
     padding-block: var(--uk-space-6);
   }
+  .uk-audit__row[data-kind] {
+    grid-template-columns: 44px minmax(0, 1fr) max-content;
+  }
+  .uk-audit__kind,
   .uk-audit__what,
   .uk-audit__via {
     grid-column: 2 / -1;

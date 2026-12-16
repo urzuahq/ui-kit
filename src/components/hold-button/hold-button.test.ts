@@ -105,3 +105,94 @@ describe('<uk-hold-button>', () => {
     expect(hint?.textContent).toBe('Press and hold for 0.6 seconds');
   });
 });
+
+describe('<uk-hold-button> with data-confirm', () => {
+  function mountConfirm(): {
+    hold: HoldButton;
+    button: HTMLButtonElement;
+    holds: () => number;
+    confirms: () => number;
+  } {
+    render(
+      `<uk-hold-button><button type="button" class="uk-btn" data-confirm="Hold to allow">Allow</button></uk-hold-button>`
+    );
+    const hold = document.querySelector('uk-hold-button') as HoldButton;
+    let holds = 0;
+    let confirms = 0;
+    hold.addEventListener('uk-hold', () => (holds += 1));
+    document.addEventListener('uk-confirm', () => (confirms += 1));
+    return {
+      hold,
+      button: hold.querySelector('button') as HTMLButtonElement,
+      holds: () => holds,
+      confirms: () => confirms,
+    };
+  }
+
+  it('arms on the first press and decides only on a full hold after', () => {
+    const { button, holds, confirms } = mountConfirm();
+    pointer(button, 'pointerdown');
+    vi.advanceTimersByTime(2000);
+    expect(button.dataset.state).toBe('armed');
+    expect(button.textContent).toContain('Hold to allow');
+    expect(button.querySelector('.uk-hold__ring')).not.toBeNull();
+    expect(holds()).toBe(0);
+    pointer(button, 'pointerup');
+    pointer(button, 'pointerdown');
+    vi.advanceTimersByTime(599);
+    expect(holds()).toBe(0);
+    vi.advanceTimersByTime(1);
+    expect(holds()).toBe(1);
+    expect(confirms()).toBe(1);
+    expect(button.dataset.state).toBeUndefined();
+    expect(button.textContent).toContain('Allow');
+  });
+
+  it('never confirms from clicks', () => {
+    const { button, holds, confirms } = mountConfirm();
+    button.click();
+    button.click();
+    expect(button.dataset.state).toBeUndefined();
+    expect(holds()).toBe(0);
+    expect(confirms()).toBe(0);
+  });
+
+  it('arms from the keyboard and disarms on Esc, blur and timeout', () => {
+    const { button } = mountConfirm();
+    const key = (type: string): void => {
+      button.dispatchEvent(
+        new KeyboardEvent(type, { key: ' ', bubbles: true })
+      );
+    };
+    key('keydown');
+    key('keyup');
+    expect(button.dataset.state).toBe('armed');
+    document.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })
+    );
+    expect(button.dataset.state).toBeUndefined();
+    key('keydown');
+    key('keyup');
+    button.dispatchEvent(new FocusEvent('blur'));
+    expect(button.dataset.state).toBeUndefined();
+    key('keydown');
+    key('keyup');
+    vi.advanceTimersByTime(4100);
+    expect(button.dataset.state).toBeUndefined();
+    expect(button.textContent).toContain('Allow');
+  });
+
+  it('needs arming again after reset', () => {
+    const { hold, button, holds } = mountConfirm();
+    pointer(button, 'pointerdown');
+    pointer(button, 'pointerup');
+    pointer(button, 'pointerdown');
+    vi.advanceTimersByTime(600);
+    expect(holds()).toBe(1);
+    hold.reset();
+    pointer(button, 'pointerdown');
+    vi.advanceTimersByTime(2000);
+    expect(holds()).toBe(1);
+    expect(button.dataset.state).toBe('armed');
+  });
+});

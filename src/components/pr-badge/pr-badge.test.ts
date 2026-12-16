@@ -31,4 +31,14 @@ describe('PrBadge', () => {
       ])?.number
     ).toBe(2);
   });
+
+  it('labels needs-your-approval apart from changes requested', () => {
+    document.body.innerHTML =
+      '<uk-pr-badge number="7" state="approval"></uk-pr-badge><uk-pr number="8" state="changes"></uk-pr>';
+    const [a, b] = document.body.children;
+    expect(a?.textContent).toContain('needs approval');
+    expect(a?.getAttribute('aria-label')).toBe('PR #7: needs your approval');
+    expect(b?.textContent).toContain('changes');
+    expect(b?.classList.contains('uk-pr')).toBe(true);
+  });
 });

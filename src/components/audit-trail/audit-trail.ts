@@ -1,5 +1,6 @@
 import { el } from '../../core/dom';
 import type { Decision } from '../approval-card/approval-card';
+import { kindLabel } from '../policy/pattern';
 
 export type AuditDecision = Decision | 'batch-allow' | 'expired';
 
@@ -8,8 +9,12 @@ export interface AuditEntry {
   /** Who decided: a person, or "rule" for a standing policy. */
   by: string;
   decision: AuditDecision;
-  /** The exact input that was decided on. */
-  what: string;
+  /** The exact input that was decided on. Use `subject` for a non-command target. */
+  what?: string;
+  /** What kind of approval: "command", "merge", "deploy", "status" or any word. Shown as a label. */
+  kind?: string;
+  /** The target decided on (a PR, a deploy, a record), in place of `what`. */
+  subject?: string;
   /** The agent that asked. */
   agent?: string;
   /** How: "hold", "key", "click", or a rule pattern when a policy decided. */
@@ -57,9 +62,18 @@ export function auditRow(entry: AuditEntry): HTMLLIElement {
     via.append(`via ${entry.via}`);
   }
   if (entry.agent) via.append(`${entry.via ? ' · ' : ''}${entry.agent}`);
-  return el(
+  const what = entry.subject ?? entry.what ?? '';
+  const kind = entry.kind
+    ? el('span', { class: 'uk-audit__kind' }, kindLabel(entry.kind))
+    : null;
+  const attrs: Record<string, string> = {
+    class: 'uk-audit__row',
+    'data-decision': entry.decision,
+  };
+  if (entry.kind) attrs['data-kind'] = entry.kind.trim().toLowerCase();
+  const row = el(
     'li',
-    { class: 'uk-audit__row', 'data-decision': entry.decision },
+    attrs,
     el(
       'time',
       { class: 'uk-audit__time', datetime: entry.at.toISOString() },
@@ -71,7 +85,9 @@ export function auditRow(entry: AuditEntry): HTMLLIElement {
       { class: 'uk-chip', 'data-tone': AUDIT_TONE[entry.decision] },
       label
     ),
-    el('span', { class: 'uk-audit__what', title: entry.what }, entry.what),
+    ...(kind ? [kind] : []),
+    el('span', { class: 'uk-audit__what', title: what }, what),
     via
   );
+  return row;
 }

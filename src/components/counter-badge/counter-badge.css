@@ -1,0 +1,50 @@
+/* CounterBadge: a small numeric pill. The number is the cue; tone only tints it. */
+
+:where(.uk-counter, uk-counter-badge) {
+  --_text: var(--uk-text-secondary);
+  --_bg: var(--uk-bg-inset);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  padding: 0 var(--uk-space-4);
+  border-radius: var(--uk-radius-full);
+  background: var(--_bg);
+  color: var(--_text);
+  font-size: var(--uk-text-12);
+  font-weight: var(--uk-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--uk-leading-ui);
+  white-space: nowrap;
+}
+
+:is(.uk-counter, uk-counter-badge)[data-tone='needs'] {
+  --_text: var(--uk-status-needs-text);
+  --_bg: var(--uk-status-needs-tint);
+}
+:is(.uk-counter, uk-counter-badge)[data-tone='error'] {
+  --_text: var(--uk-status-error-text);
+  --_bg: var(--uk-status-error-tint);
+}
+:is(.uk-counter, uk-counter-badge)[data-tone='working'] {
+  --_text: var(--uk-status-working-text);
+  --_bg: var(--uk-status-working-tint);
+}
+:is(.uk-counter, uk-counter-badge)[data-tone='done'] {
+  --_text: var(--uk-status-done-text);
+  --_bg: var(--uk-status-done-tint);
+}
+:is(.uk-counter, uk-counter-badge)[data-tone='merged'] {
+  --_text: var(--uk-status-merged-text);
+  --_bg: var(--uk-status-merged-tint);
+}
+
+:is(.uk-counter, uk-counter-badge)[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  :is(.uk-counter, uk-counter-badge) {
+    border: 1px solid currentColor;
+  }
+}

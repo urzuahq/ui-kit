@@ -14,7 +14,7 @@ cargo run
 It listens on http://127.0.0.1:3000. Set `PORT` to change that.
 
 By default the page loads `ui-kit.css` and `ui-kit.js` from the pinned release
-`v1.12.0`. To use a local build instead, point `UI_KIT_DIR` at a folder that
+`v1.13.0`. To use a local build instead, point `UI_KIT_DIR` at a folder that
 holds both files (for example `_site/` after `pnpm site`) and the app serves
 them from `/static/`:
 

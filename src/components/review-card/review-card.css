@@ -22,7 +22,7 @@
   font-size: var(--uk-text-14);
 }
 
-.uk-review {
+:is(.uk-review, uk-review) {
   display: flex;
   flex-direction: column;
   gap: var(--uk-space-8);
@@ -33,12 +33,12 @@
   outline: none;
 }
 
-.uk-review:focus-visible,
-.uk-review[aria-current='true'] {
+:is(.uk-review, uk-review):focus-visible,
+:is(.uk-review, uk-review)[aria-current='true'] {
   border-color: var(--uk-focus-ring);
 }
 
-.uk-review[data-done] {
+:is(.uk-review, uk-review)[data-done] {
   opacity: 0.6;
 }
 

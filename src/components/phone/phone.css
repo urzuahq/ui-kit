@@ -93,6 +93,41 @@
   font-size: var(--uk-text-13);
 }
 
+/* Session list: 44px targets for rows, the row menu, "… N more" and the peek. */
+
+.uk-phone .uk-session {
+  min-height: var(--uk-size-touch);
+}
+
+.uk-phone .uk-session__more {
+  width: var(--uk-size-touch);
+  height: var(--uk-size-touch);
+  opacity: 1;
+  font-size: var(--uk-text-17);
+}
+
+.uk-phone .uk-section__more {
+  min-height: var(--uk-size-touch);
+}
+
+.uk-phone .uk-peek {
+  padding: var(--uk-space-12);
+}
+
+.uk-phone .uk-peek :is(.uk-btn, .uk-option) {
+  min-height: var(--uk-size-touch);
+}
+
+.uk-phone .uk-peek .uk-reply {
+  min-height: var(--uk-size-touch);
+  font-size: var(--uk-text-17);
+}
+
+.uk-phone .uk-peek__actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+
 /* Lock screen */
 
 .uk-lock {

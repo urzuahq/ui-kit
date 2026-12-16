@@ -53,3 +53,5 @@
 @import './components/sparkline/sparkline.css';
 @import './components/timeline/timeline.css';
 @import './components/file-tree/file-tree.css';
+@import './components/counter-badge/counter-badge.css';
+@import './components/item-cost/item-cost.css';

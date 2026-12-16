@@ -30,7 +30,12 @@ a.uk-pr:hover {
   font-weight: var(--uk-weight-medium);
 }
 
-.uk-pr:is([data-pr='failing'], [data-pr='pending'], [data-pr='changes']) {
+.uk-pr:is(
+  [data-pr='failing'],
+  [data-pr='pending'],
+  [data-pr='changes'],
+  [data-pr='approval']
+) {
   --_tone: var(--uk-status-needs-text);
   --_bg: var(--uk-status-needs-tint);
   box-shadow: inset 0 0 0 1px var(--uk-status-needs-ring);

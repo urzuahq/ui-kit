@@ -8,7 +8,7 @@ use axum::{
     routing::get,
 };
 
-const KIT_TAG: &str = "v1.12.0";
+const KIT_TAG: &str = "v1.13.0";
 const KIT_RELEASES: &str = "https://github.com/urzuahq/ui-kit/releases/download";
 
 #[derive(Clone)]
@@ -465,6 +465,6 @@ mod tests {
         for id in ["sessions", "approval", "machines", "spend", "log"] {
             assert!(html.contains(&format!(r#"id="{id}""#)));
         }
-        assert!(html.contains("releases/download/v1.12.0/ui-kit.css"));
+        assert!(html.contains("releases/download/v1.13.0/ui-kit.css"));
     }
 }

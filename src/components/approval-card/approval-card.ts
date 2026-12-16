@@ -1,7 +1,13 @@
 import { define, el, isTyping } from '../../core/dom';
 import { matches, pushEscape } from '../../core/keys';
 import type { PolicyRule } from '../policy/pattern';
-import { commandPattern, describeMatches, readPolicy } from '../policy/pattern';
+import {
+  commandPattern,
+  describeMatches,
+  kindLabel,
+  readPolicy,
+  subjectPattern,
+} from '../policy/pattern';
 
 export type Decision = 'deny' | 'allow-once' | 'always-allow' | 'bypass';
 
@@ -11,6 +17,10 @@ export interface DecisionDetail {
   at: Date;
   /** The rule an "Always allow" creates, when the card has a `.uk-policy` preview. */
   policy?: PolicyRule;
+  /** What is being approved: "command", "merge", "deploy", "status" or any word. */
+  kind: string;
+  /** The target the rule is derived from. */
+  subject: string;
   /** "hold" when a hold-to-confirm button decided. */
   via?: 'hold' | 'key' | 'click';
 }
@@ -45,6 +55,13 @@ function clock(at: Date): string {
  * "Submitted · Allowed once by you, 14:02" and fires `uk-decision`.
  * Bypass has no shortcut on purpose.
  *
+ * Cards approve commands unless told otherwise. Set `data-subject-kind`
+ * ("merge", "deploy", "status", or any word) and `data-subject` (the target,
+ * e.g. "acme/api#142") for other approvals: no `.uk-code` is needed, "Always
+ * allow" suggests a pattern from the subject and adds `kind` to the rule, any
+ * empty `[data-subject-kind-label]` is filled with the kind's name, and the
+ * submitted line names the kind.
+ *
  * With a hidden `.uk-policy` inside, the first "Always allow" opens the rule
  * preview instead of deciding; the second creates that rule. A decision
  * button wrapped in `<uk-hold-button>` only decides when held.
@@ -68,7 +85,11 @@ export class ApprovalCard extends HTMLElement {
     for (const code of this.querySelectorAll<HTMLElement>('.uk-code')) {
       if (!code.hasAttribute('tabindex')) code.tabIndex = 0;
       if (!code.hasAttribute('aria-label'))
-        code.setAttribute('aria-label', 'Command');
+        code.setAttribute('aria-label', kindLabel(this.subjectKind));
+    }
+    for (const label of this.querySelectorAll('[data-subject-kind-label]')) {
+      if (!label.textContent?.trim())
+        label.textContent = kindLabel(this.subjectKind);
     }
     // Only the first appearance locks: a list moving the card must not lock it again.
     if (!this.shown && !this.hasAttribute('data-decided')) {
@@ -110,6 +131,18 @@ export class ApprovalCard extends HTMLElement {
     this.removeEventListener('input', this.onPolicyInput);
   }
 
+  get subjectKind(): string {
+    return this.dataset.subjectKind?.trim().toLowerCase() || 'command';
+  }
+
+  get subject(): string {
+    return (
+      this.dataset.subject ??
+      this.querySelector('.uk-code')?.textContent ??
+      ''
+    ).trim();
+  }
+
   get policy(): HTMLElement | null {
     return this.querySelector('.uk-policy');
   }
@@ -124,8 +157,11 @@ export class ApprovalCard extends HTMLElement {
     const pattern = policy.querySelector<HTMLInputElement>(
       'input[name="pattern"]'
     );
-    const command = this.querySelector('.uk-code')?.textContent ?? '';
-    if (pattern && !pattern.value) pattern.value = commandPattern(command);
+    if (pattern && !pattern.value)
+      pattern.value =
+        this.subjectKind === 'command'
+          ? commandPattern(this.subject)
+          : subjectPattern(this.subject);
     this.updateMatches();
   }
 
@@ -140,7 +176,11 @@ export class ApprovalCard extends HTMLElement {
     } catch {
       samples = [];
     }
-    out.textContent = describeMatches(readPolicy(policy).pattern, samples);
+    out.textContent = describeMatches(
+      readPolicy(policy).pattern,
+      samples,
+      this.subjectKind === 'command' ? 'command' : 'request'
+    );
   }
 
   private openPolicy(): void {
@@ -186,10 +226,13 @@ export class ApprovalCard extends HTMLElement {
       decision,
       by: this.getAttribute('by') ?? 'you',
       at: new Date(),
+      kind: this.subjectKind,
+      subject: this.subject,
       via,
     };
     if (decision === 'always-allow' && policy) {
       detail.policy = readPolicy(policy);
+      if (this.dataset.subjectKind) detail.policy.kind ||= detail.kind;
       if (!detail.policy.pattern.trim()) return false;
     }
     const go = this.dispatchEvent(
@@ -204,7 +247,8 @@ export class ApprovalCard extends HTMLElement {
     this.dataset.decided = decision;
     this.submitted.hidden = false;
     const rule = detail.policy ? ` · rule ${detail.policy.pattern}` : '';
-    this.submitted.textContent = `Submitted · ${PAST[decision]} by ${detail.by}, ${clock(detail.at)}${rule}`;
+    const kind = this.dataset.subjectKind ? `${kindLabel(detail.kind)} · ` : '';
+    this.submitted.textContent = `Submitted · ${kind}${PAST[decision]} by ${detail.by}, ${clock(detail.at)}${rule}`;
     return true;
   }
 

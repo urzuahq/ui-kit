@@ -21,6 +21,7 @@ import {
 } from '../../core/options';
 import { formatAge, parseSince } from '../../core/time';
 import { SECTIONS } from '../../states';
+import type { HoldButton } from '../hold-button/hold-button';
 import type { UndoBar } from '../undo-bar/undo-bar';
 import {
   countSessions,
@@ -71,6 +72,12 @@ export interface SessionEventDetail {
  * Events (bubbling, detail `{ id, row }`): uk-open, uk-answer (+ `answer`),
  * uk-clear, uk-remove, uk-archive, uk-merge, uk-to-back, uk-shortcuts,
  * uk-palette, uk-counts (detail: counts).
+ *
+ * A peek always has a Send button (one is added when server markup lacks it).
+ * `data-send-on-pick` on the peek sends as soon as an option is picked. Send
+ * or an option inside `<uk-hold-button>` only acts on a full hold; Enter in
+ * the reply does not send while Send is a hold button. Every send waits out
+ * the undo window.
  */
 export class SessionList extends HTMLElement {
   static observedAttributes = ['filter', 'density'];
@@ -103,6 +110,7 @@ export class SessionList extends HTMLElement {
     this.addEventListener('keydown', this.onKeyDown);
     this.addEventListener('keyup', this.onKeyUp);
     this.addEventListener('click', this.onClick);
+    this.addEventListener('uk-hold', this.onHold);
     this.addEventListener('focusout', this.onFocusOut);
     this.observer = new MutationObserver(() => this.scheduleRegroup());
     whenParsed(() => this.regroup());
@@ -113,6 +121,7 @@ export class SessionList extends HTMLElement {
     this.removeEventListener('keydown', this.onKeyDown);
     this.removeEventListener('keyup', this.onKeyUp);
     this.removeEventListener('click', this.onClick);
+    this.removeEventListener('uk-hold', this.onHold);
     this.removeEventListener('focusout', this.onFocusOut);
     this.closePeekLayer?.();
   }
@@ -500,12 +509,35 @@ export class SessionList extends HTMLElement {
       );
       row.append(peek);
     }
+    this.ensureSend(peek);
     prepareOptions(peek);
     const meta = peek.querySelector('.uk-peek__waiting');
     const since = parseSince(row.dataset.since);
     if (meta && since)
       meta.textContent = `waiting ${formatAge(Date.now() - since)}`;
     return peek;
+  }
+
+  private ensureSend(peek: HTMLElement): void {
+    if (peek.querySelector('[data-action="send"]')) return;
+    if (peek.hasAttribute('data-send-on-pick') && !this.replyOf(peek)) return;
+    let actions = peek.querySelector<HTMLElement>('.uk-peek__actions');
+    if (!actions) {
+      actions = el('div', { class: 'uk-peek__actions' });
+      peek.append(actions);
+    }
+    actions.append(
+      el(
+        'button',
+        {
+          class: 'uk-btn uk-btn--primary',
+          type: 'button',
+          'data-action': 'send',
+        },
+        'Send ',
+        el('kbd', { class: 'uk-kbd' }, '↵')
+      )
+    );
   }
 
   private openPeek(row: HTMLElement): void {
@@ -548,8 +580,14 @@ export class SessionList extends HTMLElement {
     return peek.querySelector('textarea.uk-reply');
   }
 
-  private send(row: HTMLElement): void {
+  private send(row: HTMLElement, held = false): void {
     const peek = this.peekFor(row);
+    if (peek.hasAttribute('data-answered')) return;
+    if (
+      !held &&
+      peek.querySelector('[data-action="send"]')?.closest('uk-hold-button')
+    )
+      return;
     const reply = this.replyOf(peek);
     const answer =
       reply?.value.trim() ||
@@ -585,13 +623,17 @@ export class SessionList extends HTMLElement {
     });
   }
 
-  private pickInPeek(index: number): boolean {
-    if (!this.peekRow) return false;
-    const peek = this.peekFor(this.peekRow);
-    if (!optionsIn(peek)[index]) return false;
+  private pickInPeek(index: number, held = false): boolean {
+    const row = this.peekRow;
+    if (!row) return false;
+    const peek = this.peekFor(row);
+    const option = optionsIn(peek)[index];
+    if (!option) return false;
+    if (!held && option.closest('uk-hold-button')) return false;
     const picked = pickOption(peek, index);
     const reply = this.replyOf(peek);
     if (picked && reply) reply.value = optionLabel(picked);
+    if (picked && peek.hasAttribute('data-send-on-pick')) this.send(row, true);
     return true;
   }
 
@@ -620,6 +662,21 @@ export class SessionList extends HTMLElement {
     }
     if (action?.dataset.action === 'send') this.send(row);
     else if (action?.dataset.action === 'more') this.emit('uk-more', row);
+  };
+
+  private onHold = (event: Event): void => {
+    const hold = event.target as Element;
+    const row = hold.closest<HTMLElement>('.uk-session');
+    if (!row || this.peekRow !== row || !hold.closest('.uk-peek')) return;
+    const option = hold.querySelector<HTMLElement>('.uk-option');
+    if (option) {
+      this.pickInPeek(optionsIn(this.peekFor(row)).indexOf(option), true);
+      if (!this.peekFor(row).hasAttribute('data-send-on-pick'))
+        (hold as Partial<HoldButton>).reset?.();
+    } else if (hold.querySelector('[data-action="send"]')) {
+      this.send(row, true);
+      (hold as Partial<HoldButton>).reset?.();
+    }
   };
 
   private onFocusOut = (event: FocusEvent): void => {

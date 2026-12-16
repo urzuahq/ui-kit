@@ -48,4 +48,26 @@ describe('auditRow', () => {
     });
     expect(row.querySelector('.uk-chip')?.textContent).toBe('Allowed batch ×4');
   });
+
+  it('keeps command entries free of a kind label', () => {
+    const row = auditRow({ at, by: 'you', decision: 'deny', what: 'rm -rf /' });
+    expect(row.querySelector('.uk-audit__kind')).toBeNull();
+    expect(row.hasAttribute('data-kind')).toBe(false);
+  });
+
+  it('labels the kind and shows the subject of another approval', () => {
+    const row = auditRow({
+      at,
+      by: 'you',
+      decision: 'allow-once',
+      kind: 'merge',
+      subject: 'acme/api#142',
+      via: 'click',
+    });
+    expect(row.querySelector('.uk-audit__kind')?.textContent).toBe('PR merge');
+    expect(row.dataset.kind).toBe('merge');
+    expect(row.querySelector('.uk-audit__what')?.textContent).toBe(
+      'acme/api#142'
+    );
+  });
 });

@@ -14,6 +14,7 @@ import type {
 } from '../src/components/command-palette/command-palette';
 import { ICON_NAMES } from '../src/components/icon/names';
 import { renderKeymap } from '../src/components/shortcut-sheet/shortcut-sheet';
+import { createTabTitle } from '../src/components/tab-title/tab-title';
 import {
   toast,
   type ToastOptions,
@@ -306,6 +307,26 @@ function mountControls(): void {
       row.dataset.state === 'working' ? 'needs-answer' : 'working';
     row.dataset.since = String(Date.now());
   });
+  const tabTitle = createTabTitle();
+  let tabCount = 0;
+  document.addEventListener('click', event => {
+    const button = (event.target as Element).closest<HTMLElement>(
+      '[data-tab-title]'
+    );
+    if (!button) return;
+    const step = button.dataset.tabTitle;
+    tabCount =
+      step === 'inc'
+        ? tabCount + 1
+        : step === 'dec'
+          ? Math.max(0, tabCount - 1)
+          : 0;
+    tabTitle.set(tabCount);
+    for (const badge of document.querySelectorAll(
+      'uk-counter-badge[id^="tt-"]'
+    ))
+      badge.setAttribute('count', String(tabCount));
+  });
   for (const el of document.querySelectorAll('[data-version]')) {
     el.textContent = __VERSION__;
   }
@@ -439,6 +460,8 @@ function mountAudit(): void {
   });
   document.addEventListener('uk-batch', event => {
     const d = (event as CustomEvent<BatchDetail>).detail;
+    // Stands in for the server's reply, so the pending state shows briefly.
+    setTimeout(() => d.confirm(), 900);
     prepend(() =>
       auditRow({
         at: d.at,

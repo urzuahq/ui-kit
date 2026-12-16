@@ -1,4 +1,5 @@
 import { define, el, nextId } from '../../core/dom';
+import { arm, disarm } from '../button/button';
 
 const DEFAULT_MS = 600;
 
@@ -7,6 +8,12 @@ const DEFAULT_MS = 600;
  * Pointer or Space/Enter must be held for the whole duration; fires `uk-hold`
  * when it completes. Early release resets with no effect, and a timeout
  * never decides anything on its own.
+ *
+ * With `data-confirm` on the button the first press only arms it (same armed
+ * state, label, Esc, blur and 4s timeout as a confirm button); a full hold
+ * while armed then fires `uk-hold`, followed by `uk-confirm` (detail
+ * `{ button }`), and disarms. A hold that starts unarmed arms and decides
+ * nothing: release and press again.
  */
 export class HoldButton extends HTMLElement {
   private ring = el('span', { class: 'uk-hold__ring', 'aria-hidden': 'true' });
@@ -18,6 +25,17 @@ export class HoldButton extends HTMLElement {
     const button = this.button;
     if (!button) return;
     button.classList.add('uk-hold');
+    // Arming swaps the label text, which would wipe the ring without a label span.
+    if (
+      button.hasAttribute('data-confirm') &&
+      !button.querySelector('.uk-btn__label')
+    ) {
+      const label = el('span', { class: 'uk-btn__label' });
+      label.append(
+        ...[...button.childNodes].filter(node => node !== this.ring)
+      );
+      button.append(label);
+    }
     if (!button.contains(this.ring)) button.prepend(this.ring);
     if (!button.hasAttribute('aria-describedby')) {
       const hint = el(
@@ -68,6 +86,7 @@ export class HoldButton extends HTMLElement {
   /** Resets so the button can be held again. */
   reset(): void {
     this.cancel();
+    if (this.button) disarm(this.button);
     delete this.button?.dataset.done;
     this.setProgress(0);
   }
@@ -77,6 +96,25 @@ export class HoldButton extends HTMLElement {
       '--uk-hold-progress',
       String(Math.max(0, Math.min(1, p)))
     );
+  }
+
+  private get confirming(): boolean {
+    return !!this.button?.hasAttribute('data-confirm');
+  }
+
+  private get armed(): boolean {
+    return this.button?.dataset.state === 'armed';
+  }
+
+  private press(): void {
+    const button = this.button;
+    if (!button || button.disabled || this.timer) return;
+    if (this.confirming && !this.armed) {
+      if (!button.hasAttribute('data-done'))
+        arm(button, button.dataset.confirm || 'Press again');
+      return;
+    }
+    this.start();
   }
 
   private start(): void {
@@ -103,9 +141,18 @@ export class HoldButton extends HTMLElement {
     const button = this.button;
     if (!button) return;
     delete button.dataset.holding;
+    if (this.confirming && !this.armed) {
+      this.setProgress(0);
+      return;
+    }
     button.dataset.done = '';
     this.setProgress(1);
+    if (this.confirming) disarm(button);
     this.dispatchEvent(new CustomEvent('uk-hold', { bubbles: true }));
+    if (this.confirming)
+      button.dispatchEvent(
+        new CustomEvent('uk-confirm', { bubbles: true, detail: { button } })
+      );
   };
 
   private stopTimers(): void {
@@ -123,14 +170,14 @@ export class HoldButton extends HTMLElement {
 
   private onPointerDown = (event: PointerEvent): void => {
     if (event.button !== 0) return;
-    this.start();
+    this.press();
   };
 
   private onKeyDown = (event: KeyboardEvent): void => {
     if (event.key !== ' ' && event.key !== 'Enter') return;
     event.preventDefault();
     event.stopPropagation();
-    if (!event.repeat) this.start();
+    if (!event.repeat) this.press();
   };
 
   /** A plain click is not a hold. */
