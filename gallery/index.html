@@ -2577,6 +2577,179 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
           </template>
         </section>
 
+        <section class="g-section" id="phone-card" data-phase="Phone">
+          <h2>PhoneInboxCard</h2>
+          <p>
+            The same question and approval cards inside <code>.uk-phone</code>:
+            17px body, 44px targets, actions stacked full width, and key hints
+            hidden while option numbers stay. The command stays inline in mono.
+            Risky choices go inside <code>&lt;uk-hold-button&gt;</code>, so a
+            tap in a pocket can't send them.
+          </p>
+          <template class="g-demo">
+            <div class="g-row g-row--top">
+              <div class="uk-phone">
+                <h2 class="uk-phone__head">
+                  Needs you <span class="uk-chip" data-tone="needs">2</span>
+                </h2>
+                <uk-approval-card data-kind="risky">
+                  <header class="uk-approval__head">
+                    <span class="uk-approval__kind">Risky</span>
+                    <span class="uk-agent"
+                      ><span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-violet)"
+                        >B</span
+                      >billing-worker</span
+                    >
+                  </header>
+                  <p class="uk-approval__what">
+                    Run the migration on prod
+                    <span class="uk-approval__why"
+                      >now that staging passed.</span
+                    >
+                  </p>
+                  <pre class="uk-code">pnpm db:migrate --env prod</pre>
+                  <div class="uk-approval__actions">
+                    <uk-hold-button
+                      ><button
+                        class="uk-btn uk-btn--primary"
+                        type="button"
+                        data-decision="allow-once"
+                      >
+                        Hold to allow
+                      </button></uk-hold-button
+                    >
+                    <button class="uk-btn" type="button" data-decision="deny">
+                      Deny
+                    </button>
+                  </div>
+                  <footer class="uk-approval__foot">
+                    <uk-usage-meter
+                      windows='[{"name":"5h","used":0.41,"resets":"+7200"},{"name":"7d","used":0.52,"resets":"+302400"}]'
+                    ></uk-usage-meter>
+                  </footer>
+                </uk-approval-card>
+              </div>
+              <div class="uk-phone">
+                <uk-question-card>
+                  <header class="uk-qcard__head">
+                    <span class="uk-qcard__pos">2 of 2</span>
+                    <span class="uk-agent"
+                      ><span
+                        class="uk-avatar"
+                        style="--uk-identity: var(--uk-identity-coral)"
+                        >D</span
+                      >docs-site</span
+                    >
+                  </header>
+                  <h3 class="uk-qcard__question">
+                    Fix the 3 broken links, or remove the pages?
+                  </h3>
+                  <ol class="uk-options">
+                    <li>
+                      <button class="uk-option" data-value="fix">
+                        <span class="uk-option__num"></span
+                        ><span class="uk-option__body"
+                          ><span class="uk-option__label">Fix the links</span
+                          ><span class="uk-option__desc"
+                            >Point them at the new guide</span
+                          ></span
+                        >
+                      </button>
+                    </li>
+                    <li>
+                      <uk-hold-button
+                        ><button class="uk-option" data-value="remove">
+                          <span class="uk-option__num"></span
+                          ><span class="uk-option__body"
+                            ><span class="uk-option__label"
+                              >Remove the pages</span
+                            ><span class="uk-option__desc"
+                              >Hold to send · deletes 3 files</span
+                            ></span
+                          >
+                        </button></uk-hold-button
+                      >
+                    </li>
+                  </ol>
+                </uk-question-card>
+              </div>
+            </div>
+          </template>
+          <h3>Lock screen</h3>
+          <template class="g-demo">
+            <div class="g-stack">
+              <div class="uk-lock" role="group" aria-label="Notification">
+                <span class="uk-lock__icon"
+                  ><span
+                    class="uk-glyph"
+                    data-state="needs-approval"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+                <p class="uk-lock__title">billing-worker needs approval</p>
+                <time class="uk-lock__time">now</time>
+                <p class="uk-lock__body">Run the migration on staging</p>
+                <p class="uk-lock__command">pnpm db:migrate --env staging</p>
+                <div class="uk-lock__actions">
+                  <button class="uk-btn" type="button">Deny</button>
+                  <button class="uk-btn uk-btn--primary" type="button">
+                    Allow once
+                  </button>
+                </div>
+              </div>
+              <div class="uk-lock" role="group" aria-label="Notification">
+                <span class="uk-lock__icon"
+                  ><span
+                    class="uk-glyph"
+                    data-state="needs-answer"
+                    aria-hidden="true"
+                  ></span
+                ></span>
+                <p class="uk-lock__title">docs-site asked a question</p>
+                <time class="uk-lock__time">3m</time>
+                <p class="uk-lock__body">
+                  Fix the 3 broken links, or remove the pages?
+                </p>
+                <div class="uk-lock__actions">
+                  <button class="uk-btn" type="button">1 · Fix</button>
+                  <button class="uk-btn" type="button">2 · Remove</button>
+                </div>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="hub-tile" data-phase="Phone">
+          <h2>HubTile</h2>
+          <p>
+            A square for a key, widget or TV: how many need you, the one that
+            has waited longest, eight pips for the sessions, loudest first, and
+            a glow in the most urgent colour. A tap opens the first waiting
+            item. With nothing waiting it shows the working count.
+          </p>
+          <template class="g-demo">
+            <div class="g-row g-row--top">
+              <uk-hub-tile
+                sessions='[{"id":"a","title":"billing-worker","state":"working"},{"id":"b","title":"docs-site","state":"needs-answer","since":"-60"},{"id":"c","title":"search-indexer","state":"needs-approval","since":"-600"},{"id":"d","title":"api","state":"ready"},{"id":"e","title":"web","state":"working"}]'
+              ></uk-hub-tile>
+              <uk-hub-tile
+                sessions='[{"id":"a","title":"infra","state":"failed","since":"-30"},{"id":"b","title":"web","state":"working"}]'
+              ></uk-hub-tile>
+              <uk-hub-tile
+                sessions='[{"id":"a","title":"billing-worker","state":"working"},{"id":"b","title":"docs-site","state":"starting"},{"id":"c","title":"api","state":"working"}]'
+              ></uk-hub-tile>
+              <uk-hub-tile
+                sessions='[{"id":"a","title":"api","state":"merged"},{"id":"b","title":"web","state":"done"}]'
+              ></uk-hub-tile>
+              <uk-hub-tile
+                sessions='[{"id":"1","title":"s1","state":"needs-answer","since":"-900"},{"id":"2","title":"s2","state":"working"},{"id":"3","title":"s3","state":"working"},{"id":"4","title":"s4","state":"ready"},{"id":"5","title":"s5","state":"working"},{"id":"6","title":"s6","state":"done"},{"id":"7","title":"s7","state":"idle"},{"id":"8","title":"s8","state":"working"},{"id":"9","title":"s9","state":"working"},{"id":"10","title":"s10","state":"sleeping"}]'
+              ></uk-hub-tile>
+            </div>
+          </template>
+        </section>
+
         <uk-command-palette global id="g-palette">
           <dialog class="uk-palette" aria-label="Command palette">
             <input

@@ -1,0 +1,107 @@
+/*
+ * HubTile: a square for a key, widget or TV. The waiting count, the session
+ * that has waited longest, eight pips, and a glow in the most urgent tone.
+ */
+
+.uk-hub {
+  --_glow: transparent;
+  --_tone: var(--uk-text-secondary);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  gap: var(--uk-space-4);
+  width: var(--uk-hub-size, 160px);
+  aspect-ratio: 1;
+  padding: var(--uk-space-12);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-xl);
+  background: var(--uk-bg-surface);
+  box-shadow: 0 0 24px 2px var(--_glow);
+  color: var(--uk-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.uk-hub:focus-visible {
+  outline: 2px solid var(--uk-focus-ring);
+  outline-offset: 3px;
+}
+
+.uk-hub[data-tone='needs'] {
+  --_glow: var(--uk-status-needs-tint);
+  --_tone: var(--uk-status-needs-text);
+  border-color: var(--uk-status-needs-ring);
+}
+
+.uk-hub[data-tone='error'] {
+  --_glow: var(--uk-status-error-tint);
+  --_tone: var(--uk-status-error-text);
+  border-color: var(--uk-status-error-fill);
+}
+
+.uk-hub[data-tone='working'] {
+  --_tone: var(--uk-status-working-text);
+}
+
+.uk-hub[data-tone='done'] {
+  --_tone: var(--uk-status-done-text);
+}
+
+.uk-hub__label {
+  color: var(--_tone);
+  font-size: var(--uk-text-11);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-caps);
+  text-transform: uppercase;
+}
+
+.uk-hub__count {
+  align-self: center;
+  color: var(--_tone);
+  font-size: var(--uk-text-28);
+  font-weight: var(--uk-weight-semibold);
+  line-height: var(--uk-leading-numeral);
+  letter-spacing: var(--uk-tracking-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-hub__lead {
+  overflow: hidden;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-12);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-hub__pips {
+  display: flex;
+  gap: 4px;
+}
+
+.uk-hub__pip {
+  --uk-glyph-size: 10px;
+}
+
+.uk-hub__pip--empty {
+  width: 10px;
+  height: 10px;
+  border: 1px dashed var(--uk-border-strong);
+  border-radius: 50%;
+}
+
+.uk-hub__more {
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-10);
+  line-height: 10px;
+}
+
+@media (forced-colors: active) {
+  .uk-hub {
+    box-shadow: none;
+  }
+  .uk-hub[data-tone='needs'],
+  .uk-hub[data-tone='error'] {
+    border: 2px solid Highlight;
+  }
+}

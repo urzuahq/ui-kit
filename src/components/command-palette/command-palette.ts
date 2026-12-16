@@ -170,10 +170,21 @@ export class CommandPalette extends HTMLElement {
       i.setAttribute('aria-selected', String(i === item));
     if (item) {
       this.input?.setAttribute('aria-activedescendant', item.id);
-      item.scrollIntoView?.({ block: 'nearest' });
+      this.reveal(item);
     } else {
       this.input?.removeAttribute('aria-activedescendant');
     }
+  }
+
+  /** Scrolls only the list, never the page, to keep `item` in view. */
+  private reveal(item: HTMLElement): void {
+    const list = this.list;
+    if (!list) return;
+    const top = item.offsetTop;
+    const bottom = top + item.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight)
+      list.scrollTop = bottom - list.clientHeight;
   }
 
   private move(delta: number): void {

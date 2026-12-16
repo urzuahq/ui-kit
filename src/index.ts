@@ -54,6 +54,8 @@ export {
   splitRows,
 } from './components/diff-view/parse';
 export { HoldButton } from './components/hold-button/hold-button';
+export type { HubSession, HubSummary } from './components/hub-tile/hub-tile';
+export { HubTile, summariseHub } from './components/hub-tile/hub-tile';
 export type {
   Delivery,
   NoteDetail,

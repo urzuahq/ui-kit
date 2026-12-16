@@ -41,3 +41,18 @@
     );
   }
 }
+
+/* Inside a card option the ring sits in the corner, clear of the number and label. */
+.uk-option > .uk-hold__ring {
+  position: absolute;
+  top: var(--uk-space-10);
+  right: var(--uk-space-10);
+}
+
+uk-hold-button {
+  display: inline-flex;
+}
+
+li > uk-hold-button {
+  display: flex;
+}

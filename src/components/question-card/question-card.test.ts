@@ -1,4 +1,5 @@
 import './question-card';
+import '../hold-button/hold-button';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -80,5 +81,32 @@ describe('<uk-question-card>', () => {
     press(card, 'Enter');
     vi.advanceTimersByTime(2000);
     expect(answers[0]?.values).toEqual(['a', 'b']);
+  });
+
+  it('a risky option inside a hold button needs the hold', () => {
+    render(`
+      <uk-question-card>
+        <ol class="uk-options">
+          <li><button class="uk-option" data-value="safe"><span class="uk-option__num"></span><span class="uk-option__body"><span class="uk-option__label">Safe</span></span></button></li>
+          <li><uk-hold-button><button class="uk-option" data-value="prod"><span class="uk-option__num"></span><span class="uk-option__body"><span class="uk-option__label">Prod</span></span></button></uk-hold-button></li>
+        </ol>
+      </uk-question-card>`);
+    const card = document.querySelector('uk-question-card') as QuestionCard;
+    let answer: string[] = [];
+    card.addEventListener(
+      'uk-answer',
+      e => (answer = (e as CustomEvent<{ values: string[] }>).detail.values)
+    );
+    press(card, '2', 'Digit2');
+    const prod = card.querySelector('[data-value=prod]') as HTMLButtonElement;
+    prod.click();
+    expect(card.hasAttribute('data-answered')).toBe(false);
+    prod.dispatchEvent(
+      new PointerEvent('pointerdown', { bubbles: true, button: 0 })
+    );
+    vi.advanceTimersByTime(600);
+    expect(card.hasAttribute('data-answered')).toBe(true);
+    vi.advanceTimersByTime(2000);
+    expect(answer).toEqual(['prod']);
   });
 });

@@ -72,6 +72,7 @@
 }
 
 .uk-palette__list {
+  position: relative;
   flex: 1;
   margin: 0;
   padding: var(--uk-space-6);

@@ -11,6 +11,7 @@ import {
   prepareOptions,
   resetOptions,
 } from '../../core/options';
+import type { HoldButton } from '../hold-button/hold-button';
 import type { UndoBar } from '../undo-bar/undo-bar';
 
 export interface AnswerDetail {
@@ -21,7 +22,8 @@ export interface AnswerDetail {
 /**
  * `<uk-question-card class="uk-qcard" [multiple]>` around `.uk-option` buttons.
  * 1–9 pick (single-select sends at once), Enter sends a multi-select, and the
- * answer waits out a 2s undo window before `uk-answer` fires.
+ * answer waits out a 2s undo window before `uk-answer` fires. An option or
+ * Send button inside `<uk-hold-button>` only acts on a full hold.
  */
 export class QuestionCard extends HTMLElement {
   private undo: UndoBar | null = null;
@@ -44,11 +46,13 @@ export class QuestionCard extends HTMLElement {
     }
     this.addEventListener('click', this.onClick);
     this.addEventListener('keydown', this.onKeyDown);
+    this.addEventListener('uk-hold', this.onHold);
   }
 
   disconnectedCallback(): void {
     this.removeEventListener('click', this.onClick);
     this.removeEventListener('keydown', this.onKeyDown);
+    this.removeEventListener('uk-hold', this.onHold);
   }
 
   get multiple(): boolean {
@@ -56,13 +60,16 @@ export class QuestionCard extends HTMLElement {
   }
 
   /** Picks option `index` (0-based); single-select sends immediately. */
-  pick(index: number): void {
+  pick(index: number, held = false): void {
     if (this.hasAttribute('data-answered')) return;
+    if (!held && optionsIn(this)[index]?.closest('uk-hold-button')) return;
     const option = pickOption(this, index, this.multiple);
     if (option && !this.multiple) this.submit();
   }
 
-  submit(): void {
+  submit(held = false): void {
+    const send = this.querySelector('[data-action="send"]');
+    if (!held && send?.closest('uk-hold-button')) return;
     const picked = pickedOptions(this);
     if (!picked.length || this.hasAttribute('data-answered')) return;
     const detail: AnswerDetail = {
@@ -101,6 +108,19 @@ export class QuestionCard extends HTMLElement {
       return;
     }
     if (target.closest('[data-action="send"]')) this.submit();
+  };
+
+  private onHold = (event: Event): void => {
+    const hold = event.target as Element;
+    const option = hold.querySelector<HTMLElement>('.uk-option');
+    if (option && this.multiple) {
+      pickOption(this, optionsIn(this).indexOf(option), true);
+      (hold as Partial<HoldButton>).reset?.();
+    } else if (option) {
+      this.pick(optionsIn(this).indexOf(option), true);
+    } else if (hold.querySelector('[data-action="send"]')) {
+      this.submit(true);
+    }
   };
 
   private onKeyDown = (event: KeyboardEvent): void => {

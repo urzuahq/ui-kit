@@ -1,0 +1,167 @@
+/*
+ * PhoneInboxCard: the same question and approval cards at phone scale.
+ * 17px body, 44px targets, actions stacked full width, the command inline in
+ * mono, and hold-to-send for anything risky. `.uk-lock` is the lock-screen
+ * notification of the same item.
+ */
+
+.uk-phone {
+  --uk-phone-pad: var(--uk-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-12);
+  width: min(390px, 100%);
+  padding: var(--uk-phone-pad);
+  background: var(--uk-bg-canvas);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-17);
+  line-height: 1.4;
+}
+
+.uk-phone__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  font-size: var(--uk-text-20);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-tight);
+}
+
+.uk-phone__head .uk-chip {
+  height: 24px;
+  font-size: var(--uk-text-13);
+}
+
+.uk-phone :is(.uk-approval, .uk-qcard) {
+  max-width: none;
+  padding: var(--uk-space-16);
+  border-radius: var(--uk-radius-lg);
+}
+
+.uk-phone :is(.uk-approval__what, .uk-qcard__question) {
+  font-size: var(--uk-text-17);
+  line-height: 1.4;
+}
+
+.uk-phone :is(.uk-approval__kind, .uk-agent, .uk-state, uk-state-label) {
+  font-size: var(--uk-text-13);
+}
+
+.uk-phone .uk-code {
+  font-size: var(--uk-text-14);
+}
+
+.uk-phone :is(.uk-approval__actions, .uk-qcard__foot) {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.uk-phone :is(.uk-btn, .uk-option) {
+  min-height: var(--uk-size-touch);
+  font-size: var(--uk-text-17);
+}
+
+.uk-phone .uk-btn {
+  justify-content: center;
+  border-radius: var(--uk-radius-md);
+}
+
+.uk-phone uk-hold-button,
+.uk-phone uk-hold-button .uk-btn {
+  display: flex;
+  width: 100%;
+}
+
+/* No hardware keyboard on a phone: hide key hints, keep option numbers. */
+.uk-phone .uk-btn .uk-kbd,
+.uk-phone .uk-keyhint {
+  display: none;
+}
+
+.uk-phone .uk-option__num {
+  min-width: 24px;
+  height: 24px;
+  font-size: var(--uk-text-14);
+}
+
+.uk-phone .uk-option__desc {
+  font-size: var(--uk-text-14);
+}
+
+.uk-phone .uk-approval__foot {
+  font-size: var(--uk-text-13);
+}
+
+/* Lock screen */
+
+.uk-lock {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: var(--uk-space-2) var(--uk-space-10);
+  width: min(370px, 100%);
+  padding: var(--uk-space-12);
+  border-radius: var(--uk-radius-xl);
+  background: var(--uk-bg-raised);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-15);
+  line-height: 1.35;
+}
+
+.uk-lock__icon {
+  grid-row: span 3;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--uk-status-needs-tint);
+}
+
+.uk-lock__icon .uk-glyph {
+  --uk-glyph-size: 20px;
+}
+
+.uk-lock__title {
+  margin: 0;
+  font-weight: var(--uk-weight-semibold);
+}
+
+.uk-lock__time {
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-13);
+}
+
+.uk-lock__body {
+  grid-column: 2 / -1;
+  margin: 0;
+  color: var(--uk-text-secondary);
+}
+
+.uk-lock__command {
+  grid-column: 2 / -1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--uk-text-primary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-13);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-lock__actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--uk-space-6);
+  margin-top: var(--uk-space-8);
+}
+
+.uk-lock__actions .uk-btn {
+  justify-content: center;
+  min-height: var(--uk-size-touch);
+  border-radius: var(--uk-radius-md);
+  font-size: var(--uk-text-15);
+}

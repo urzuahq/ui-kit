@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.4.0
+
+Phone:
+
+- PhoneInboxCard: inside `.uk-phone`, the question and approval cards use a
+  17px body and 44px targets, stack their actions full width, and hide key
+  hints while keeping option numbers. The command stays inline in mono.
+  `.uk-lock` is the lock-screen notification of the same item, with up to
+  two actions.
+- Hold-to-send: QuestionCard options and its Send button inside
+  `<uk-hold-button>` now act only on a full hold, like ApprovalCard
+  decisions.
+- HubTile: a square showing how many need you, the session that has waited
+  longest, eight pips (loudest first, "+N" past eight) and a glow in the
+  most urgent tone. A tap fires `uk-open` for the first waiting session.
+  `summariseHub()` is exported.
+
 ## v1.3.0
 
 Attention:
