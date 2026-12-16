@@ -1393,6 +1393,392 @@ Staging first</textarea>
             <div class="g-keymap" data-keymap-static></div>
           </template>
         </section>
+
+        <section
+          class="g-section"
+          id="review-queue"
+          data-phase="Review and merge"
+        >
+          <h2>ReviewCard queue</h2>
+          <p>
+            Finished work from every agent lands in one queue. Each card leads
+            with the verdict, the risk and the evidence, before anyone opens the
+            diff. J/K move between cards, W walks through, F applies fixes, and
+            Enter opens the PR.
+          </p>
+          <template class="g-demo">
+            <uk-review-queue>
+              <header class="uk-review-queue__head">
+                <strong>Review</strong>
+              </header>
+              <article class="uk-review" data-id="r1" data-agent="auth">
+                <header class="uk-review__head">
+                  <span class="uk-agent"
+                    ><span
+                      class="uk-avatar"
+                      style="--uk-identity: var(--uk-identity-mint)"
+                      >A</span
+                    >auth-service</span
+                  >
+                  <uk-pr-badge number="398" state="ready"></uk-pr-badge>
+                  <span class="uk-diffstat" aria-label="214 added, 38 removed"
+                    ><span class="uk-diffstat__add">+214</span
+                    ><span class="uk-diffstat__del">−38</span></span
+                  >
+                  <span class="uk-chip" data-tone="done">Low risk</span>
+                  <span class="uk-review__age">36m</span>
+                </header>
+                <h3 class="uk-review__verdict">
+                  Session keys now rotate daily, with a one-day overlap
+                </h3>
+                <p class="uk-review__summary">
+                  Old keys verify for 24h after rotation, so no one is signed
+                  out. The signing path is unchanged.
+                </p>
+                <ul class="uk-evidence">
+                  <li>
+                    <span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                    >Tests: 14 added, 312 pass
+                  </li>
+                  <li>
+                    <span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                    >Checks: 6 of 6 green
+                  </li>
+                </ul>
+                <div class="uk-review__actions">
+                  <button class="uk-btn" type="button" data-action="walk">
+                    Walk through <kbd class="uk-kbd">W</kbd>
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--primary"
+                    type="button"
+                    data-action="open"
+                  >
+                    Open PR <kbd class="uk-kbd">↵</kbd>
+                  </button>
+                </div>
+              </article>
+              <article class="uk-review" data-id="r2" data-agent="billing">
+                <header class="uk-review__head">
+                  <span class="uk-agent"
+                    ><span
+                      class="uk-avatar"
+                      style="--uk-identity: var(--uk-identity-violet)"
+                      >B</span
+                    >billing-worker</span
+                  >
+                  <uk-pr-badge number="401" state="failing"></uk-pr-badge>
+                  <span class="uk-diffstat" aria-label="12 added, 1 removed"
+                    ><span class="uk-diffstat__add">+12</span
+                    ><span class="uk-diffstat__del">−1</span></span
+                  >
+                  <span class="uk-chip" data-tone="error">High risk</span>
+                  <span class="uk-review__age">1h12m</span>
+                </header>
+                <h3 class="uk-review__verdict">
+                  Retry backoff fixed, but one check fails
+                </h3>
+                <p class="uk-review__summary">
+                  Touches the payment retry path. The lint failure is a real
+                  unused import, not flake.
+                </p>
+                <ul class="uk-evidence">
+                  <li>
+                    <span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                    >Tests: 3 added, 88 pass
+                  </li>
+                  <li>
+                    <span
+                      class="uk-glyph"
+                      data-state="failed"
+                      aria-hidden="true"
+                    ></span
+                    >Lint: 1 error in retry.ts
+                  </li>
+                  <li>
+                    <span
+                      class="uk-glyph"
+                      data-state="unverified"
+                      aria-hidden="true"
+                    ></span
+                    >Load test: not run
+                  </li>
+                </ul>
+                <div class="uk-review__actions">
+                  <button class="uk-btn" type="button" data-action="walk">
+                    Walk through <kbd class="uk-kbd">W</kbd>
+                  </button>
+                  <button class="uk-btn" type="button" data-action="fix">
+                    Apply fixes <kbd class="uk-kbd">F</kbd>
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--primary"
+                    type="button"
+                    data-action="open"
+                  >
+                    Open PR <kbd class="uk-kbd">↵</kbd>
+                  </button>
+                </div>
+              </article>
+            </uk-review-queue>
+          </template>
+        </section>
+
+        <section class="g-section" id="pr-badge" data-phase="Review and merge">
+          <h2>PrBadge</h2>
+          <p>
+            The PR number plus a word, tinted by the PR that most needs
+            attention: failing, changes requested and pending are amber, ready
+            is green, merged is purple, and draft and closed are grey. Several
+            PRs collapse to "3 PRs · 1 failing".
+          </p>
+          <template class="g-demo">
+            <div class="g-row">
+              <uk-pr-badge number="412" state="failing"></uk-pr-badge>
+              <uk-pr-badge number="413" state="changes"></uk-pr-badge>
+              <uk-pr-badge number="414" state="pending"></uk-pr-badge>
+              <uk-pr-badge number="398" state="ready"></uk-pr-badge>
+              <uk-pr-badge number="377" state="draft"></uk-pr-badge>
+              <uk-pr-badge number="391" state="merged"></uk-pr-badge>
+              <uk-pr-badge number="350" state="closed"></uk-pr-badge>
+              <uk-pr-badge
+                prs='[{"number":412,"state":"failing"},{"number":413,"state":"ready"},{"number":414,"state":"merged"}]'
+              ></uk-pr-badge>
+              <span class="uk-pr" data-pr="ready"
+                ><span class="uk-pr__num">#398</span
+                ><span class="uk-pr__state">ready</span></span
+              >
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="pr-panel" data-phase="Review and merge">
+          <h2>PrPanel</h2>
+          <p>
+            The header is tinted by the PR's state. Checks gather CI, review
+            comments and todos as merge blockers, and Merge stays disabled until
+            they clear. F fixes, mod+⇧M merges, and mod+⇧A archives. With
+            <code>auto-archive</code>, a merged PR archives itself.
+          </p>
+          <template class="g-demo">
+            <uk-pr-panel data-pr="failing" auto-archive="4000">
+              <header class="uk-prpanel__head">
+                <h3 class="uk-prpanel__title">
+                  <uk-pr-badge number="412" state="failing"></uk-pr-badge>Index
+                  orders by customer
+                </h3>
+                <p class="uk-prpanel__branch">feat/orders-index → main</p>
+                <div class="uk-prpanel__actions">
+                  <button class="uk-btn" type="button" data-action="fix">
+                    Fix <kbd class="uk-kbd">F</kbd>
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--primary"
+                    type="button"
+                    data-action="merge"
+                  >
+                    Merge <kbd class="uk-kbd" data-combo="mod+shift+m"></kbd>
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--quiet"
+                    type="button"
+                    data-action="archive"
+                  >
+                    Archive
+                  </button>
+                </div>
+              </header>
+              <div class="uk-tabs" role="tablist" aria-label="Pull request">
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected="false"
+                  aria-controls="pr-changes-{{uid}}"
+                >
+                  Changes
+                  <span class="uk-diffstat"
+                    ><span class="uk-diffstat__add">+18</span
+                    ><span class="uk-diffstat__del">−5</span></span
+                  >
+                </button>
+                <button
+                  role="tab"
+                  type="button"
+                  aria-selected="true"
+                  aria-controls="pr-checks-{{uid}}"
+                >
+                  Checks
+                  <span class="uk-chip" data-tone="needs">2 blocking</span>
+                </button>
+              </div>
+              <div role="tabpanel" id="pr-changes-{{uid}}" hidden>
+                <p class="uk-check__detail">
+                  3 files changed. Open the diff below.
+                </p>
+              </div>
+              <div role="tabpanel" id="pr-checks-{{uid}}">
+                <ul class="uk-checks">
+                  <li class="uk-check" data-state="failed" data-blocking>
+                    <span
+                      class="uk-glyph"
+                      data-state="failed"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-check__name">lint</span
+                    ><span class="uk-state" data-tone="error"
+                      ><span class="uk-state__label">Failed</span></span
+                    >
+                  </li>
+                  <li class="uk-check" data-state="needs-answer" data-blocking>
+                    <span
+                      class="uk-glyph"
+                      data-state="needs-answer"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-check__name">2 unresolved comments</span
+                    ><span class="uk-state" data-tone="needs"
+                      ><span class="uk-state__label">Open</span></span
+                    >
+                  </li>
+                  <li class="uk-check" data-state="working">
+                    <span
+                      class="uk-glyph"
+                      data-state="working"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-check__name">e2e (optional)</span
+                    ><span class="uk-state" data-tone="working"
+                      ><span class="uk-state__label">Running</span></span
+                    >
+                  </li>
+                  <li class="uk-check" data-state="done" data-blocking>
+                    <span
+                      class="uk-glyph"
+                      data-state="ready"
+                      aria-hidden="true"
+                    ></span
+                    ><span class="uk-check__name">unit tests</span
+                    ><span class="uk-state" data-tone="done"
+                      ><span class="uk-state__label">Passed</span></span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </uk-pr-panel>
+          </template>
+          <h3>Ready and merged</h3>
+          <template class="g-demo">
+            <div class="g-row" style="align-items: flex-start">
+              <div class="uk-prpanel" data-pr="ready">
+                <header class="uk-prpanel__head">
+                  <h3 class="uk-prpanel__title">
+                    <span class="uk-pr" data-pr="ready"
+                      ><span class="uk-pr__num">#398</span
+                      ><span class="uk-pr__state">ready</span></span
+                    >Rotate session keys
+                  </h3>
+                  <p class="uk-prpanel__branch">feat/key-rotation → main</p>
+                  <div class="uk-prpanel__actions">
+                    <button class="uk-btn uk-btn--primary" type="button">
+                      Merge
+                    </button>
+                  </div>
+                </header>
+              </div>
+              <div class="uk-prpanel" data-pr="merged">
+                <header class="uk-prpanel__head">
+                  <h3 class="uk-prpanel__title">
+                    <span class="uk-pr" data-pr="merged"
+                      ><span class="uk-pr__num">#391</span
+                      ><span class="uk-pr__state">merged</span></span
+                    >Empty-state copy
+                  </h3>
+                  <p class="uk-prpanel__branch">
+                    copy/empty-states → main · archives in 4s
+                  </p>
+                </header>
+              </div>
+            </div>
+          </template>
+        </section>
+
+        <section class="g-section" id="diff-view" data-phase="Review and merge">
+          <h2>DiffView</h2>
+          <p>
+            Unified or split. Hunk headers sit in the working tint, and
+            generated and test files start collapsed. You can compare against
+            the session, uncommitted work or the branch, and step through the
+            agent's turns. Press <kbd class="uk-kbd">C</kbd> on a line to
+            comment. Comments collect and go to the agent as one prompt with
+            mod+↵. Every changed line also carries + or −, so colour is never
+            the only cue (see the colour-blind toggle).
+          </p>
+          <template class="g-demo">
+            <uk-diff-view
+              bases="session,uncommitted,branch"
+              turns="T1,T2,Current"
+            >
+              <pre class="uk-diff__source">
+diff --git a/src/orders/index.ts b/src/orders/index.ts
+--- a/src/orders/index.ts
++++ b/src/orders/index.ts
+@@ -12,9 +12,12 @@ export async function findOrders(db: Db, customerId: string) {
+   const started = performance.now();
+-  const rows = await db.query(
+-    'select * from orders where customer_id = $1',
+-    [customerId]
+-  );
++  const rows = await db.query(
++    'select id, total, status from orders where customer_id = $1 order by created_at desc limit 100',
++    [customerId]
++  );
++  metrics.timing('orders.find', performance.now() - started);
+   return rows.map(toOrder);
+ }
+ 
+diff --git a/migrations/0042_orders_customer_idx.sql b/migrations/0042_orders_customer_idx.sql
+--- /dev/null
++++ b/migrations/0042_orders_customer_idx.sql
+@@ -0,0 +1,2 @@
++create index concurrently if not exists orders_customer_created_idx
++  on orders (customer_id, created_at desc);
+diff --git a/src/orders/index.test.ts b/src/orders/index.test.ts
+--- a/src/orders/index.test.ts
++++ b/src/orders/index.test.ts
+@@ -40,3 +40,9 @@ describe('findOrders', () =&gt; {
+   it('maps rows', async () =&gt; {
+     expect(await findOrders(db, 'c1')).toHaveLength(2);
+   });
++
++  it('caps results at 100', async () =&gt; {
++    db.seed(150);
++    expect(await findOrders(db, 'c1')).toHaveLength(100);
++  });
+ });
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -1,4 +1,4 @@
+ lockfileVersion: '9.0'
+-  pg: 8.11.0
++  pg: 8.13.1
+ settings:
+   autoInstallPeers: true</pre>
+            </uk-diff-view>
+          </template>
+        </section>
       </main>
     </div>
   </body>

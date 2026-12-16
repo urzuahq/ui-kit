@@ -4,8 +4,36 @@ export type {
 } from './components/approval-card/approval-card';
 export { ApprovalCard } from './components/approval-card/approval-card';
 export { CountHeader } from './components/count-header/count-header';
+export type {
+  DiffComment,
+  DiffSourceDetail,
+} from './components/diff-view/diff-view';
+export { DiffView } from './components/diff-view/diff-view';
+export type {
+  DiffFile,
+  DiffHunk,
+  DiffLine,
+} from './components/diff-view/parse';
+export {
+  fileKind,
+  parseUnifiedDiff,
+  splitRows,
+} from './components/diff-view/parse';
+export type { PrRef, PrState } from './components/pr-badge/pr-badge';
+export {
+  loudestPr,
+  PR_LABEL,
+  PR_ORDER,
+  PrBadge,
+} from './components/pr-badge/pr-badge';
+export { PrPanel } from './components/pr-panel/pr-panel';
 export type { AnswerDetail } from './components/question-card/question-card';
 export { QuestionCard } from './components/question-card/question-card';
+export type {
+  ReviewAction,
+  ReviewDetail,
+} from './components/review-card/review-card';
+export { ReviewQueue } from './components/review-card/review-card';
 export { SegmentedControl } from './components/segmented-control/segmented-control';
 export type {
   SessionCounts,

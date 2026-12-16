@@ -12,3 +12,7 @@
 @import './components/question-card/question-card.css';
 @import './components/approval-card/approval-card.css';
 @import './components/shortcut-sheet/shortcut-sheet.css';
+@import './components/pr-badge/pr-badge.css';
+@import './components/pr-panel/pr-panel.css';
+@import './components/diff-view/diff-view.css';
+@import './components/review-card/review-card.css';

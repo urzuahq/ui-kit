@@ -1,0 +1,109 @@
+/* ReviewCard: verdict, risk and evidence before the diff. Queued across agents. */
+
+.uk-review-queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  min-width: 0;
+}
+
+.uk-review-queue__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--uk-space-8);
+  color: var(--uk-text-muted);
+  font-size: var(--uk-text-12);
+}
+
+.uk-review-queue__head strong {
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-14);
+}
+
+.uk-review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  padding: var(--uk-space-12) var(--uk-space-16);
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-md);
+  background: var(--uk-bg-surface);
+  outline: none;
+}
+
+.uk-review:focus-visible,
+.uk-review[aria-current='true'] {
+  border-color: var(--uk-focus-ring);
+}
+
+.uk-review[data-done] {
+  opacity: 0.6;
+}
+
+.uk-review__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-6) var(--uk-space-10);
+  font-size: var(--uk-text-12);
+}
+
+.uk-review__age {
+  margin-inline-start: auto;
+  color: var(--uk-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-diffstat {
+  display: inline-flex;
+  gap: var(--uk-space-4);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-11);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-diffstat__add {
+  color: var(--uk-diff-add-sign);
+}
+.uk-diffstat__del {
+  color: var(--uk-diff-del-sign);
+}
+
+.uk-review__verdict {
+  margin: 0;
+  font-size: var(--uk-text-15);
+  font-weight: var(--uk-weight-semibold);
+  letter-spacing: var(--uk-tracking-tight);
+}
+
+.uk-review__summary {
+  margin: 0;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+  line-height: var(--uk-leading-prose);
+}
+
+.uk-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--uk-text-12);
+}
+
+.uk-evidence li {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  color: var(--uk-text-secondary);
+}
+
+.uk-review__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--uk-space-6);
+}

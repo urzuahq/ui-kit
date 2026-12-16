@@ -1,0 +1,214 @@
+/* DiffView: unified or split, hunk headers in the working tint, generated and
+   test files collapsed, `c` to comment, comments sent to the agent as one batch. */
+
+.uk-diff {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uk-space-8);
+  min-width: 0;
+  font-size: var(--uk-text-12);
+}
+
+.uk-diff__source {
+  margin: 0;
+  padding: var(--uk-space-10);
+  overflow: auto;
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-surface);
+  color: var(--uk-text-secondary);
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+}
+
+.uk-diff[data-enhanced] .uk-diff__source {
+  display: none;
+}
+
+.uk-diff__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uk-space-8);
+}
+
+.uk-diff__toolbar .uk-diff__send {
+  margin-inline-start: auto;
+}
+
+.uk-diff__file {
+  overflow: hidden;
+  border: 1px solid var(--uk-border-subtle);
+  border-radius: var(--uk-radius-sm);
+  background: var(--uk-bg-surface);
+}
+
+.uk-diff__filehead {
+  display: flex;
+  align-items: center;
+  gap: var(--uk-space-8);
+  width: 100%;
+  min-height: 32px;
+  padding: 0 var(--uk-space-10);
+  border: 0;
+  border-bottom: 1px solid var(--uk-border-subtle);
+  background: var(--uk-bg-raised);
+  color: var(--uk-text-primary);
+  font: inherit;
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  text-align: left;
+  cursor: pointer;
+}
+
+.uk-diff__filehead::before {
+  content: '▾';
+  color: var(--uk-text-muted);
+}
+
+.uk-diff__file[data-collapsed] .uk-diff__filehead {
+  border-bottom: 0;
+}
+
+.uk-diff__file[data-collapsed] .uk-diff__filehead::before {
+  content: '▸';
+}
+
+.uk-diff__file[data-collapsed] .uk-diff__table {
+  display: none;
+}
+
+.uk-diff__path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.uk-diff__stat {
+  display: inline-flex;
+  gap: var(--uk-space-6);
+  font-variant-numeric: tabular-nums;
+}
+
+.uk-diff__stat-add {
+  color: var(--uk-diff-add-sign);
+}
+
+.uk-diff__stat-del {
+  color: var(--uk-diff-del-sign);
+}
+
+.uk-diff__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--uk-font-mono);
+  font-size: var(--uk-text-12);
+  line-height: 1.6;
+  table-layout: fixed;
+}
+
+.uk-diff__num {
+  width: 44px;
+  padding: 0 var(--uk-space-6);
+  color: var(--uk-text-dim);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+  user-select: none;
+  cursor: pointer;
+}
+
+.uk-diff__code {
+  padding: 0 var(--uk-space-10) 0 var(--uk-space-4);
+  color: var(--uk-text-secondary);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.uk-diff__sign {
+  display: inline-block;
+  width: 1.2ch;
+  user-select: none;
+}
+
+.uk-diff__line[data-kind='add'] .uk-diff__code,
+.uk-diff__code[data-kind='add'] {
+  background: var(--uk-diff-add-bg);
+  color: var(--uk-diff-add-text);
+}
+
+.uk-diff__line[data-kind='del'] .uk-diff__code,
+.uk-diff__code[data-kind='del'] {
+  background: var(--uk-diff-del-bg);
+  color: var(--uk-diff-del-text);
+}
+
+:is(.uk-diff__line[data-kind='add'], .uk-diff__code[data-kind='add'])
+  .uk-diff__sign {
+  color: var(--uk-diff-add-sign);
+}
+
+:is(.uk-diff__line[data-kind='del'], .uk-diff__code[data-kind='del'])
+  .uk-diff__sign {
+  color: var(--uk-diff-del-sign);
+}
+
+.uk-diff__code[data-kind='empty'] {
+  background: var(--uk-bg-inset);
+}
+
+.uk-diff__hunk td {
+  padding: var(--uk-space-2) var(--uk-space-10);
+  background: var(--uk-diff-hunk-bg);
+  color: var(--uk-diff-hunk-text);
+}
+
+.uk-diff__line {
+  outline: none;
+}
+
+.uk-diff__line[data-cursor] .uk-diff__num:first-of-type {
+  box-shadow: inset 2px 0 0 var(--uk-focus-ring);
+  color: var(--uk-text-primary);
+}
+
+.uk-diff:focus-within .uk-diff__line[data-cursor] {
+  outline: 1px solid var(--uk-focus-ring);
+  outline-offset: -1px;
+}
+
+.uk-diff__note td {
+  padding: var(--uk-space-6) var(--uk-space-10);
+  border-block: 1px solid var(--uk-border-subtle);
+  background: var(--uk-bg-raised);
+  font-family: var(--uk-font-sans);
+}
+
+.uk-diff__notebody {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--uk-space-8);
+  max-width: 640px;
+}
+
+.uk-diff__notebody p {
+  flex: 1;
+  margin: 0;
+  color: var(--uk-text-primary);
+  font-size: var(--uk-text-13);
+  white-space: pre-wrap;
+}
+
+.uk-diff__notebody textarea {
+  flex: 1;
+}
+
+.uk-diff__col-num {
+  width: 44px;
+}
+
+.uk-diff__split-sep {
+  border-left: 1px solid var(--uk-border-subtle);
+}

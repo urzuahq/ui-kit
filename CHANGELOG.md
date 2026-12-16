@@ -1,5 +1,24 @@
 # Changelog
 
+## v1.1.0
+
+Review and merge:
+
+- ReviewCard and ReviewQueue: one queue of finished work across agents.
+  Each card shows the verdict, risk, evidence and diff stat. J/K move, W
+  walks through, F applies fixes, Enter opens the PR.
+- PrBadge: the PR number plus a word, tinted by the loudest PR. Several
+  PRs collapse to "3 PRs · 1 failing".
+- PrPanel: the header is tinted by PR state, and Changes / Checks tabs
+  sit below it. Blocking checks disable Merge. F fixes, mod+⇧M merges,
+  mod+⇧A archives, and `auto-archive` archives after a merge.
+- DiffView: parses unified diffs and shows them unified or split, with
+  hunk headers in the working tint. Generated and test files start
+  collapsed. Base and turn pickers emit `uk-diff-source`. `c` comments on
+  a line, and mod+↵ sends every pending comment as one `uk-comments`
+  event.
+- `parseUnifiedDiff`, `splitRows` and `fileKind` are exported.
+
 ## v1.0.0
 
 Inbox:

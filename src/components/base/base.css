@@ -83,6 +83,10 @@
   background: var(--uk-bg-hover);
 }
 
+.uk-btn[hidden] {
+  display: none;
+}
+
 .uk-btn:active {
   transform: scale(var(--uk-press-button));
 }
