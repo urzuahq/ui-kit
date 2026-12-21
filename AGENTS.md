@@ -25,6 +25,7 @@ page can load.
 
 ## Rules
 
+- This repository dogfoods urzua (urzuahq/urzua `ADR-116`; here `ADR-1`): plans, decisions, milestones, bugs and tasks are urzua records (`urzua new` with a type this repository declares, then `urzua check`). Track all work there; never open a GitHub issue. Leave bot issues, such as Renovate's Dependency Dashboard, alone.
 - Prefixes are `uk-` for classes and elements and `--uk-` for custom
   properties. Modifiers use `uk-x--y`, parts use `uk-x__part`, state uses
   `data-*`.
