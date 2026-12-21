@@ -13,7 +13,7 @@ Deciders: beauwilliams
 ui-kit's work lived in `ROADMAP.md`, `CHANGELOG.md` and conversation, with no decision or planned work
 recorded where a tool can check it. The urzuahq repositories dogfood urzua: urzua's `ADR-116`, which the
 maintainer agreed in chat on 2026-12-21 (decision 4464; its acceptance is pending in urzuahq/urzua#903), says each one tracks its work as urzua records and never as
-GitHub issues, and states that in its `AGENTS.md`. ui-kit was the one urzuahq repository without an urzua
+code-host issues, and states that in its `AGENTS.md`. ui-kit was the one urzuahq repository without an urzua
 configuration, so the rule could not apply to it. On 2026-12-21 the maintainer decided that ui-kit adopts
 urzua (decision 4466, relayed by the org orchestrator).
 
@@ -37,7 +37,7 @@ needs them. Accepting this record is the maintainer's act.
 
 - `.urzua/config.yaml`, `.urzua/templates/` and `docs/adr`, `docs/milestone` exist; `urzua check docs/`
   passes.
-- `AGENTS.md` carries the dogfooding text: new work is a record, never a GitHub issue.
+- `AGENTS.md` carries the dogfooding text: new work is a record, never a code-host issue. Product names are left out of the text, as this repository's rules ask.
 - `ROADMAP.md` is not migrated here. Each item becomes a milestone when its work starts.
 - No CI gate runs `urzua check` yet; adding one is separate work.
 
