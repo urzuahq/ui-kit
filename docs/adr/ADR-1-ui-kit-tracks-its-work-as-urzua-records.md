@@ -5,23 +5,24 @@ Date: 2026-12-21
 Author: beauwilliams
 Deciders: beauwilliams
 ---
+
 # 1 — ui-kit tracks its work as urzua records
 
 ## Context
 
 ui-kit's work lived in `ROADMAP.md`, `CHANGELOG.md` and conversation, with no decision or planned work
 recorded where a tool can check it. The urzuahq repositories dogfood urzua: urzua's `ADR-116`, which the
-maintainer accepted in chat on 2026-12-21 (decision 4464), says each one tracks its work as urzua records and never as
+maintainer agreed in chat on 2026-12-21 (decision 4464; its acceptance is pending in urzuahq/urzua#903), says each one tracks its work as urzua records and never as
 GitHub issues, and states that in its `AGENTS.md`. ui-kit was the one urzuahq repository without an urzua
 configuration, so the rule could not apply to it. On 2026-12-21 the maintainer decided that ui-kit adopts
 urzua (decision 4466, relayed by the org orchestrator).
 
 ## Options considered
 
-| Option | Pros | Cons |
-|---|---|---|
+| Option                                                                                                                                       | Pros                                                                                              | Cons                                                                         |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
 | A. Adopt urzua with the smallest configuration: the built-in `adr` and `milestone` profiles from `urzua init --types adr,milestone` (chosen) | Decisions and planned work become checked records; the urzuahq rule applies; one command wrote it | Two types only: a found defect is a milestone until a `bug` type is declared |
-| B. Keep ui-kit outside urzua, with a note in `AGENTS.md` naming where its work is tracked | Nothing to adopt | Contrary to decision 4466; the work stays unchecked |
+| B. Keep ui-kit outside urzua, with a note in `AGENTS.md` naming where its work is tracked                                                    | Nothing to adopt                                                                                  | Contrary to decision 4466; the work stays unchecked                          |
 
 ## Decision
 
@@ -42,6 +43,6 @@ needs them. Accepting this record is the maintainer's act.
 
 > **Revision log**
 >
-> | Date | Change | Class |
-> |---|---|---|
+> | Date       | Change                                                                                                                                                                                                                       | Class          |
+> | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
 > | 2026-12-21 | Filed `Proposed` with the adoption. **Why:** decision 4466, the maintainer, relayed by the org orchestrator on 2026-12-21: "the user wants urzua adopted in urzuahq/ui-kit ... the smallest config that passes urzua check". | **structural** |

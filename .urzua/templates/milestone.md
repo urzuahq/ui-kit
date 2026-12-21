@@ -4,6 +4,7 @@ Status: Planned | InProgress | Done | WontDo
 Date: YYYY-MM-DD
 Author: name
 ---
+
 # NNNN — Title
 
 ## What
@@ -21,6 +22,6 @@ Why it is worth doing, and why now: the incident, conversation or finding that s
 
 > **Revision log**
 >
-> | Date | Change | Class |
-> |---|---|---|
+> | Date       | Change          | Class          |
+> | ---------- | --------------- | -------------- |
 > | YYYY-MM-DD | Initial record. | **structural** |

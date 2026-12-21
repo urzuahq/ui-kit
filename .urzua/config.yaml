@@ -7,11 +7,11 @@ record_types:
     dir: docs/adr
     prefix: ADR
     required_fields:
-    - Status
-    - Date
-    - Author
-    - Deciders
-    - Stable-Id
+      - Status
+      - Date
+      - Author
+      - Deciders
+      - Stable-Id
     header_shape: yaml-frontmatter
     known_fields: []
     relation_fields:
@@ -19,80 +19,80 @@ record_types:
       author: Author
     statuses:
       values:
-      - Proposed
-      - Accepted
-      - Rejected
-      - Superseded
-      success:
-      - Accepted
-      failure:
-      - Rejected
-      - Superseded
-      implementable:
-      - Accepted
-      initial:
-      - Proposed
-      transitions:
-        Proposed:
+        - Proposed
         - Accepted
         - Rejected
-        Accepted:
         - Superseded
+      success:
+        - Accepted
+      failure:
+        - Rejected
+        - Superseded
+      implementable:
+        - Accepted
+      initial:
+        - Proposed
+      transitions:
+        Proposed:
+          - Accepted
+          - Rejected
+        Accepted:
+          - Superseded
   milestone:
     dir: docs/milestone
     prefix: MILE
     required_fields:
-    - Status
-    - Date
-    - Author
-    - Stable-Id
+      - Status
+      - Date
+      - Author
+      - Stable-Id
     header_shape: yaml-frontmatter
     known_fields:
-    - Implements
-    - Depends-on
-    - Blocks
-    - Blocked-on
+      - Implements
+      - Depends-on
+      - Blocks
+      - Blocked-on
     relation_fields:
       date: Date
       author: Author
     statuses:
       values:
-      - Planned
-      - InProgress
-      - Done
-      - WontDo
+        - Planned
+        - InProgress
+        - Done
+        - WontDo
       success:
-      - Done
+        - Done
       failure:
-      - WontDo
+        - WontDo
       implementable:
-      - Planned
-      - InProgress
-      - Done
+        - Planned
+        - InProgress
+        - Done
       initial:
-      - Planned
-      - Done
+        - Planned
+        - Done
       progress:
-      - InProgress
-      - Done
+        - InProgress
+        - Done
       transitions:
         Planned:
-        - InProgress
-        - Done
-        - WontDo
+          - InProgress
+          - Done
+          - WontDo
         InProgress:
-        - Planned
-        - Done
-        - WontDo
+          - Planned
+          - Done
+          - WontDo
         Done:
-        - Planned
-        - InProgress
+          - Planned
+          - InProgress
     revision_log:
       marker: '**Revision log**'
       required: true
       classes:
-      - substantive
-      - structural
+        - substantive
+        - structural
       class_column: Class
       date_column: Date
       tool_class: structural
@@ -102,13 +102,13 @@ record_types:
       unique_headings: true
       no_skipped_levels: true
       required:
-      - name: Done means
+        - name: Done means
     pointer_fields:
-    - Implements
-    - Depends-on
-    - Blocks
+      - Implements
+      - Depends-on
+      - Blocks
     narrative_fields:
-    - Blocked-on
+      - Blocked-on
 rules:
   header.required-fields: warn
   pointer.resolution: warn

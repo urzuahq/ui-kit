@@ -5,6 +5,7 @@ Date: YYYY-MM-DD
 Author: name
 Deciders: name(s)
 ---
+
 # NNNN — Title
 
 ## Context
@@ -15,9 +16,9 @@ changes.
 ## Options considered
 
 | Option | Pros | Cons |
-|---|---|---|
-| A | | |
-| B | | |
+| ------ | ---- | ---- |
+| A      |      |      |
+| B      |      |      |
 
 ## Decision
 
@@ -29,6 +30,6 @@ What becomes true, easier, harder or newly required, including the bad ones.
 
 > **Revision log**
 >
-> | Date | Change | Class |
-> |---|---|---|
+> | Date       | Change          | Class          |
+> | ---------- | --------------- | -------------- |
 > | YYYY-MM-DD | Initial record. | **structural** |
