@@ -15,12 +15,9 @@ function setLabel(button: HTMLElement, text: string): () => void {
     '.uk-btn__label, .uk-option__label'
   );
   const target = label ?? button;
-  const before = label ? label.textContent : button.innerHTML;
+  const before = [...target.childNodes];
   target.textContent = text;
-  return () => {
-    if (label) label.textContent = before;
-    else button.innerHTML = before ?? '';
-  };
+  return () => target.replaceChildren(...before);
 }
 
 /** Shows "Copied" (or `label`) with a check for a moment, then restores the button. */
