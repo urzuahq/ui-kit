@@ -148,7 +148,10 @@ export {
   groupSessions,
   sectionOf,
 } from './components/session-list/group';
-export type { SessionEventDetail } from './components/session-list/session-list';
+export type {
+  SessionEventDetail,
+  SessionRow,
+} from './components/session-list/session-list';
 export { SessionList } from './components/session-list/session-list';
 export {
   renderKeymap,

@@ -1,6 +1,6 @@
 {
   "name": "@urzuahq/ui-kit",
-  "version": "1.13.0",
+  "version": "1.14.0",
   "private": true,
   "description": "Framework-free UI kit for agent inboxes and status pages: Clafoutis design tokens, CSS components and dependency-free custom elements.",
   "license": "UNLICENSED",

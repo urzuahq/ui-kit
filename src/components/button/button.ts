@@ -11,7 +11,9 @@ const ARMED_MS = 4000;
 const restore = new WeakMap<HTMLElement, () => void>();
 
 function setLabel(button: HTMLElement, text: string): () => void {
-  const label = button.querySelector<HTMLElement>('.uk-btn__label');
+  const label = button.querySelector<HTMLElement>(
+    '.uk-btn__label, .uk-option__label'
+  );
   const target = label ?? button;
   const before = label ? label.textContent : button.innerHTML;
   target.textContent = text;
