@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.14.0
+
+- Session list:
+  - `list.compare = (a, b) => …` sets the order inside every section, and
+    `null` brings back the built-in one. The sections keep their places.
+  - Rows are regrouped only when a row is added, removed or changed, not for
+    every change inside one, such as a character counter.
+  - Rows also stay still while focus is on a button in the open peek, so an
+    armed button isn't blurred and disarmed.
+  - An option with `data-confirm` in a `data-send-on-pick` peek asks twice, by
+    tap or number key, then sends. It keeps its number while armed.
+
 ## v1.13.0
 
 - PR panel:

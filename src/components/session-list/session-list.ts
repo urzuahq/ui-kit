@@ -21,6 +21,7 @@ import {
 } from '../../core/options';
 import { formatAge, parseSince } from '../../core/time';
 import { SECTIONS } from '../../states';
+import { arm, disarm } from '../button/button';
 import type { HoldButton } from '../hold-button/hold-button';
 import type { UndoBar } from '../undo-bar/undo-bar';
 import {
@@ -34,7 +35,7 @@ import {
 const FREEZE_MS = 1500;
 const DOUBLE_PRESS_MS = 600;
 
-interface Row extends SessionLike {
+export interface SessionRow extends SessionLike {
   el: HTMLElement;
 }
 
@@ -51,6 +52,18 @@ function placeInOrder(
       parent.insertBefore(node, next);
     next = node;
   }
+}
+
+/** Whether a change adds, removes or alters a row, rather than something inside one. */
+function touchesRows(change: MutationRecord): boolean {
+  if (change.type === 'attributes')
+    return (change.target as Element).classList.contains('uk-session');
+  return [...change.addedNodes, ...change.removedNodes].some(
+    node =>
+      node instanceof Element &&
+      (node.classList.contains('uk-session') ||
+        node.querySelector('.uk-session') !== null)
+  );
 }
 
 function isField(node: Element | null): boolean {
@@ -77,12 +90,19 @@ export interface SessionEventDetail {
  * `data-send-on-pick` on the peek sends as soon as an option is picked. Send
  * or an option inside `<uk-hold-button>` only acts on a full hold; Enter in
  * the reply does not send while Send is a hold button. Every send waits out
- * the undo window.
+ * the undo window. An option with `data-confirm` arms on the first press, by
+ * pointer or number key, and is picked on the second.
+ *
+ * `compare` sets the order inside each section. Rows never move while focus is
+ * in a field or in the open peek.
  */
 export class SessionList extends HTMLElement {
   static observedAttributes = ['filter', 'density'];
 
   counts: SessionCounts = countSessions([]);
+  private order: ((a: SessionRow, b: SessionRow) => number) | null = null;
+  /** The rows as they stood before the page's first order, for going back to it. */
+  private unordered: HTMLElement[] | null = null;
   private selectedId: string | null = null;
   private peekRow: HTMLElement | null = null;
   private closePeekLayer: (() => void) | null = null;
@@ -112,7 +132,9 @@ export class SessionList extends HTMLElement {
     this.addEventListener('click', this.onClick);
     this.addEventListener('uk-hold', this.onHold);
     this.addEventListener('focusout', this.onFocusOut);
-    this.observer = new MutationObserver(() => this.scheduleRegroup());
+    this.observer = new MutationObserver(changes => {
+      if (changes.some(touchesRows)) this.scheduleRegroup();
+    });
     whenParsed(() => this.regroup());
   }
 
@@ -134,6 +156,23 @@ export class SessionList extends HTMLElement {
       else delete this.dataset.density;
     }
     this.applyFilter();
+    if (name !== 'filter') return;
+    if (!this.selectedId)
+      this.select(this.visibleRows()[0]?.dataset.id ?? null, false);
+    this.numberRows();
+  }
+
+  /** Orders rows inside each section; null for the built-in order. */
+  get compare(): ((a: SessionRow, b: SessionRow) => number) | null {
+    return this.order;
+  }
+
+  set compare(order: ((a: SessionRow, b: SessionRow) => number) | null) {
+    if (order && !this.order) this.unordered ??= this.rowEls();
+    this.order = order;
+    if (!this.isConnected || !this.observer) return;
+    if (this.busyAt(document.activeElement)) this.regroupWhenIdle = true;
+    else this.regroup();
   }
 
   /** The selected row's id. */
@@ -175,6 +214,20 @@ export class SessionList extends HTMLElement {
 
   regroup(): void {
     this.observer?.disconnect();
+    try {
+      this.arrange();
+    } finally {
+      // The page's `compare` may throw; later changes must still be seen.
+      this.observer?.observe(this, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['data-state', 'data-since', 'data-pinned', 'hidden'],
+      });
+    }
+  }
+
+  private arrange(): void {
     const active = this.contains(document.activeElement)
       ? (document.activeElement as HTMLElement)
       : null;
@@ -184,7 +237,13 @@ export class SessionList extends HTMLElement {
         ? [active.selectionStart, active.selectionEnd]
         : null;
     const rows = this.readRows();
-    const groups = groupSessions(rows);
+    if (!this.order && this.unordered) {
+      const at = new Map(this.unordered.map((row, i) => [row, i]));
+      const place = (row: SessionRow): number => at.get(row.el) ?? at.size;
+      rows.sort((a, b) => place(a) - place(b));
+      this.unordered = null;
+    }
+    const groups = groupSessions(rows, this.order);
     const sections = groups.map(group => {
       const section = this.sectionFor(
         group.id,
@@ -230,12 +289,6 @@ export class SessionList extends HTMLElement {
     this.dispatchEvent(
       new CustomEvent('uk-counts', { bubbles: true, detail: this.counts })
     );
-    this.observer?.observe(this, {
-      subtree: true,
-      childList: true,
-      attributes: true,
-      attributeFilter: ['data-state', 'data-since', 'data-pinned', 'hidden'],
-    });
   }
 
   private scheduleRegroup(): void {
@@ -247,17 +300,19 @@ export class SessionList extends HTMLElement {
         this.scheduleRegroup();
         return;
       }
-      // Never move rows while someone is typing a reply; regroup when they leave the field.
-      if (
-        isField(
-          this.contains(document.activeElement) ? document.activeElement : null
-        )
-      ) {
+      // Never move rows under someone typing or answering; regroup when they leave.
+      if (this.busyAt(document.activeElement)) {
         this.regroupWhenIdle = true;
         return;
       }
       this.regroup();
     }, wait);
+  }
+
+  /** Whether focus at `node` is in one of the list's fields or in the open peek. */
+  private busyAt(node: Element | null): boolean {
+    if (!node || !this.contains(node)) return false;
+    return isField(node) || !!node.closest('.uk-peek');
   }
 
   private freeze(): void {
@@ -272,7 +327,7 @@ export class SessionList extends HTMLElement {
     return this.rowEls().find(r => r.dataset.id === id) ?? null;
   }
 
-  private readRows(): Row[] {
+  private readRows(): SessionRow[] {
     const now = Date.now();
     return this.rowEls()
       .filter(row => !row.hidden)
@@ -349,7 +404,7 @@ export class SessionList extends HTMLElement {
     return section;
   }
 
-  private syncRow(row: Row, _index: number): void {
+  private syncRow(row: SessionRow, _index: number): void {
     const { el: node, state } = row;
     node.setAttribute('role', 'option');
     if (!node.hasAttribute('aria-selected'))
@@ -559,6 +614,7 @@ export class SessionList extends HTMLElement {
   }
 
   closePeek(): void {
+    this.disarmOptions();
     if (this.peekRow) {
       this.peekFor(this.peekRow).hidden = true;
       delete this.peekRow.dataset.peek;
@@ -588,6 +644,8 @@ export class SessionList extends HTMLElement {
       peek.querySelector('[data-action="send"]')?.closest('uk-hold-button')
     )
       return;
+    // An armed option shows its question, not its answer.
+    this.disarmOptions();
     const reply = this.replyOf(peek);
     const answer =
       reply?.value.trim() ||
@@ -621,6 +679,29 @@ export class SessionList extends HTMLElement {
         this.emit('uk-answer', row, { answer });
       },
     });
+  }
+
+  private disarmOptions(): void {
+    if (!this.peekRow) return;
+    for (const option of optionsIn(this.peekRow)) disarm(option);
+  }
+
+  /**
+   * Arms a `data-confirm` option on its first key press, as a first click does.
+   * Returns false when the press should pick; a held key is still one press.
+   */
+  private armOption(index: number, repeat: boolean): boolean {
+    if (!this.peekRow) return false;
+    const option = optionsIn(this.peekFor(this.peekRow))[index];
+    if (!option?.hasAttribute('data-confirm')) return false;
+    if (option.closest('uk-hold-button')) return false;
+    if (repeat) return true;
+    if (option.dataset.state === 'armed') {
+      disarm(option);
+      return false;
+    }
+    arm(option, option.dataset.confirm || 'Press again');
+    return true;
   }
 
   private pickInPeek(index: number, held = false): boolean {
@@ -681,9 +762,11 @@ export class SessionList extends HTMLElement {
 
   private onFocusOut = (event: FocusEvent): void => {
     if (!this.contains(event.relatedTarget as Node)) delete this.dataset.hints;
+    if (!this.peekRow?.contains(event.relatedTarget as Node | null))
+      this.disarmOptions();
     if (
       this.regroupWhenIdle &&
-      !isField(event.relatedTarget as Element | null)
+      !this.busyAt(event.relatedTarget as Element | null)
     ) {
       this.regroupWhenIdle = false;
       this.scheduleRegroup();
@@ -740,7 +823,8 @@ export class SessionList extends HTMLElement {
     }
     const digit = digitOf(event, false, apple);
     if (digit) {
-      if (this.pickInPeek(digit - 1)) handled();
+      if (this.armOption(digit - 1, event.repeat) || this.pickInPeek(digit - 1))
+        handled();
       return;
     }
 

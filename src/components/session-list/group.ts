@@ -24,10 +24,12 @@ export function sectionOf(session: SessionLike): SectionId {
 /**
  * Groups sessions into the fixed section order: Pinned, Needs you,
  * Ready for review, Working, Completed, More. Empty sections are dropped.
- * Within Needs you, the state precedence breaks ties after age.
+ * Within Needs you, the state precedence breaks ties after age. `compare`
+ * replaces the order inside every section; the sections stay where they are.
  */
 export function groupSessions<T extends SessionLike>(
-  sessions: readonly T[]
+  sessions: readonly T[],
+  compare: ((a: T, b: T) => number) | null = null
 ): SessionGroup<T>[] {
   const buckets = new Map<SectionId, T[]>();
   for (const s of sessions) {
@@ -39,13 +41,12 @@ export function groupSessions<T extends SessionLike>(
   return SECTIONS.flatMap(section => {
     const items = buckets.get(section.id);
     if (!items?.length) return [];
-    const sorted = OLDEST_FIRST.has(section.id)
-      ? [...items].sort(
-          (a, b) =>
-            (a.since ?? Infinity) - (b.since ?? Infinity) ||
-            stateInfo(a.state).precedence - stateInfo(b.state).precedence
-        )
-      : items;
+    const oldestFirst = (a: T, b: T): number =>
+      (a.since ?? Infinity) - (b.since ?? Infinity) ||
+      stateInfo(a.state).precedence - stateInfo(b.state).precedence;
+    const order =
+      compare ?? (OLDEST_FIRST.has(section.id) ? oldestFirst : null);
+    const sorted = order ? [...items].sort(order) : items;
     return [{ id: section.id, label: section.label, items: sorted }];
   });
 }
