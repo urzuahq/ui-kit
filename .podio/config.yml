@@ -1,0 +1,6 @@
+page:
+  merge: true
+  apply: true
+  accept:
+    check: 'urzua check {record}'
+    from: [Proposed]
