@@ -1,0 +1,24 @@
+name: urzua
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - uses: urzuahq/urzua/.github/actions/urzua-gate@f82ce87b12969e62ba9db5fd4b7ddbd0f3049866 # v0.4.30
+        with:
+          version: v0.4.30
+          base-ref: ${{ github.base_ref }}
+          comment: 'false'

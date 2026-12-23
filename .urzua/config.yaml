@@ -2,6 +2,8 @@
 # profile written out in full: edit any line.
 
 schema_version: 2
+# The rules below are warnings, and a check that passes on a broken record checks nothing.
+fail_on: warning
 record_types:
   adr:
     dir: docs/adr
