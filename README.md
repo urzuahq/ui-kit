@@ -160,3 +160,7 @@ make ci         # everything CI runs
 
 See [AGENTS.md](AGENTS.md) for conventions and [ROADMAP.md](ROADMAP.md) for
 phases.
+
+## License
+
+[MIT](LICENSE).
