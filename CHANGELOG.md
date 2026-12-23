@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- ui-kit is now under the MIT license.
+
 ## v1.14.0
 
 - Session list:
