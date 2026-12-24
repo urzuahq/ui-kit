@@ -502,3 +502,7 @@ code {
   font-size: var(--uk-text-11);
   text-align: center;
 }
+
+.g-sheet-narrow {
+  --uk-sheet-width: 260px;
+}

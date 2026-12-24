@@ -30,11 +30,16 @@ export function renderTokensCss(layers: TokenLayers): string {
   const darkRoot: TokenMap = { ...layers.base, ...layers.dark };
   const light = lightOverrides(layers);
   const lightSelector = "[data-theme='light']";
-  const cvdLight = [
-    "[data-theme='light'][data-vision='cvd']",
-    "[data-vision='cvd'] [data-theme='light']",
-    "[data-theme='light'] [data-vision='cvd']",
-  ].join(',\n');
+  const cvdFor = (theme: string, indent = ''): string =>
+    [
+      `[data-theme='${theme}'][data-vision='cvd']`,
+      `[data-vision='cvd'] [data-theme='${theme}']`,
+      `[data-theme='${theme}'] [data-vision='cvd']`,
+    ]
+      .map(selector => indent + selector)
+      .join(',\n');
+  const nested = (selector: string, map: TokenMap): string =>
+    block(selector, declarations(map, '    ')).replace(/\n}$/, '\n  }');
 
   return [
     HEADER,
@@ -53,7 +58,12 @@ export function renderTokensCss(layers: TokenLayers): string {
     '',
     block("[data-vision='cvd']", declarations(layers.cvdDark)),
     '',
-    block(cvdLight, declarations(layers.cvd)),
+    block(cvdFor('light'), declarations(layers.cvd)),
+    '',
+    `@media (prefers-color-scheme: light) {\n${nested(
+      cvdFor('auto', '  '),
+      layers.cvd
+    )}\n}`,
     '',
     block("[data-density='comfortable']", declarations(layers.comfortable)),
     '',
@@ -64,6 +74,11 @@ export function renderTokensCss(layers: TokenLayers): string {
       "  :root:not([data-contrast='default'])[data-theme='light'],\n  :root:not([data-contrast='default']) [data-theme='light']",
       declarations(layers.contrast, '    ')
     ).replace(/\n}$/, '\n  }')}\n}`,
+    '',
+    `@media (prefers-contrast: more) and (prefers-color-scheme: light) {\n${nested(
+      "  :root:not([data-contrast='default'])[data-theme='auto'],\n  :root:not([data-contrast='default']) [data-theme='auto']",
+      layers.contrast
+    )}\n}`,
     '',
     // @scope makes the nearest data-theme win, so a dark pane inside a light page stays dark.
     block("[data-contrast='more']", declarations(layers.contrastDark)),
@@ -77,6 +92,11 @@ export function renderTokensCss(layers: TokenLayers): string {
       "  :scope:is([data-contrast='more'], [data-contrast='more'] *),\n  [data-contrast='more']",
       declarations(layers.contrast, '    ')
     ).replace(/\n}$/, '\n  }')}\n}`,
+    '',
+    `@media (prefers-color-scheme: light) {\n@scope ([data-theme='auto']) {\n${nested(
+      "  :scope:is([data-contrast='more'], [data-contrast='more'] *),\n  [data-contrast='more']",
+      layers.contrast
+    )}\n}\n}`,
     '',
     `@media (forced-colors: active) {\n${block(
       '  :root,\n  [data-theme]',

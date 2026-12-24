@@ -95,6 +95,9 @@ jobs:
       - name: Accessibility (axe, WCAG 2.1 A/AA)
         run: pnpm test:a11y
 
+      - name: Browser behaviour
+        run: pnpm test:browser
+
       - name: Screenshot diffs
         run: pnpm test:visual
 

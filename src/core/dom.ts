@@ -25,6 +25,8 @@ export function el<K extends keyof HTMLElementTagNameMap>(
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
     if (key === 'class') node.className = value;
+    // A strict Content-Security-Policy blocks a style attribute, not this.
+    else if (key === 'style') node.style.cssText = value;
     else node.setAttribute(key, value);
   }
   node.append(...children);

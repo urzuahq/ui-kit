@@ -228,6 +228,7 @@ export default {
         "13": "var(--uk-text-13)",
         "14": "var(--uk-text-14)",
         "15": "var(--uk-text-15)",
+        "16": "var(--uk-text-16)",
         "17": "var(--uk-text-17)",
         "20": "var(--uk-text-20)",
         "28": "var(--uk-text-28)"

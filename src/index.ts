@@ -153,6 +153,7 @@ export type {
   SessionRow,
 } from './components/session-list/session-list';
 export { SessionList } from './components/session-list/session-list';
+export { UkSheet } from './components/sheet/sheet';
 export {
   renderKeymap,
   ShortcutSheet,

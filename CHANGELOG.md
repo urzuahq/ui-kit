@@ -1,7 +1,24 @@
 # Changelog
 
-## Unreleased
+## v1.15.0
 
+- `<uk-sheet>`: a modal bottom sheet under 768px and a side panel from 768px
+  up.
+  - The sheet stays above the on-screen keyboard and the home indicator. The
+    panel is non-modal, so the page beside it stays usable.
+  - Inside `.uk-sheet-layout` the panel takes its own column
+    (`--uk-sheet-width`, 360px by default). Elsewhere it covers the right edge.
+  - Crossing 768px while it is open keeps focus and typed text.
+  - `[data-sheet-open="id"]` toggles it, `[data-sheet-close]` closes it, and
+    opening one sheet closes any other. Fires `uk-close` like `<uk-dialog>`.
+- Text fields are 16px on touch screens, so iOS no longer zooms the page when
+  one takes focus. New token: `--uk-text-16`.
+- Fix: `data-theme="auto"` on a light device kept the dark values for more
+  contrast and for colour-blind hues. On the root element that put white
+  secondary text on a light page.
+- Fix: `<uk-usage-meter>`, `<uk-spend-meter>` and `<uk-machine>` draw
+  their bars under a Content-Security-Policy without inline styles.
+- Size budgets are raised for the sheet and the `auto` theme modes.
 - ui-kit is now under the MIT license.
 
 ## v1.14.0
