@@ -113,6 +113,12 @@ All plain attributes, all from the same tokens: `data-theme` (`dark`,
 the OS asks for more contrast), and `data-density="comfortable"`. Forced
 colours map to system colours on their own.
 
+## Content-Security-Policy
+
+`script-src 'self'` and `style-src 'self'` are enough for the scripts and
+styles. Icons are data-URL masks, so add `img-src 'self' data:`. Markup you
+write yourself must not carry a `style` attribute under that policy.
+
 ## Principles
 
 - **Label first.** Every state renders a word. Glyph shape is the second cue
@@ -135,6 +141,9 @@ colours map to system colours on their own.
   colour-blind hues. Run `pnpm site` first, and `pnpm exec playwright install
 chromium` once. Any violation fails; a disabled rule needs a reason in
   `tests/a11y/gallery.spec.ts`.
+- **Browser behaviour.** `pnpm test:browser` checks what a simulated DOM
+  can't: the sheet at both widths, touch field sizes, `auto` theme values and
+  a strict Content-Security-Policy. Run `pnpm site` first.
 - **Screenshot diffs.** `pnpm test:visual` compares every gallery section, in
   both page themes at 1280px, with the baselines in
   `tests/visual/__screenshots__/`. Baselines only match when rendered in the

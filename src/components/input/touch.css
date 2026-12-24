@@ -1,0 +1,23 @@
+/*
+ * iOS zooms the page when a focused field's text is under 16px. Imported last
+ * so it wins over each component's own size.
+ */
+
+@media (pointer: coarse) {
+  :is(input, textarea, select):is(
+    .uk-input,
+    .uk-textarea,
+    .uk-select,
+    .uk-reply,
+    .uk-composer__input,
+    .uk-search__input,
+    .uk-combobox__input,
+    .uk-palette__input,
+    .uk-log__filter,
+    .uk-log__levels,
+    .uk-dialog__confirm-input
+  ),
+  .uk-policy :is(input, select) {
+    font-size: var(--uk-text-16);
+  }
+}

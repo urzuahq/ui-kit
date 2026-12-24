@@ -1,0 +1,157 @@
+/*
+ * Sheet: a modal bottom sheet under 768px, a side panel that leaves the page
+ * usable from 768px up. sheet.ts holds the same breakpoint. Inside
+ * `.uk-sheet-layout` the panel takes its own column; elsewhere it covers the
+ * right edge. No motion: it can open from the keyboard.
+ */
+
+.uk-sheet {
+  --_keyboard: 0px;
+  position: fixed;
+  inset: auto 0 var(--_keyboard);
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(var(--_visible, 100dvh) - var(--uk-size-touch));
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--uk-border-default);
+  border-bottom: 0;
+  border-radius: var(--uk-radius-xl) var(--uk-radius-xl) 0 0;
+  background: var(--uk-bg-surface);
+  box-shadow: var(--uk-shadow-2);
+  color: var(--uk-text-primary);
+}
+
+.uk-sheet[open] {
+  display: flex;
+}
+
+.uk-sheet::backdrop {
+  background: var(--uk-bg-scrim);
+}
+
+html:has(.uk-sheet:modal) {
+  overflow: hidden;
+}
+
+.uk-sheet__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--uk-space-12);
+  padding: var(--uk-space-8) var(--uk-space-8) var(--uk-space-8)
+    var(--uk-space-16);
+  border-bottom: 1px solid var(--uk-border-subtle);
+}
+
+.uk-sheet__title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--uk-text-15);
+  font-weight: var(--uk-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.uk-sheet__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--uk-space-12);
+  min-height: 0;
+  padding: var(--uk-space-16);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--uk-text-secondary);
+  font-size: var(--uk-text-13);
+  line-height: var(--uk-leading-prose);
+}
+
+.uk-sheet__body > * {
+  flex: none;
+}
+
+.uk-sheet__body p {
+  margin: 0;
+}
+
+.uk-sheet__foot {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: var(--uk-space-8);
+  padding: var(--uk-space-12) var(--uk-space-16);
+  border-top: 1px solid var(--uk-border-subtle);
+}
+
+/* The last part clears the home indicator, which the keyboard hides. */
+.uk-sheet > :last-child {
+  padding-bottom: calc(
+    var(--uk-space-12) +
+      max(0px, env(safe-area-inset-bottom, 0px) - var(--_keyboard))
+  );
+}
+
+.uk-sheet--inline {
+  position: static;
+  width: min(390px, 100%);
+  margin: 0;
+}
+
+.uk-sheet--inline .uk-btn {
+  min-width: var(--uk-size-touch);
+  min-height: var(--uk-size-touch);
+}
+
+.uk-sheet-layout {
+  display: flex;
+  min-width: 0;
+}
+
+.uk-sheet-layout > :first-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.uk-sheet-layout > uk-sheet {
+  display: contents;
+}
+
+@media (max-width: 767.98px) {
+  .uk-sheet .uk-btn {
+    min-width: var(--uk-size-touch);
+    min-height: var(--uk-size-touch);
+  }
+}
+
+@media (min-width: 768px) {
+  .uk-sheet:not(.uk-sheet--inline) {
+    inset: 0 0 0 auto;
+    z-index: var(--uk-z-overlay);
+    width: var(--uk-sheet-width, 360px);
+    max-width: 100%;
+    height: auto;
+    max-height: none;
+    margin: 0;
+    border-width: 0 0 0 1px;
+    border-radius: 0;
+  }
+
+  .uk-sheet-layout .uk-sheet:not(.uk-sheet--inline) {
+    position: sticky;
+    inset: 0 auto auto;
+    z-index: auto;
+    flex: none;
+    max-height: 100dvh;
+    box-shadow: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .uk-sheet {
+    border-color: CanvasText;
+  }
+}

@@ -6169,6 +6169,196 @@ diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
           </template>
         </section>
 
+        <section class="g-section" id="sheet" data-phase="Building blocks">
+          <h2>Sheet</h2>
+          <p>
+            A modal sheet at the bottom of a phone that becomes a side panel
+            from 768px up. The sheet stays above the on-screen keyboard. The
+            panel is not modal, so the page beside it stays usable. Resize while
+            it is open and it keeps your text. Wrap the page and the sheet in
+            <code>.uk-sheet-layout</code> to give the panel its own column;
+            without it, the panel covers the right edge. Set
+            <code>viewport-fit=cover</code> in the viewport tag to clear the
+            home indicator.
+          </p>
+          <template class="g-demo">
+            <button
+              class="uk-btn"
+              type="button"
+              data-sheet-open="sheet-{{uid}}"
+            >
+              Add a note
+            </button>
+            <uk-sheet id="sheet-{{uid}}">
+              <dialog class="uk-sheet" aria-labelledby="sheet-t-{{uid}}">
+                <div class="uk-sheet__head">
+                  <h3 class="uk-sheet__title" id="sheet-t-{{uid}}">
+                    Add a note
+                  </h3>
+                  <button
+                    class="uk-btn uk-btn--quiet"
+                    type="button"
+                    data-sheet-close
+                    value="cancel"
+                    aria-label="Close"
+                  >
+                    <span
+                      class="uk-icon"
+                      data-icon="x"
+                      aria-hidden="true"
+                    ></span>
+                  </button>
+                </div>
+                <div class="uk-sheet__body">
+                  <p>On the retry section, build 214.</p>
+                  <textarea
+                    class="uk-textarea"
+                    rows="4"
+                    aria-label="Note"
+                    placeholder="What should change?"
+                  ></textarea>
+                </div>
+                <div class="uk-sheet__foot">
+                  <button
+                    class="uk-btn"
+                    type="button"
+                    data-sheet-close
+                    value="cancel"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    class="uk-btn uk-btn--primary"
+                    type="button"
+                    data-sheet-close
+                    value="save"
+                  >
+                    Save note
+                  </button>
+                </div>
+              </dialog>
+            </uk-sheet>
+          </template>
+          <h3>Bottom sheet</h3>
+          <p>
+            The phone shape, held in place with <code>uk-sheet--inline</code>.
+          </p>
+          <template class="g-demo">
+            <dialog
+              class="uk-sheet uk-sheet--inline"
+              open
+              aria-labelledby="sheet-i-{{uid}}"
+            >
+              <div class="uk-sheet__head">
+                <h3 class="uk-sheet__title" id="sheet-i-{{uid}}">Add a note</h3>
+                <button
+                  class="uk-btn uk-btn--quiet"
+                  type="button"
+                  data-sheet-close
+                  value="cancel"
+                  aria-label="Close"
+                >
+                  <span class="uk-icon" data-icon="x" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div class="uk-sheet__body">
+                <p>On the retry section, build 214.</p>
+                <textarea
+                  class="uk-textarea"
+                  rows="4"
+                  aria-label="Note"
+                  placeholder="What should change?"
+                ></textarea>
+              </div>
+              <div class="uk-sheet__foot">
+                <button
+                  class="uk-btn"
+                  type="button"
+                  data-sheet-close
+                  value="cancel"
+                >
+                  Cancel
+                </button>
+                <button
+                  class="uk-btn uk-btn--primary"
+                  type="button"
+                  data-sheet-close
+                  value="save"
+                >
+                  Save note
+                </button>
+              </div>
+            </dialog>
+          </template>
+          <h3>Panel beside the page</h3>
+          <template class="g-demo">
+            <div class="uk-sheet-layout">
+              <div>
+                <p>Build 214 is ready. The page keeps the rest of the width.</p>
+                <button
+                  class="uk-btn"
+                  type="button"
+                  data-sheet-open="sheet-p-{{uid}}"
+                >
+                  Notes
+                </button>
+              </div>
+              <uk-sheet id="sheet-p-{{uid}}">
+                <dialog
+                  class="uk-sheet g-sheet-narrow"
+                  aria-labelledby="sheet-s-{{uid}}"
+                >
+                  <div class="uk-sheet__head">
+                    <h3 class="uk-sheet__title" id="sheet-s-{{uid}}">
+                      Add a note
+                    </h3>
+                    <button
+                      class="uk-btn uk-btn--quiet"
+                      type="button"
+                      data-sheet-close
+                      value="cancel"
+                      aria-label="Close"
+                    >
+                      <span
+                        class="uk-icon"
+                        data-icon="x"
+                        aria-hidden="true"
+                      ></span>
+                    </button>
+                  </div>
+                  <div class="uk-sheet__body">
+                    <p>On the retry section, build 214.</p>
+                    <textarea
+                      class="uk-textarea"
+                      rows="4"
+                      aria-label="Note"
+                      placeholder="What should change?"
+                    ></textarea>
+                  </div>
+                  <div class="uk-sheet__foot">
+                    <button
+                      class="uk-btn"
+                      type="button"
+                      data-sheet-close
+                      value="cancel"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      class="uk-btn uk-btn--primary"
+                      type="button"
+                      data-sheet-close
+                      value="save"
+                    >
+                      Save note
+                    </button>
+                  </div>
+                </dialog>
+              </uk-sheet>
+            </div>
+          </template>
+        </section>
+
         <section class="g-section" id="tabs" data-phase="Building blocks">
           <h2>Tabs</h2>
           <p>

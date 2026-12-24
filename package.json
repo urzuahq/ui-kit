@@ -1,6 +1,6 @@
 {
   "name": "@urzuahq/ui-kit",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "private": true,
   "description": "Framework-free UI kit for agent inboxes and status pages: Clafoutis design tokens, CSS components and dependency-free custom elements.",
   "license": "MIT",
@@ -39,6 +39,7 @@
     "test": "vitest run",
     "size": "tsx scripts/size.ts",
     "test:a11y": "playwright test tests/a11y",
+    "test:browser": "playwright test tests/browser",
     "test:visual": "playwright test tests/visual",
     "test:visual:update": "playwright test tests/visual --update-snapshots",
     "clean": "rm -rf dist _site"
