@@ -1,6 +1,6 @@
 ---
 Stable-Id: 01MAJZ574XB83H4KM90MT2JX78
-Status: Planned
+Status: Done
 Date: 2026-12-24
 Author: beauwilliams
 ---
@@ -28,3 +28,4 @@ A review of the kit at v1.14.0 for a page used mostly at 390px found all four. T
 > | Date       | Change                                                     | Class          |
 > | ---------- | ---------------------------------------------------------- | -------------- |
 > | 2026-12-24 | Initial record, at the maintainer's request on 2026-12-24. | **structural** |
+> | 2026-12-24 | Done: v1.15.0 carries all four.                            | **structural** |
