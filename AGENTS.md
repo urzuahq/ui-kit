@@ -54,6 +54,7 @@ page can load.
 
 ## Releases
 
-Ship to `main`. Bump `package.json`, add a `CHANGELOG.md` section, then tag
-`vX.Y.Z` and push the tag. `release.yml` attaches the assets. Consumers pin
+Changes reach `main` through a pull request with its required checks passing.
+Bump `package.json` and add a `CHANGELOG.md` section in it. After the merge,
+tag `vX.Y.Z` on `main` and push the tag. `release.yml` attaches the assets. Consumers pin
 tags. There's no npm publish.
